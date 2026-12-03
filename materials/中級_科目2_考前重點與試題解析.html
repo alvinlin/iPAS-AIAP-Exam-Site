@@ -91,6 +91,7 @@ figure.gfig figcaption{font-size:13px;color:var(--muted,#647084);margin-top:6px;
 <h2>歷屆試題解析</h2>
 <a href="#e114b">114 年第二梯次（50 題）</a>
 <a href="#e115a">115 年第一次（50 題）</a>
+<a href="#e115b">115 年第二次（50 題）</a>
 </nav>
 <main>
 <header class="page">
@@ -1276,8 +1277,468 @@ weighted avg       0.97      0.97      0.97        30</pre>
 <div class="exp"><span class="lab">解析</span>(D) 正確：F1 是 Precision 與 Recall 的調和平均；<code>average="weighted"</code> 會依各類別樣本數加權，考量類別不平衡。(A) 混淆矩陣慣例橫列為真實、縱行為預測（sklearn 預設）；(B) 對角線大代表分類正確、非過擬合徵兆；(C) weighted 並非單純算術平均而是加權平均。</div>
 </div>
 
+<h2 class="chap" id="e115b">115 年第二次 中級 第二科 大數據處理分析與應用（50 題）</h2>
+
+<div class="q" id="e115b-q1">
+<p class="stem"><span class="qno">1.</span>某電商平台分析會員單筆訂單金額時，發現多數消費集中在 500～2,000 元之間，但少數企業團購訂單金額高達數十萬元，導致整體資料呈嚴重右偏分布（Right-skewed Distribution）。營運團隊需要在管理儀表板上呈現「一般會員的典型消費水準」，作為新方案定價與模型建立的參考。下列哪一種指標與呈現方式最合適？</p>
+<ul class="opts"><li>(A) 以全體訂單的算術平均數（Arithmetic Mean）呈現，因其涵蓋所有訂單資料，最具整體代表性；</li><li>(B) 以平均數（Mean）加減兩倍標準差（Standard Deviations）呈現，以涵蓋大部分會員的消費金額區間；</li><li>(C) 以中位數（Median）呈現，並搭配四分位距（Interquartile Range, IQR）描述消費金額的離散程度；</li><li>(D) 以眾數（Mode）呈現，因其代表出現頻率最高的金額，最能反映多數會員的購物習慣</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>嚴重右偏時平均數被少數大額訂單拉高；中位數代表典型消費，搭配 IQR 描述離散程度，兩者都不受極端值主導。平均±2 倍標準差（B）假設近似常態；眾數（D）對連續金額不穩定。</div>
+</div>
+
+<div class="q" id="e115b-q2">
+<p class="stem"><span class="qno">2.</span>某電池製造商以隨機抽取的 25 顆正常電池建立容量異常偵測基準，後續以 Z-score 判斷新生產電池是否異常。工程師甲使用 np.std(x, ddof=0) 計算標準差，工程師乙使用 np.std(x, ddof=1)；兩人使用相同的樣本平均值與異常判定門檻。若這 25 顆電池是從整條產線隨機抽取的樣本，下列敘述何者最適當？（ddof 為自由度修正參數，英文全名為 Delta Degrees of Freedom）</p>
+<ul class="opts"><li>(A) 甲的標準差較大，因此相同容量偏差會得到較小的 Z-score，使異常較不容易被判定；</li><li>(B) 乙的標準差較大，因此相同容量偏差會得到較小的 Z-score，且較符合由樣本估計產線變異的目的；</li><li>(C) 甲與乙的標準差必定相同，因為 ddof 只影響變異數，不影響標準差；</li><li>(D) 乙使用 n-1 計算後會使樣本平均值同步改變，因此必須重新計算平均值才能得到正確的 Z-score</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>ddof=1 除以 n−1，標準差較大，相同偏差的 Z-score 較小；用樣本估計整條產線的變異應使用 n−1。ddof 不影響平均數（D）。</div>
+</div>
+
+<div class="q" id="e115b-q3">
+<p class="stem"><span class="qno">3.</span>某半導體廠以光學感測器量測晶圓薄膜厚度，所得資料為連續型的奈米（nm）實數數值，規格要求為 48nm 至 52nm。工程師利用近 3 個月 5,000 片的量測資料建立模型，經 Q-Q 圖（Quantile-Quantile Plot）檢視，資料符合常態分配，平均數為 50.6nm、標準差為 0.8nm。主管希望據此估算良率，並決定製程改善的優先方向。下列敘述何者最正確？</p>
+<ul class="opts"><li>(A) 規格寬度 4nm 約為 5 個標準差，依常態分配±2.5σ 涵蓋約 98.8%估算，良率約為 98.8%；</li><li>(B) 依常態累積分布函數（Cumulative Distribution Function, CDF）計算，良率約 95.9%，不良品多超出規格上限，應優先將平均值調整回 50nm；</li><li>(C) 依常態累積分布函數（Cumulative Distribution Function, CDF）計算，良率約 95.9%，上下限兩側不良率各約占一半，應優先降低製程變異；</li><li>(D) 機率密度函數（Probability Density Function, PDF）在平均值 50.6nm 處的數值約為 0.5，表示約有一半晶圓的厚度恰好為 50.6nm</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>z 下界 (48−50.6)/0.8 = −3.25、上界 (52−50.6)/0.8 = 1.75；良率 = Φ(1.75) − Φ(−3.25) ≈ 95.9%，不良幾乎都超出上限，應先把平均值調回規格中心 50nm。(A) 忽略偏移；PDF 值是密度不是機率（D）。</div>
+</div>
+
+<div class="q" id="e115b-q4">
+<p class="stem"><span class="qno">4.</span>某銀行以 AI 客服機器人處理大量客戶詢問。歷史資料顯示，在系統與服務條件穩定時，每通對話由機器人獨立完成、無需轉接真人的機率約為 0.8，各通對話可視為彼此獨立。品管主管每日隨機抽查 12 通對話，規定「需要轉接真人的對話不超過 2 通」才算當日抽檢通過。若要估算系統在目前服務水準下的抽檢通過機率，下列計算方式何者最適當？</p>
+<ul class="opts"><li>(A) 令 X 為機器人獨立完成通數，X~Binomial(12,0.8)，計算 P(X≤2)；</li><li>(B) 令 X 為機器人獨立完成的通數，X~Binomial(12,0.8)，計算 P(X≥10)；</li><li>(C) 令 Y 為轉接真人通數，Y~Poisson(2.4)，計算 P(Y≤2)；</li><li>(D) 令 Y 為轉接真人通數，Y~Binomial(12,0.8)，計算 P(Y≤2)</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>轉接通數 Y = 12 − X，「Y ≤ 2」等同「獨立完成 X ≥ 10」，X~Binomial(12, 0.8)。(A) 事件相反；(D) Y 的成功機率應為 0.2；Poisson（C）只是近似。</div>
+</div>
+
+<div class="q" id="e115b-q5">
+<p class="stem"><span class="qno">5.</span>某電商平台計畫對新版結帳頁面進行 A/B 測試，預期可使轉換率（Conversion Rate, CR）提升約 0.3 個百分點。公司規定是否上線以「完成付款的轉換率」為核心決策指標，顯著水準維持 α=0.05。資料科學家依既有流量試算，若實驗只執行 2 週，檢定力（1-β）只有約 0.5。團隊討論了幾種作法，下列哪一種最合適？</p>
+<ul class="opts"><li>(A) 先執行 1 週，依中期觀察到的轉換率差異重新估算所需樣本數，若檢定結果尚未顯著則延長實驗；</li><li>(B) 將 90%流量導向新版頁面（實驗組），使新版累積更多樣本以提高偵測能力；</li><li>(C) 實驗前依預期效果量估算每組所需樣本數，再依流量決定實驗期間；</li><li>(D) 將主要指標改為前往結帳的點擊率（Click-Through Rate, CTR），使指標事件較多而更容易顯著</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>檢定力不足應在實驗前依預期效果量、α、檢定力估算樣本數再決定期間。中途看結果決定延長（A）會膨脹型一錯誤；9:1 分流（B）效率更差；改用代理指標 CTR（D）偏離決策指標。</div>
+</div>
+
+<div class="q" id="e115b-q6">
+<p class="stem"><span class="qno">6.</span>某串流影音平台從會員資料庫隨機抽取一批會員，取得每位會員的「訂閱方案（免費、標準、進階）」與「居住區域（北、中、南、東）」資料，想了解兩個變數是否具有關聯，作為區域推廣活動的參考。資料團隊將會員資料整理成 3×4 列聯表，確認各儲存格的期望次數符合卡方檢定的適用條件。分析結果顯示χ²=18.7、p=0.005。下列對此分析方法與結果的解讀何者最適當？</p>
+<ul class="opts"><li>(A) 應採卡方適合度檢定（Chi-Square Goodness-of-Fit Test）；p&lt;0.05 表示會員的訂閱方案比例與預先設定的期望比例不同；</li><li>(B) 應採卡方獨立性檢定（Chi-Square Test of Independence）；p&lt;0.05 表示訂閱方案與居住區域之間存在統計上的關聯；</li><li>(C) 應採卡方獨立性檢定（Chi-Square Test of Independence）；p&lt;0.05 表示居住區域會造成會員選擇不同的訂閱方案；</li><li>(D) 應採卡方同質性檢定（Chi-Square Test of Homogeneity）；p&lt;0.05 表示四個區域的方案比例均彼此達到顯著差異</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>單一母體抽樣後交叉兩個類別變數，用卡方獨立性檢定；p&lt;0.05 表示兩變數有關聯，不代表因果（C）或各區兩兩皆不同（D）。適合度檢定（A）只針對單一變數。</div>
+</div>
+
+<div class="q" id="e115b-q7">
+<p class="stem"><span class="qno">7.</span>某電信業者採用大型語言模型建置生成式 AI 客服系統，試營運 1 個月已累積數百萬通對話紀錄。管理層要求團隊評估 AI 客服在真實線上流量下的「整體回答正確率」，作為系統是否全面上線的評估指標。若團隊每月僅有 5,000 通對話的人工標註量能，希望樣本能盡可能代表整體線上流量，下列哪一種抽樣方式最合適？</p>
+<ul class="opts"><li>(A) 僅從系統標記為「已結案」的對話中隨機抽取，以確保每通對話皆有完整互動過程可供判讀；</li><li>(B) 每日於客服尖峰時段隨機抽取固定通數，使評估樣本平均分散於整個月的每一天；</li><li>(C) 以整月對話為抽樣母體，依問題類別的實際流量占比進行比例分層隨機抽樣，共抽取 5,000 通；</li><li>(D) 將對話進行向量化與語意分群後，於每個群集隨機抽取等量樣本，以確保涵蓋所有對話意圖</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>目標是代表整體線上流量的正確率：以整月為母體、按問題類別實際占比做比例分層隨機抽樣。只抽已結案（A）或尖峰時段（B）有偏；各語意群等量抽樣（D）改變了流量占比，需加權。</div>
+</div>
+
+<div class="q" id="e115b-q8">
+<p class="stem"><span class="qno">8.</span>某線上訂票平台改版結帳流程，事先規劃以雙尾檢定比較新舊流程的訂票完成率，設定顯著水準 α=0.05。實驗依計畫隨機分流執行兩週，樣本數與檢定前提皆符合規劃，結果新流程完成率為 62.4%、舊流程為 61.8%，計算出 p 值等於 0.03。對此實驗結果，下列統計解讀何者最正確？</p>
+<ul class="opts"><li>(A) 新流程優於舊流程的機率約為 97%，結果的可信度已高於事先設定的 95%；</li><li>(B) 若重複執行相同的實驗，約有 97%的次數會再次得到具顯著差異的檢定結果；</li><li>(C) 在拒絕虛無假設的決策下，此結論屬於型一錯誤（Type I Error）的機率約為 3%；</li><li>(D) 若兩版實際無差異，觀察到此差異或更極端結果的機率約為 3%，可拒絕虛無假設</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>p 值是「虛無假設為真時，觀察到此差異或更極端結果的機率」。它不是新版較優的機率（A）、再現率（B），也不是這次結論錯誤的機率（C）。</div>
+</div>
+
+<div class="q" id="e115b-q9">
+<p class="stem"><span class="qno">9.</span>某面板廠將 AI 瑕疵檢測模型改為輕量化架構，推論成本可降低 60%。管理層可以接受新模型的漏檢率略為上升，但上升幅度不得超過 0.5 個百分點，且必須以統計檢定證明此條件成立，才會全面替換舊模型。令 p 新與 p 舊分別為兩模型在整體產線上的真實漏檢率，下列哪一組統計假設設定最符合管理層的驗證與決策邏輯？</p>
+<ul class="opts"><li>(A) H₀：p 新 － p 舊 ＝ 0；H1：p 新 － p 舊 ≠ 0；</li><li>(B) H₀：p 新 － p 舊 ＜ 0.5%；H1：p 新 － p 舊 ≥ 0.5%；</li><li>(C) H₀：p 新 － p 舊 ≤ 0；H1：p 新 － p 舊 ＞ 0；</li><li>(D) H₀：p 新 － p 舊 ≥ 0.5%；H1：p 新 － p 舊 ＜ 0.5%</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>要「證明」上升幅度小於 0.5 個百分點，屬非劣性檢定：把不可接受的情況放在 H₀（差 ≥ 0.5%），拒絕後才能宣稱 H₁（差 &lt; 0.5%）。</div>
+</div>
+
+<div class="q" id="e115b-q10">
+<p class="stem"><span class="qno">10.</span>若將大型語言模型是否斷言某項事實主張，類比為一次統計檢定，並令虛無假設 H₀為「該主張缺乏充分依據，不應被斷言」。則（甲）在缺乏支持證據時，模型仍斷言該主張成立；與（乙）模型已取得足以支持該主張的正確依據，卻仍回覆「無法確認」，分別最類似下列哪一組統計錯誤？</p>
+<ul class="opts"><li>(A) 甲類似型一錯誤（偽陽性），在 H₀成立時仍拒絕 H₀；乙類似型二錯誤（偽陰性），在 H₀不成立時未能拒絕 H₀；</li><li>(B) 甲類似型二錯誤（偽陰性），因模型未辨識證據不足；乙類似型一錯誤（偽陽性），因模型未接受已有證據的主張；</li><li>(C) 甲與乙皆類似型一錯誤，因兩者均為模型對事實主張做出錯誤判斷，僅錯誤方向不同；</li><li>(D) 甲與乙皆無法類比型一／型二錯誤，因大型語言模型輸出為機率生成結果，不能建立二元決策情境</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>H₀ 為「依據不足、不應斷言」：沒證據卻斷言是錯誤拒絕 H₀（型一／偽陽性）；有依據卻不敢確認是未能拒絕錯誤的 H₀（型二／偽陰性）。</div>
+</div>
+
+<div class="q" id="e115b-q11">
+<p class="stem"><span class="qno">11.</span>某影音平台評估 AI 個人化摘要功能的付費意願，向 1,200 萬名會員推播問卷，回收 12 萬份，有意願者占 38%，一般比例估計的 95%信賴區間為 37.7%～38.3%。在母體中活躍會員占全體 25%，但在回收的問卷中活躍會員占 80%；另經隨機電話追訪，發現同一活躍度群體內，對 AI 功能較有興趣者也較常回覆問卷。若要推估全體會員意願，下列處理何者最合適？</p>
+<ul class="opts"><li>(A) 持續透過相同推播方式擴大回收，沿用一般比例信賴區間以提高估計精確度；</li><li>(B) 依全體活躍度比例進行後加權，將加權結果視為已排除自願回覆偏差（Voluntary Response Bias）的估計；</li><li>(C) 依活躍度進行分層隨機抽樣並追訪未回覆者，結合抽樣與回覆資訊加權，檢查剩餘偏差；</li><li>(D) 保留現有回覆比例並改用 99%信賴區間，將增加的區間寬度作為無回應偏差（Non-response Bias）的補償</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>回覆者在活躍度與興趣上都有偏差，且同活躍度內仍有自願回覆偏差；應分層隨機抽樣、追訪未回覆者並加權，再檢查剩餘偏差。擴大回收（A）或加寬信賴區間（D）不能修正偏差；僅後加權（B）無法排除組內偏差。</div>
+</div>
+
+<div class="q" id="e115b-q12">
+<p class="stem"><span class="qno">12.</span>某智慧工廠整合三廠溫度資料建立設備異常預測模型。上線後 B 廠讀值多為 60～100，其他廠為 15～40，造成 B 廠大量誤報。工程師以同一校準儀器複測，確認各廠實際溫度相近；各來源資料皆僅以 temperature 欄位存放讀值，未附量測單位。模型須保留實際升溫訊號，並持續接入新設備。下列處置何者最合適？</p>
+<ul class="opts"><li>(A) 依各廠歷史資料分別估計 Z-score 轉換參數，新設備沿用所屬廠區參數後輸入模型；</li><li>(B) 依各廠讀值分位數建立映射，將 B 廠分布對齊其他廠區，再套用相同異常門檻；</li><li>(C) 核對來源單位及設備設定，確認差異後統一轉換，並在匯入時驗證單位與合理範圍；</li><li>(D) 依 B 廠與其他廠區的平均值差估計固定偏移量，校正 B 廠讀值後再合併訓練模型</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>同一 temperature 欄位混用單位（華氏／攝氏）：應核對來源單位與設備設定後統一轉換，並在匯入時驗證單位與範圍。以統計方式硬對齊（A、B、D）會抹掉或扭曲真實升溫訊號。</div>
+</div>
+
+<div class="q" id="e115b-q13">
+<p class="stem"><span class="qno">13.</span>某車聯網企業每天接收約 2 億筆車輛 GPS 與感測器訊號，資料為 JSON 格式且欄位經常隨車輛韌體更新而動態增減。企業希望長期完整保存原始資料以供資料團隊進行特徵工程與 AI 建模，同時亦需提供營運部門進行穩定的每日報表查詢。關於該系統的資料架構規劃，下列何者最適當？</p>
+<ul class="opts"><li>(A) 以 Kafka 接收訊號並經串流處理轉為固定欄位後寫入資料倉儲，原始 JSON 資料則不另作保存；</li><li>(B) 原始 JSON 資料直接寫入 NoSQL 文件資料庫，營運部門的每日報表亦直接查詢該資料庫進行彙總統計；</li><li>(C) 原始 JSON 資料存入資料湖（Data Lake），營運報表與 AI 模型開發皆透過 SQL 查詢引擎直接讀取原始檔案；</li><li>(D) 原始 JSON 資料存入資料湖（Data Lake）完整保存，再經 ETL 轉為結構化資料表載入資料倉儲（Data Warehouse）供報表查詢</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>原始 JSON 完整存入資料湖保留彈性，再經 ETL 轉為結構化表載入資料倉儲供穩定報表。丟棄原始資料（A）、直接用 NoSQL 或原始檔跑報表（B、C）都無法兼顧兩種需求。</div>
+</div>
+
+<div class="q" id="e115b-q14">
+<p class="stem"><span class="qno">14.</span>某連鎖超市全台 3,000 家門市每日產生逾千萬筆 POS 交易明細。高階主管每天早會用儀表板檢視前一日各區域的營運表現，並與近 13 個月的同期資料比較；約 200 位主管會在每日早會同時上線使用，且系統必須在數秒內完成頁面回應。發現某區域異常時，需能追查到個別門市與商品品項。在控制資料倉儲運算成本的前提下，下列哪一種資料處理策略最合適？</p>
+<ul class="opts"><li>(A) 儀表板以直接查詢模式查詢倉儲的交易明細表，依日期與門市建立分割（Partition），由查詢引擎即時彙總各層級指標；</li><li>(B) 將近 13 個月的交易明細全部匯入 BI 工具的記憶體內模型，由前端引擎依主管操作即時計算各項指標；</li><li>(C) 夜間批次建立區域、門市、品項等多層級彙總表，儀表板預設讀取彙總層，向下鑽研（Drill-down）時才查詢對應的明細分割；</li><li>(D) 以串流處理（Stream Processing）即時計算各區域 KPI 並寫入快取供儀表板讀取，明細只保留 7 天，較早的資料改以月彙總呈現</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>大量使用者要秒級回應且控制運算成本：夜間批次建多層級彙總表，下鑽時才查明細分割。每次即時彙總（A）成本高；全部匯入記憶體（B）不可行；(D) 只留 7 天無法追查歷史。</div>
+</div>
+
+<div class="q" id="e115b-q15">
+<p class="stem"><span class="qno">15.</span>某電商資料團隊將 App 事件、訂單與客服紀錄分成「原始、清理、分析」三層存放。近期發生三起問題：App 改版後，事件資料新增了「優惠券代碼」欄位，負責將原始資料轉成清理資料表的排程作業，因欄位和資料表定義不符而執行失敗；兩個排程同時更新同一張清理資料表，造成部分資料遺失；稽核要求重現上個月某一天的分析表內容，但該資料已被覆寫。下列哪一種架構最能同時支援上述三類問題的處理與治理？</p>
+<ul class="opts"><li>(A) 物件儲存（Object Storage）資料湖（Data Lake），依日期建立資料夾存放 Parquet 檔，更新時覆寫當日分割區（Partition）；</li><li>(B) 物件儲存（Object Storage）資料湖（Data Lake），以 Delta Lake 或 Iceberg 等開放表格格式（Open Table Formats）管理三層資料表；</li><li>(C) 原始與清理資料存於物件儲存（Object Storage）資料夾，僅將分析表格載入資料倉儲（Data Warehouse）供查詢；</li><li>(D) 關聯式交易資料庫（Relational OLTP Database）存放三層資料，原始檔以 BLOB 欄位保存於同一資料庫中</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>三問題分別是 schema 演進、並行寫入、歷史版本重現；Delta Lake／Iceberg 提供 schema 管理、ACID 交易與時間旅行。單純 Parquet 覆寫（A）三者皆無。</div>
+</div>
+
+<div class="q" id="e115b-q16">
+<p class="stem"><span class="qno">16.</span>某連鎖藥妝導入 AI 代理（Agent）協助顧客線上下單，並承諾「門市 1 小時內取貨」。AI 代理下單前必須確認門市庫存，若系統顯示有貨實際上卻已被現場顧客買走，將導致無法履約；財務部則於每日上午檢視前一日的營收與庫存結算報表，數字須與 ERP 帳務一致供稽核。針對這兩類資料需求，下列哪一種資料供應架構最合適？</p>
+<ul class="opts"><li>(A) AI 代理讀取每 15 分鐘更新一次的庫存快取；財務報表讀取每日結算後載入資料倉儲（Data Warehouse）的資料；</li><li>(B) AI 代理以 CDC（Change Data Capture）串流維持近即時庫存並進行預留；財務報表讀取每日結算後載入資料倉儲（Data Warehouse）的資料；</li><li>(C) AI 代理讀取每 15 分鐘更新一次的庫存快取；財務報表改以串流即時累計當日營收與庫存；</li><li>(D) AI 代理以 CDC（Change Data Capture）串流維持近即時庫存並進行預留；財務報表直接查詢 ERP 交易資料庫的最新資料</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>庫存需近即時並預留以免超賣（CDC 串流）；財務稽核需要與 ERP 一致的日結數字（日結後載入倉儲）。15 分鐘快取（A、C）太舊；直接查交易庫（D）影響線上系統且數字會變動。</div>
+</div>
+
+<div class="q" id="e115b-q17">
+<p class="stem"><span class="qno">17.</span>某房仲科技公司以坪數、屋齡、樓層及距捷運站距離等 8 個變數，建立含截距的線性迴歸模型預測住宅成交總價。模型在建模資料上的決定係數（Coefficient of Determination, R²）為 0.78。業務主管希望了解此數值的統計意義，下列說明何者最正確？</p>
+<ul class="opts"><li>(A) 模型預測值與實際成交價的相關係數為 0.78，因此兩者具有高度正相關；</li><li>(B) 在其他條件不變下，8 個變數合計可解釋每一筆住宅成交價的 78%；</li><li>(C) 模型未解釋的變異占 22%，因此其建模資料上的平均預測誤差為成交價的 22%；</li><li>(D) 相較於以樣本平均成交價作為基準預測，模型在建模資料上的平方誤差總和降低 78%</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>R² = 1 − SSE/SST：相較於只用平均值預測，平方誤差總和降低 78%。它不是相關係數 r（A）、不是單筆解釋比例（B），也不是百分比誤差（C）。</div>
+</div>
+
+<div class="q" id="e115b-q18">
+<p class="stem"><span class="qno">18.</span>某銀行建置 AI 授信的信用評分卡，需將「年收入」離散化為 5 個區間，再分別計算各區間的違約率。年收入呈嚴重右偏（Right-skewed），若依金額等距切分，最高的 2 個區間各只有數十人，導致違約率估計不穩定。在不使用違約標籤的前提下，並希望各區間具有較均衡的樣本數，以降低因樣本過少造成的估計不穩定，下列哪一種分桶（Binning）方式最適當？</p>
+<ul class="opts"><li>(A) 依年收入的經驗累積分布設定切點，使各區間包含近似相同數量的樣本；</li><li>(B) 以第 99 百分位數截尾極端值（Winsorizing）後，再依金額等距切分；</li><li>(C) 先對年收入取對數轉換，再依轉換後的數值範圍等距切成 5 個區間；</li><li>(D) 以 K-Means 將年收入分成 5 群，再以相鄰群中心的中點作為區間切點</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>要求不用標籤且各箱樣本數相近，即等頻分箱（依經驗累積分布切點）。等寬切法（B、C）無法保證樣本均衡；K-Means（D）按距離分群，各群數量不一。</div>
+</div>
+
+<div class="q" id="e115b-q19">
+<p class="stem"><span class="qno">19.</span>某醫院以電子病歷建立 30 天再入院風險預測模型。資料表有數百個欄位，其中許多是同一檢驗項目的不同統計值（例如：最近一次值、7 日平均值、最大值）。團隊希望減少輸入欄位，且模型結果呈現給醫師時，必須能直接對應到原始欄位名稱與臨床意義。下列哪一組「方法／目的」的組合最合適？</p>
+<ul class="opts"><li>(A) 主成分分析（PCA）／降低特徵維度，並保留各欄位原有的臨床業務意義；</li><li>(B) 特徵選擇（Feature Selection）／從既有欄位中挑出關鍵子集，降低冗餘與模型複雜度；</li><li>(C) 標準化（Standardization）／統一各欄位數值尺度，以消除欄位之間的共線性（Collinearity）；</li><li>(D) 自編碼器（Autoencoder）／壓縮特徵欄位數量，並產生醫師易於直接解讀的新特徵</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>要保留原始欄位名稱與臨床意義應用特徵選擇（挑子集）。PCA（A）、自編碼器（D）產生新特徵難解讀；標準化（C）不消除共線性。</div>
+</div>
+
+<div class="q" id="e115b-q20">
+<p class="stem"><span class="qno">20.</span>某物流企業欲建立配送延誤預測模型，資料集包含配送距離、貨件重量、天氣狀況與車輛保養狀態等多個欄位。為提升模型訓練效率並降低維度，團隊擬採用特徵選擇（Feature Selection）技術篩選特徵。關於過濾法（Filter Method）、包裹法（Wrapper Method）與嵌入法（Embedded Method）的比較，下列敘述何者最適當？</p>
+<ul class="opts"><li>(A) 過濾法不需反覆訓練預測模型，計算成本通常較低，因此所選出的特徵子集必然能使最終模型表現最佳；</li><li>(B) 包裹法以候選特徵子集訓練模型後的表現作為搜尋依據，較能反映特徵間的組合效果，但通常需要較高的計算成本；</li><li>(C) 嵌入法於模型訓練前，先以統計檢定逐一評估各特徵與目標變數的關聯，因此計算成本通常低於過濾法；</li><li>(D) 嵌入法的特徵選擇結果由特徵與目標變數的統計關聯決定，與所採用的演算法無關，因此不同模型通常得到相同的特徵子集</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>包裹法以模型表現評估特徵子集，能反映組合效果但計算昂貴。過濾法不保證最佳（A）；嵌入法在訓練過程中選特徵（C 錯），且結果取決於演算法（D 錯）。</div>
+</div>
+
+<div class="q" id="e115b-q21">
+<p class="stem"><span class="qno">21.</span>某旅遊平台以線性迴歸（Linear Regression）預測各住宿業者的月營收，多數為數萬元，少數達數千萬元。團隊確認營收皆為正值，誤差主要呈乘法關係，且營收愈高，殘差（Residual）離散程度愈大，使平方誤差損失被少數高營收業者主導。若希望改善此現象，並持續預測原金額尺度的條件平均營收，在保留全部資料下，何種處理最合適？</p>
+<ul class="opts"><li>(A) 對月營收進行 Z-score 標準化後建模，再以原平均數與標準差還原預測金額；</li><li>(B) 將月營收依四分位數（Quartiles）分成 4 類後建模，再以各類營收平均值作為預測金額；</li><li>(C) 對月營收進行對數轉換（Log Transformation）後建模，再反轉換並校正估計條件平均營收時的偏差；</li><li>(D) 對月營收進行 Min-Max 縮放（Min-Max Normalization）後建模，再以原最小值與最大值還原預測金額</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>乘法誤差且殘差隨水準放大，取對數可穩定變異；要預測原尺度的條件平均，反轉換時需做偏差校正（如 smearing）。線性縮放（A、D）不改變異質變異；分箱（B）損失資訊。</div>
+</div>
+
+<div class="q" id="e115b-q22">
+<p class="stem"><span class="qno">22.</span>某產險公司以 Lasso 迴歸預測車險理賠金額，模型納入約 200 個特徵，且部分特徵之間彼此高度相關。其中「投保人年收入」以萬元記錄、「月保費」以元記錄，其餘欄位的單位與數量級也各不相同。模型訓練後，業務部門發現過去實務分析中與理賠金額具顯著相關的「年收入」，其係數被模型壓縮為 0；而「月保費」等數值較大的欄位則大多被保留。下列哪一種判斷與處置最適當？</p>
+<ul class="opts"><li>(A) 年收入對理賠金額不具預測力，應從資料表中剔除，以簡化後續的模型維護與資料管線（Data Pipeline）；</li><li>(B) 正則化（Regularization）強度設定過低，應提高超參數 λ，讓更多欄位被篩除，以提升模型的泛化能力；</li><li>(C) 改用 Ridge 迴歸（Ridge Regression），因其不會將係數壓縮為 0，可保留所有特徵資訊；</li><li>(D) L1 懲罰受特徵數值尺度影響，應先將特徵標準化，再以交叉驗證選擇 λ 重新訓練</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>L1 懲罰直接作用在係數大小，係數又取決於單位：以萬元記錄的年收入係數需較大而易被壓為 0。應先標準化，再以交叉驗證選 λ。</div>
+</div>
+
+<div class="q" id="e115b-q23">
+<p class="stem"><span class="qno">23.</span>某連鎖飲料企業建立含截距項（Intercept）的線性迴歸模型預測門市每日銷量。工程師將季節（春、夏、秋、冬）進行 One-Hot 編碼後產生 4 個欄位，並將其全部納入模型特徵中。訓練時系統提示存在完全共線性（Perfect Multicollinearity），使設計矩陣無法完整求逆，模型係數無法唯一估計。關於解決此問題的特徵調整方式，下列何者最適當？</p>
+<ul class="opts"><li>(A) 季節維持 4 個欄位，並透過擴充訓練資料筆數來穩定迴歸係數的估計；</li><li>(B) 季節改為產生 3 個虛擬變數（Dummy Variables），以其中一季作為比較的基準類別；</li><li>(C) 季節改為 1 至 4 的整數標籤編碼（Label Encoding），並以單一連續特徵輸入模型；</li><li>(D) 季節維持 4 個欄位，並將每個欄位進行 Z-score 標準化（平均數 0、標準差 1）後再進行訓練</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>含截距時 4 個 One-Hot 欄位加總恆為 1，造成完全共線（虛擬變數陷阱）；改用 3 個虛擬變數、以一季為基準。整數編碼（C）引入虛假順序。</div>
+</div>
+
+<div class="q" id="e115b-q24">
+<p class="stem"><span class="qno">24.</span>大型量販企業分析兩年、數千萬筆購物籃交易明細，希望運用 AI 關聯規則（Association Rules）篩選出具備實質搭配效果且適合相鄰陳列與組合促銷的商品項目。分析團隊發現，許多商品組合的購買頻率與信賴度極高，但進一步檢視發現其中一項本來就是全店銷售機率極高的大眾熱門商品。若要有效排除「熱門商品背景機率過高」所產生的偽關聯，並確保最終選出的組合具備足夠交易量以支撐商業促銷，下列資料探勘處置方式何者最合適？</p>
+<ul class="opts"><li>(A) 提高最低 Confidence 門檻，並優先保留 Confidence 最高的商品規則；</li><li>(B) 同時設定最低 Support 與 Lift 門檻，篩除交易量過低及 Lift 接近 1 的規則；</li><li>(C) 降低最低 Support 門檻，讓低頻商品組合也能進入候選規則集合；</li><li>(D) 依商品個別 Support 排序，優先選擇兩項商品本身皆為高頻的組合</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>熱門商品使信賴度虛高，需用 Lift 判斷是否高於隨機共現；再以最低 Support 保證交易量。只看 Confidence（A）正是問題來源。</div>
+</div>
+
+<div class="q" id="e115b-q25">
+<p class="stem"><span class="qno">25.</span>某量化基金團隊利用過去 5 年台股每日價量資料（開盤價、最高價、最低價、收盤價、成交量）與多項總體經濟指標，建立機器學習模型以預測某檔科技股次日漲跌，作為程式交易的進出場依據。為確保模型評估結果符合真實交易情境並避免前視偏誤（Look-ahead Bias），下列資料處理與驗證做法何者最合適？</p>
+<ul class="opts"><li>(A) 建立移動平均等歷史特徵，依時間先後順序切分訓練集與測試集，且補值與標準化規則僅由訓練集決定；</li><li>(B) 將 5 年資料隨機打散後進行 10 折交叉驗證（10-Fold Cross-Validation），缺失值以全期資料的平均數填補；</li><li>(C) 任一欄位缺值即剔除該筆交易日紀錄，並採用全量資料計算標準化參數後進行隨機切分；</li><li>(D) 為反映最新的市場交易資訊，將次日開盤價與當日收盤價的價差作為預測模型輸入特徵</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>時間序列需依時間先後切分，補值與標準化參數只由訓練集決定。隨機打散（B、C）洩漏未來；用次日開盤價（D）在預測時點尚不可得。</div>
+</div>
+
+<div class="q" id="e115b-q26">
+<p class="stem"><span class="qno">26.</span>某零售品牌利用顧客 RFM 三項特徵進行 K-Means 分群（設定 K=5），模型直接使用原始特徵數值進行訓練。三項特徵的數值範圍分別為：最近消費天數（1～365）、消費次數（1～50）及消費金額（100～500,000）。模型訓練後發現，絕大多數顧客被歸類在同一群，僅有極少數高金額顧客分散在其餘各群。團隊工程師因此提議直接改用以密度為基礎的 DBSCAN 演算法。對此案例，下列哪一項描述最合理？</p>
+<ul class="opts"><li>(A) K-Means 容易受極端值影響，應直接改用 DBSCAN，以避免不同特徵數值範圍造成的距離偏差；</li><li>(B) 群數設定過少，應將 K 值調高至 10 以上，以強迫拆分集中於同一群的顧客；</li><li>(C) 該少數顧客屬於極端離群值（Outliers），應直接剔除後再以原始特徵數值重新執行 K-Means；</li><li>(D) K-Means 採歐氏距離計算，分群結果容易受數值尺度較大的特徵主導，應先進行特徵縮放（Feature Scaling）後再評估</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>K-Means 用歐氏距離，消費金額尺度遠大於其他特徵而主導分群；應先做特徵縮放再評估。換 DBSCAN（A）同樣受尺度影響。</div>
+</div>
+
+<div class="q" id="e115b-q27">
+<p class="stem"><span class="qno">27.</span>某銀行以 30 項客戶財務與還款行為特徵建置授信風險模型，歷史資料已標註「正常、逾期、呆帳」3 類。風控團隊希望先將特徵降維再訓練分類器，用於每日新進件的自動評分；同時在風控儀表板上，以一張二維散布圖呈現 3 類客戶是否明顯分開。下列哪一種作法最合適？</p>
+<ul class="opts"><li>(A) 使用 LDA 將特徵降至 2 維，同時用於儀表板散布圖與新進案件評分；</li><li>(B) 使用 t-SNE 降至 2 維，同時用於儀表板散布圖與新進案件評分；</li><li>(C) 使用 LDA 將特徵降至 5 維，再挑選其中 2 維繪製儀表板散布圖；</li><li>(D) 使用 PCA 取前 2 個主成分，同時用於儀表板散布圖與新進件評分</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>LDA 利用標籤找最能分開類別的方向，3 類最多 2 維，可同時用於視覺化與新資料轉換，故 C 的 5 維不可行。t-SNE（B）沒有穩定的新樣本轉換；PCA（D）不考慮類別。</div>
+</div>
+
+<div class="q" id="e115b-q28">
+<p class="stem"><span class="qno">28.</span>某連鎖超商以過去 3 年各門市每日銷售資料訓練 LightGBM 模型，預測未來 7 天各品項需求量。離線驗證的平均絕對百分比誤差（Mean Absolute Percentage Error,MAPE）僅 5%，正式上線後卻升高至 25%。檢查後發現，離線驗證集是從全部資料中隨機抽出 20%的紀錄。下列哪一項模型驗證改善處置最合適？</p>
+<ul class="opts"><li>(A) 改採分層抽樣（Stratified Sampling），確保各品項在訓練集與驗證集的比例一致；</li><li>(B) 改採時間序列切分，以較早期間訓練、較晚期間驗證並進行滾動回測（Backtesting）；</li><li>(C) 將驗證集比例提高至 40%，使離線評估結果更具統計代表性與穩定度；</li><li>(D) 改採群組切分（GroupKFold），確保同一門市不會同時出現在訓練集與驗證集</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>隨機抽樣讓訓練集包含未來資訊；預測未來需求應用時間序列切分與滾動回測。分層（A）、群組切分（D）、提高驗證比例（C）都未保持時間順序。</div>
+</div>
+
+<div class="q" id="e115b-q29">
+<p class="stem"><span class="qno">29.</span>某電信公司建立客戶解約預測模型，解約客戶僅占約 3%。模型在離線測試集上的 AUC 達 0.95，但試營運 1 個月後，實際的 AUC 卻只有 0.70。團隊檢查資料準備流程後，懷疑發生了資料洩漏（Data Leakage）。下列哪一個處理步驟最可能是造成此問題的原因？</p>
+<ul class="opts"><li>(A) 以訓練集計算出的平均數與標準差，對驗證集與測試集進行特徵標準化；</li><li>(B) 特徵採計截至預測日前 1 天為止、過去 6 個月的月均通話分鐘數與帳款金額；</li><li>(C) 依客戶 ID 進行分組切分（Group Split），使同一客戶不會同時出現在訓練集與測試集；</li><li>(D) 對全量資料以 SMOTE 套件過採樣解約樣本後，再切分訓練集與測試集</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>切分前先 SMOTE，合成樣本與其來源可能分落訓練與測試集，造成洩漏而虛高。以訓練集參數標準化（A）、只用預測日前資料（B）、依客戶分組（C）都是正確做法。</div>
+</div>
+
+<div class="q" id="e115b-q30">
+<p class="stem"><span class="qno">30.</span>某電商資料團隊在三項專案中需要計算資料間的相似程度或距離：甲、比對會員輸入時可能發生字元新增、刪除或順序錯置的 Email 帳號。乙、將每位會員收藏的商品表示為「商品 ID 集合」，比較兩位會員收藏項目的重疊程度，不考慮收藏次數。丙、將兩座倉庫的溫度、濕度及耗電量標準化後表示為三維數值向量，比較整體監測狀態的差距。下列哪一組相似度或距離指標的配對最合適？</p>
+<ul class="opts"><li>(A) 甲－Jaccard 相似度（Jaccard Similarity）；乙－編輯距離（Edit Distance）；丙－歐氏距離（Euclidean Distance）；</li><li>(B) 甲－編輯距離（Edit Distance）；乙－歐氏距離（Euclidean Distance）；丙－Jaccard 相似度（Jaccard Similarity）；</li><li>(C) 甲－編輯距離（Edit Distance）；乙－Jaccard 相似度（Jaccard Similarity）；丙－歐氏距離（Euclidean Distance）；</li><li>(D) 甲－歐氏距離（Euclidean Distance）；乙－Jaccard 相似度（Jaccard Similarity）；丙－編輯距離（Edit Distance）</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>字串增刪與錯置用編輯距離；集合重疊用 Jaccard；標準化後的數值向量用歐氏距離。</div>
+</div>
+
+<div class="q" id="e115b-q31">
+<p class="stem"><span class="qno">31.</span>某電商平台累積百萬筆會員交易紀錄，整理出最近購買天數、購買頻率與累積消費金額（單位與數值範圍各不相同）3 項特徵，但目前沒有任何顧客類型標籤。行銷部門希望將行為相近的顧客分群，針對各群設計不同的行銷活動。下列哪一種分析流程最合適？</p>
+<ul class="opts"><li>(A) 先將 3 項特徵標準化，再以 K-Means 分群，直接依行銷部門預計設計的活動數量設定群數；</li><li>(B) 先將 3 項特徵標準化，再以 K-Means 分群，僅選擇群內平方和（WCSS）最低的群數作為最佳結果；</li><li>(C) 先將 3 項特徵標準化，再比較不同群數的 K-Means 結果，綜合輪廓係數（Silhouette Coefficient）與各群的行銷可解釋性決定群數；</li><li>(D) 先將 3 項特徵標準化，再以階層式分群建立樹狀圖，直接將每一個葉節點視為獨立客群</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>先標準化，再比較多個 K 值，綜合輪廓係數與業務可解釋性決定。WCSS 隨 K 單調下降不能直接取最低（B）；依活動數定群數（A）忽略資料結構；葉節點即單一樣本（D）。</div>
+</div>
+
+<div class="q" id="e115b-q32">
+<p class="stem"><span class="qno">32.</span>某智慧工廠在建立設備能耗預測模型前，取得 40 個數值型感測器特徵。資料科學家希望用一張圖總覽特徵兩兩之間的線性關係，找出可能提供重複資訊的欄位，作為後續共線性檢查與特徵篩選的依據。使用 Python 的 Seaborn 套件時，下列作法何者最合適？</p>
+<ul class="opts"><li>(A) 以 sns.boxplot()並排呈現各特徵的中位數、四分位數與離群值；</li><li>(B) 以 sns.heatmap()呈現各特徵兩兩之間的皮爾森相關係數矩陣（Pearson Correlation Matrix）；</li><li>(C) 以 sns.histplot()疊加呈現各特徵的數值分布與出現頻率；</li><li>(D) 以 sns.lineplot()疊加呈現各特徵隨時間變化的趨勢</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>要一次看兩兩線性關係用相關係數矩陣熱圖（sns.heatmap）。其他圖形呈現分布或時間趨勢。</div>
+</div>
+
+<div class="q" id="e115b-q33">
+<p class="stem"><span class="qno">33.</span>某行動支付公司導入 AI 風控系統，預設以全體交易金額的 Z 分數（Z-score），將|z|&gt;3 的交易列入風險審查。系統上線後發現：合法的企業大額轉帳頻繁被標記為異常，而短時間內連續發生的低金額盜刷卻幾乎未被觸發。團隊確認交易金額呈現嚴重右偏分布（Right-skewed Distribution），且企業與個人客群的交易金額尺度差異顯著。若要同時改善上述兩項問題，下列調整策略何者最合理？</p>
+<ul class="opts"><li>(A) 依客群分類建立各自的金額分布基準，並納入短時間交易頻率等動態行為特徵；</li><li>(B) 改以全體交易的四分位距（IQR）判定離群值，並將金額落在 IQR 範圍內的交易視為低風險；</li><li>(C) 降低全體交易的 Z 分數門檻，並增加超過門檻交易的人工複核比例；</li><li>(D) 先將全體交易金額進行 Min-Max 縮放（Min-Max Scaling），再以原 Z 分數門檻標記高風險交易</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>企業與個人尺度不同需分客群建立基準；連續小額盜刷是行為模式，需加入短時間交易頻率特徵。單一全體門檻或縮放（B、C、D）都無法同時解決。</div>
+</div>
+
+<div class="q" id="e115b-q34">
+<p class="stem"><span class="qno">34.</span>某市府導入 AI 分析每年數十萬份民眾陳情文字，需擷取事件發生地址、日期與事件類別，再依行政區彙整各類事件的月趨勢，作為派工與預算分配依據。陳情內容多為民眾自由書寫，地點描述方式不一；團隊已有數千份由承辦人員標註的樣本。若以 BERT（Bidirectional Encoder Representations from Transformers）類編碼器模型建置，下列哪一種流程最合適？</p>
+<ul class="opts"><li>(A) 以預訓練 BERT 進行零樣本擷取（Zero-Shot Extraction），直接輸出結構化之地址與類別；</li><li>(B) 以大型語言模型進行少量樣本提示（Few-Shot Prompting），並以陳情人戶籍地劃分行政區；</li><li>(C) 以標註樣本微調分類與命名實體辨識（NER）模型，擷取之地址僅保留路名，依該路名所屬的主要行政區進行歸類；</li><li>(D) 以標註樣本微調分類與命名實體辨識（NER）模型，擷取之地址經地理編碼（Geocoding）對應至行政區</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>有數千筆標註可微調分類與 NER 模型；自由書寫的地址需經地理編碼才能正確對應行政區。戶籍地（B）不是事發地；僅用路名（C）可能跨多個行政區。</div>
+</div>
+
+<div class="q" id="e115b-q35">
+<p class="stem"><span class="qno">35.</span>某影音平台目前依「過去 30 天觀看次數」排序推薦影片。半年後發現，前 1%的熱門影片占據了 80%的推薦版位，新上架影片幾乎沒有點擊紀錄。團隊準備利用過去的推薦點擊紀錄訓練點擊率預測模型，但這些紀錄僅包含曾被推薦過的影片，且目前同一時段所有用戶看到的推薦清單皆相同。若要讓新影片獲得推薦機會，並能可靠評估新推薦策略的實質效果，下列哪一種處置架構最合適？</p>
+<ul class="opts"><li>(A) 將從未被推薦過的影片補標為未點擊樣本，訓練模型後，以隨機切分的歷史紀錄評估新策略；</li><li>(B) 提高新片點擊樣本的訓練權重，訓練模型後，以同一批歷史點擊紀錄比較新舊策略的點擊率；</li><li>(C) 依影片過去被推薦次數的倒數進行訓練加權，並直接將此權重作為推薦機率倒數進行離線評估；</li><li>(D) 保留部分流量進行隨機推薦並記錄各影片的推薦機率，再透過線上 A/B 測試評估點擊率與多樣性</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>歷史資料只含曾曝光影片且人人清單相同，有曝光偏差；保留隨機探索流量並記錄曝光機率，再以 A/B 測試評估。把未曝光當負樣本（A）錯誤；(B)(C) 用同批偏差資料評估不可靠（C 的被推薦次數倒數不等於推薦機率）。</div>
+</div>
+
+<div class="q" id="e115b-q36">
+<p class="stem"><span class="qno">36.</span>某交通局要建立事故通報文字的自動分類模型。危險物品外洩、隧道火災等少見事故類型的真實通報只有數十筆，團隊計畫用大型語言模型仿照這些通報，產生新的通報文字（以下稱生成通報）來補足訓練資料。團隊擔心兩件事：生成通報的內容與事實不符，使模型學到錯誤特徵；以及離線評估結果過度樂觀。下列哪一種作法最能同時避免這兩項問題？</p>
+<ul class="opts"><li>(A) 將少見類別的生成通報補充至與其他類別相同數量；並以未用於生成的真實通報作為最終測試集；</li><li>(B) 請承辦人員檢核生成通報之內容與類別；並以未用於生成的真實通報作為最終測試集；</li><li>(C) 以規則比對生成通報之事件要素與類別；再將生成與真實通報合併進行 5 折交叉驗證（5-Fold Cross-Validation）；</li><li>(D) 以現有分類模型篩選預測正確之生成通報；並以未用於生成的真實通報作為最終測試集</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>人工檢核生成內容可擋掉不實資料；最終測試集只用未參與生成的真實通報避免樂觀偏誤。只補量（A）未查內容；混合後交叉驗證（C）有洩漏；只留模型預測正確者（D）造成選擇偏差。</div>
+</div>
+
+<div class="q" id="e115b-q37">
+<p class="stem"><span class="qno">37.</span>某銀行規劃導入 GPT 類大型語言模型建置內部法規問答助理。系統需求包含：回覆必須標註法規條文與版本出處、法規更新須於 10 分鐘內上線，且須解決超過 10,000 個詞元（Tokens）長上下文輸入時發生的忽略中段關鍵條文現象。下列哪一種技術架構與處理流程最合適？</p>
+<ul class="opts"><li>(A) RAG 架構：採用語意區塊化（Chunking）並附帶版本元資料（Metadata），異動時進行向量索引增量更新，限制 Top-K 檢索區塊長度；</li><li>(B) LoRA 微調架構：建置 CI/CD 微調管道（Pipeline），法規異動時自動重訓權重，由模型參數化記憶直接生成條文與版本引用；</li><li>(C) Long-Context 直通架構：將全量法規直接注入 System Prompt，並提高採樣溫度參數（Temperature）以優化模型對中段上下文的注意力權重；</li><li>(D) Agent Tool-Use 架構：透過函式呼叫（Function Calling）動態查詢 SQL 資料庫，將回傳之全量法規原始文件直接拼接至 User Prompt 中</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>法規需快速更新、可追溯出處、避免長上下文中段遺失：RAG 以語意切塊附版本中繼資料、增量更新索引並限制 Top-K。微調（B）無法 10 分鐘更新且引用不可靠；全量塞入（C、D）加劇中段忽略。</div>
+</div>
+
+<div class="q" id="e115b-q38">
+<p class="stem"><span class="qno">38.</span>某健康管理 App 收集使用者的每日步數、心率與睡眠資料，並運用 AI 模型運算後定期對外發布各縣市的健康風險統計指標。資料團隊擔心，即使報表僅呈現彙總統計數據，外部使用者仍可能透過多次重複查詢、比對不同時間點的報表，或交叉比對外部公開資料，反推計算出特定使用者的個體敏感資訊。在兼顧統計指標效益與降低個體隱私洩漏風險的前提下，下列處置作法何者最適當？</p>
+<ul class="opts"><li>(A) 將姓名與手機號碼替換為不可逆之雜湊（Hash）值，並對原始資料進行 K-匿名化（K-Anonymity）處理後，再計算彙總統計；</li><li>(B) 在統計運算與發布流程中導入差分隱私（Differential Privacy）機制，對統計結果加入受控隨機雜訊後再發布；</li><li>(C) 對各縣市統計結果進行資料區間化（Data Bucketing）與微量樣本遮蔽，並限制使用者單日最高查詢次數；</li><li>(D) 採用同態加密（Homomorphic Encryption）在密文上進行統計運算，再將解密後的統計結果對外發布</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>對抗差分攻擊與多次查詢推斷，差分隱私加入受控雜訊提供可量化保證。K-匿名（A）、區間化與限次（C）仍可能被交叉比對；同態加密（D）保護運算過程，不保護發布結果。</div>
+</div>
+
+<div class="q" id="e115b-q39">
+<p class="stem"><span class="qno">39.</span>語意檢索系統以餘弦相似度比較兩個文字嵌入向量，執行下列程式後輸出為何？</p>
+<div class="fig">
+<pre>import numpy as np
+
+a = np.array([1, 0, 1])
+b = np.array([1, 1, 1])
+cos = a.dot(b) / (np.linalg.norm(a) * np.linalg.norm(b))
+print(round(cos, 3))</pre>
+</div>
+<ul class="opts"><li>(A) 0.816；</li><li>(B) 0.667；</li><li>(C) 1.0；</li><li>(D) 0.5</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>內積 = 2，‖a‖ = √2、‖b‖ = √3，cos = 2/√6 ≈ 0.816。</div>
+</div>
+
+<div class="q" id="e115b-q40">
+<p class="stem"><span class="qno">40.</span>某影音串流平台想預測哪些會員可能在下個月取消訂閱，因此要建立一個會員流失預測模型。資料分析師需要先把 App 的原始觀看紀錄整理成以會員為單位的分析資料表，作為模型的輸入特徵。相關資料如下。請問程式執行完畢後，下列關於 final_df 的描述何者正確？</p>
+<div class="fig">
+<p class="figlab">user_info（全體註冊會員）</p><table><tr><th>user_id</th><th>plan</th></tr><tr><td>U1</td><td>標準</td></tr><tr><td>U2</td><td>進階</td></tr><tr><td>U3</td><td>標準</td></tr><tr><td>U4</td><td>進階</td></tr></table><p class="figlab">user_logs（App 原始觀看紀錄，每開啟一次影片產生一筆，含非會員的免費試看紀錄）</p><table><tr><th>user_id</th><th>log_date</th><th>watch_minutes</th></tr><tr><td>U1</td><td>10/01</td><td>30</td></tr><tr><td>U1</td><td>10/01</td><td>20</td></tr><tr><td>U1</td><td>10/03</td><td>10</td></tr><tr><td>U2</td><td>10/02</td><td>40</td></tr><tr><td>U5</td><td>10/02</td><td>15</td></tr></table><p class="figlab">分析師撰寫的程式碼</p><pre>import pandas as pd
+
+user_stats = user_logs.groupby('user_id').agg(
+    total_minutes=('watch_minutes', 'sum'),
+    active_days=('log_date', 'nunique')
+).reset_index()
+
+final_df = pd.merge(user_info, user_stats, on='user_id', how='left')
+
+cols = ['total_minutes', 'active_days']
+final_df[cols] = final_df[cols].fillna(0)
+
+final_df['avg_per_day'] = final_df['total_minutes'] / final_df['active_days']</pre>
+</div>
+<ul class="opts"><li>(A) 共 5 列；U1 的 avg_per_day 為 20；U3 的 avg_per_day 為 NaN；</li><li>(B) 共 4 列；U1 的 avg_per_day 為 20；U3 的 avg_per_day 為 0；</li><li>(C) 共 5 列；U1 的 avg_per_day 為 30；U3 的 avg_per_day 為 0；</li><li>(D) 共 4 列；U1 的 avg_per_day 為 30；U3 的 avg_per_day 為 NaN</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>以 user_info 為左表 left merge 得 4 列（U5 非會員被排除）。U1 總時數 60、活躍天數 2（10/01、10/03），平均 30；U3 無紀錄，fillna(0) 後 0/0 = NaN。</div>
+</div>
+
+<div class="q" id="e115b-q41">
+<p class="stem"><span class="qno">41.</span>若 OrderID 代表唯一訂單，執行下列去重程式後 clean_df['OrderID'].tolist() 的結果為何？</p>
+<div class="fig">
+<pre>import pandas as pd
+
+df = pd.DataFrame({
+    'OrderID': [101, 101, 102, 103],
+    'Amount': [300, 300, 450, 520]
+})
+clean_df = df.drop_duplicates(subset=['OrderID'], keep='first')
+print(clean_df['OrderID'].tolist())</pre>
+</div>
+<ul class="opts"><li>(A) [101, 101, 102, 103]</li><li>(B) [101, 102, 103]</li><li>(C) [102, 103]</li><li>(D) [101, 102]</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>drop_duplicates(subset=['OrderID'], keep='first') 只移除重複的第二筆 101，結果 [101, 102, 103]。</div>
+</div>
+
+<div class="qctx" data-q="42-44" data-src="e115b">
+<span class="lab">第 42–44 題共用資料</span>
+<p>某訂閱制服務的行銷團隊測試「新版付費引導流程（Treatment 組）」是否比「舊版流程（Control 組）」有更高的付費轉換率。團隊隨機將 10,000 位新用戶分派至兩組（各 5,000 人），實驗結果如下：Control 組 5,000 人中 620 人轉換；Treatment 組 5,000 人中 690 人轉換。以下為團隊撰寫的檢定程式碼，請根據此程式碼與情境回答第 42～44 題。</p><pre>import numpy as np
+from statsmodels.stats.proportion import proportions_ztest
+
+# Control 組（舊版流程）：5000人中620人轉換
+# Treatment 組（新版流程）：5000人中690人轉換
+count = np.array([690, 620])      # 轉換人數：[Treatment, Control]
+nobs  = np.array([5000, 5000])    # 樣本數：[Treatment, Control]
+
+z_stat, p_value = proportions_ztest(count, nobs, alternative='two-sided')
+
+print(f"Z = {z_stat:.2f}")
+print(f"p-value = {p_value:.4f}")</pre><p>執行結果：</p><pre>Z = 2.07
+p-value = 0.0380</pre>
+</div>
+
+<div class="q" id="e115b-q42">
+<p class="stem"><span class="qno">42.</span>關於此程式碼選用 proportions_ztest()而非 scipy.stats.ttest_ind()來檢定兩組轉換率差異，下列敘述何者最合理？</p>
+<ul class="opts"><li>(A) 此結果變數為二元的轉換／未轉換，檢定目標是兩組比例差異，proportions_ztest()直接以比例及其標準誤建構檢定統計量，較符合資料型態與分析目的</li><li>(B) ttest_ind()無法處理 0/1 編碼的資料，若改用會直接回傳錯誤，因此本題只能使用 proportions_ztest()</li><li>(C) proportions_ztest()預設會進行連續性校正，結論較保守，可降低第一型錯誤，因此優於 ttest_ind()</li><li>(D) 兩組樣本數相同，屬於配對設計，應使用配對比較方法，而 proportions_ztest()正是配對比例檢定</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>轉換與否是二元結果，檢定兩比例差異用雙樣本比例 z 檢定較貼合。ttest_ind 可以處理 0/1 資料但不是首選（B 錯）；此函式不做連續性校正（C）；兩組是獨立樣本不是配對（D）。</div>
+</div>
+
+<div class="q" id="e115b-q43">
+<p class="stem"><span class="qno">43.</span>團隊事先設定顯著水準 α=0.05。關於此程式碼執行結果（Z = 2.07，p-value =0.0380）的解讀與後續決策，下列敘述何者最合理？</p>
+<ul class="opts"><li>(A) p 值小於 α=0.05，可拒絕虛無假設，判定兩組轉換率差異達統計顯著；而此次「判定新版較佳」的結論本身為錯誤的機率為 3.8%，低於團隊可接受的 5% 風險上限；</li><li>(B) p 值小於 α=0.05，可拒絕虛無假設；但兩組轉換率差異的 95% 信賴區間約為 0.1 至 2.7 個百分點，下界接近 0，團隊宜以較保守的提升幅度估算營收增量，並與改版成本比較後再決定是否上線；</li><li>(C) p 值小於 α=0.05，可拒絕虛無假設；由於團隊真正關心的是新版是否「較高」，可在實驗結束後改以單尾檢定重新計算，p 值降為約 0.019，使上線決策的證據更為充分；</li><li>(D) p 值雖小於 α=0.05，但僅略低於門檻，顯示新舊流程的轉換率差異幅度偏小、實務價值有限；在統計證據薄弱的情況下，團隊應維持舊版流程，不建議上線新版</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>p=0.038&lt;0.05 達顯著，但差異 95% 信賴區間約 0.1～2.7 個百分點、下界近 0，宜保守估算效益再決定。p 值不是結論錯誤的機率（A）；事後改單尾（C）是 p-hacking；僅略低於門檻不代表應放棄（D）。</div>
+</div>
+
+<div class="q" id="e115b-q44">
+<p class="stem"><span class="qno">44.</span>團隊後續將實驗擴充為三組（Control、Treatment_A、Treatment_B），並撰寫下列程式碼進行兩兩比較。團隊希望將「三次比較中至少有一次誤判為顯著」的機率控制在 5% 以內。請問程式碼中 ______ 處填入下列何者，最能正確達成團隊的目標？</p>
+<div class="fig">
+<pre>from itertools import combinations
+from statsmodels.stats.multitest import multipletests
+
+groups = {
+    'Control': (620, 5000),
+    'Treatment_A': (690, 5000),
+    'Treatment_B': (705, 5000),
+}
+
+pairs, p_values = [], []
+for (name1, (x1, n1)), (name2, (x2, n2)) in combinations(groups.items(), 2):
+    z_stat, p_value = proportions_ztest(np.array([x1, x2]), np.array([n1, n2]))
+    pairs.append(f"{name1} vs {name2}")
+    p_values.append(p_value)
+
+print([round(p, 4) for p in p_values])
+
+reject = ______   # 判斷各組合是否顯著
+
+for pair, r in zip(pairs, reject):
+    print(f"{pair}: 顯著 = {r}")</pre><p class="figlab">第一個 print 的執行結果</p><pre>[0.038, 0.0122, 0.6651]</pre>
+</div>
+<ul class="opts"><li>(A) multipletests(p_values, alpha=0.05, method='fdr_bh')[0]</li><li>(B) multipletests(p_values, alpha=0.05/3, method='bonferroni')[0]</li><li>(C) multipletests(p_values, alpha=0.05, method='bonferroni')[0]</li><li>(D) np.array(p_values) / 3 &lt; 0.05</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>控制三次比較的族系誤差率用 Bonferroni：multipletests 的 alpha 填整體水準 0.05，函式會自行除以比較次數。(B) 除了兩次；fdr_bh（A）控制的是偽發現率；(D) 把 p 值除以 3 反而放寬。</div>
+</div>
+
+<div class="qctx" data-q="45-47" data-src="e115b">
+<span class="lab">第 45–47 題共用資料</span>
+<p>能源管理系統每隔不定時間紀錄用電量（kWh），工程師以重取樣（resample）做每小時彙總，並以移動平均平滑數據。請參考上述情境與附圖程式碼回答第 45～47 題。</p><pre>import pandas as pd
+
+ts = pd.DataFrame({
+    'time': pd.to_datetime([
+        '2026-06-01 10:00', '2026-06-01 10:20',
+        '2026-06-01 10:40', '2026-06-01 11:10',
+        '2026-06-01 11:50'
+    ]),
+    'kwh': [2.0, 3.0, 1.0, 4.0, 5.0]
+}).set_index('time')
+
+hourly = ts.resample('1h').sum()
+ts['ma2'] = ts['kwh'].rolling(window=2).mean()</pre>
+</div>
+
+<div class="q" id="e115b-q45">
+<p class="stem"><span class="qno">45.</span>hourly 中 2026-06-01 10:00:00 這個小時的 kwh 值為何？</p>
+<ul class="opts"><li>(A) 2.0；</li><li>(B) 15.0；</li><li>(C) 5.0；</li><li>(D) 6.0</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>10:00–10:59 的三筆 2.0 + 3.0 + 1.0 = 6.0。</div>
+</div>
+
+<div class="q" id="e115b-q46">
+<p class="stem"><span class="qno">46.</span>ts['ma2']的第一個值（2026-06-01 10:00 那筆）為何？</p>
+<ul class="opts"><li>(A) NaN；</li><li>(B) 2.0；</li><li>(C) 2.5；</li><li>(D) 0.0</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>rolling(window=2) 第一筆沒有足夠的 2 個值，結果為 NaN。</div>
+</div>
+
+<div class="q" id="e115b-q47">
+<p class="stem"><span class="qno">47.</span>若改為「每 30 分鐘」彙總一次，程式應如何修改？</p>
+<ul class="opts"><li>(A) hourly = ts.resample(30).sum()</li><li>(B) hourly = ts.rolling('30').sum()</li><li>(C) hourly = ts.resample('30min').sum()</li><li>(D) hourly = ts.groupby(30).sum()</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>重取樣頻率用字串指定，30 分鐘為 resample('30min')。</div>
+</div>
+
+<div class="qctx" data-q="48-50" data-src="e115b">
+<span class="lab">第 48–50 題共用資料</span>
+<p>某電商物流中心在包裹分揀輸送線上部署感測器，記錄每次包裹卡件發生的位置（沿輸送線的一維座標，已標準化），存於 example.csv 的 X 欄位。工程團隊使用 DBSCAN 找出卡件集中發生的熱點區段，以決定優先檢修的位置。請根據附圖程式碼，回答第 48～50 題（左側為行號）。</p><pre> 1  from sklearn.cluster import DBSCAN
+ 2  import numpy as np
+ 3  import pandas as pd
+ 4
+ 5  # 準備數據（假設 X 為標準化後的座標數據）
+ 6  df = pd.read_csv("example.csv")
+ 7  X = df[['X']].values
+ 8
+ 9  dbscan = DBSCAN(eps=0.5, min_samples=5)
+10  clusters = dbscan.fit_predict(X)
+11
+12  noise_points = np.where(clusters == -1)[0]
+13  n_clusters = len(set(clusters))
+14  n_clusters -= (1 if -1 in clusters else 0)</pre>
+</div>
+
+<div class="q" id="e115b-q48">
+<p class="stem"><span class="qno">48.</span>關於第 12 行程式碼的執行結果與意義，下列敘述何者正確？</p>
+<ul class="opts"><li>(A) noise_points 變數儲存的是所有被標記為雜訊點在原始資料中的索引位置（Index）；</li><li>(B) noise_points 變數儲存的是所有雜訊點的原始數值；</li><li>(C) 程式碼末端的[0]是為了選取第一個被發現的雜訊點；</li><li>(D) 若執行結果發現 noise_points 的長度為 0，代表該資料集中所有的點都是雜訊</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>np.where(clusters == -1)[0] 回傳雜訊點（標籤 −1）的索引陣列，[0] 是取出元組中的陣列，不是第一個雜訊點。長度 0 代表沒有雜訊（D 相反）。</div>
+</div>
+
+<div class="q" id="e115b-q49">
+<p class="stem"><span class="qno">49.</span>工程團隊要統計卡件熱點區段的數量，程式碼第 14 行的主要目的為何？</p>
+<ul class="opts"><li>(A) 標籤-1 不代表一個實際群集，需從標籤種類數中扣除；</li><li>(B) 群集標籤由 0 開始編號，需修正 len()多計算的一個；</li><li>(C) DBSCAN 會將邊界點另外標成一類，需從群集數中扣除；</li><li>(D) set()會合併相同標籤，需修正重複計算的群集</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>DBSCAN 以 −1 標記雜訊，它不是群集，計算群數時要扣掉。邊界點會併入所屬群集（C 錯）。</div>
+</div>
+
+<div class="q" id="e115b-q50">
+<p class="stem"><span class="qno">50.</span>分析結果顯示大量卡件事件被標為雜訊，工程團隊難以歸納出值得優先檢修的熱點區段。在不更換演算法的前提下，下列哪一種調整第 9 行的方式最合理？</p>
+<ul class="opts"><li>(A) 將 eps 由 0.5 調降為 0.3；</li><li>(B) 將 min_samples 由 5 調升為 10；</li><li>(C) 將 eps 由 0.5 調升為 0.8；</li><li>(D) 將 eps 調降為 0.3，並將 min_samples 調升為 10</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>雜訊過多代表鄰域條件太嚴，放大 eps（0.5→0.8）讓更多點成為核心或邊界點。調小 eps 或調大 min_samples 都會讓雜訊更多。</div>
+</div>
+
 <footer>
-<p>官方答案取自 iPAS 經濟部產業人才能力鑑定公告試題（114 年第二梯次、115 年第一次「中級・第二科 大數據處理分析與應用」）。各題【答案】採 PDF 內官方答案字母，未經更改。</p>
+<p>官方答案取自 iPAS 經濟部產業人才能力鑑定公告試題（114 年第二梯次、115 年第一次、115 年第二次「中級・第二科 大數據處理分析與應用」）。各題【答案】採 PDF 內官方答案字母，未經更改。</p>
 <p>【解析】與「考前重點」為依官方學習指引整理之學習輔助內容，非官方標準解析；附圖題的程式碼、執行輸出與表格已依原卷逐字轉錄於題幹之後，圖表類附圖則取自原 PDF；題組共用資料標示於題組第一題之前。如與官方公告有出入，一律以官方公告為準。</p>
 </footer>
 </main>

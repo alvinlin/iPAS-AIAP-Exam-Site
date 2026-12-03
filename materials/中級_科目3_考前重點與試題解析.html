@@ -89,12 +89,13 @@ figure.gfig figcaption{font-size:13px;color:var(--muted,#647084);margin-top:6px;
   <h2>歷屆試題解析</h2>
   <a href="#e114b">114 年第二梯次（50 題）</a>
   <a href="#e115a">115 年第一次（50 題）</a>
+  <a href="#e115b">115 年第二次（50 題）</a>
 </nav>
 <main>
 <header class="page">
   <span class="level">中級 · 科目 3</span>
   <h1>機器學習技術與應用 — 考前重點 + 歷屆試題解析</h1>
-  <p class="sub">依 iPAS 官方學習指引整理之考前重點，並完整收錄兩梯次公告試題與解析</p>
+  <p class="sub">依 iPAS 官方學習指引整理之考前重點，並完整收錄三梯次公告試題與解析</p>
 </header>
 
 <!-- ===================== 區一：考前重點 ===================== -->
@@ -1416,8 +1417,486 @@ y_test = tf.keras.utils.to_categorical(y_test, 10)</pre><ol class="figlist"><li>
 <div class="exp"><span class="lab">解析</span>梯度裁剪須在 <code>loss.backward()</code> 計算梯度之後、<code>optimizer.step()</code> 更新參數之前（位置 4 與 5 之間）插入，作用是<strong>限制梯度範數過大</strong>，避免更新步幅失控導致數值不穩（NaN/梯度爆炸）。</div>
 </div>
 
+<h2 class="chap" id="e115b">115 年第二次　第三科 機器學習技術與應用（50 題）</h2>
+
+<div class="q" id="e115b-q1">
+<p class="stem"><span class="qno">1.</span>某再生能源業者運用 AI 時間序列模型產生未來電力價格情境，並以蒙地卡羅方法（Monte Carlo Method）估算儲能系統的平均營運收益。現行模擬使用 N 次獨立抽樣，收益樣本標準差（Standard Deviation, SD）約為 120 萬元，平均收益估計值的標準誤（Standard Error, SE）約為 6 萬元。若希望在維持相同抽樣分布與演算法的前提下，將標準誤降至約 3 萬元，下列調整何者最適當？</p>
+<ul class="opts"><li>(A) 將模擬次數增加至 2N，因為標準誤會隨模擬次數等比例下降；</li><li>(B) 將模擬次數增加至 4N，因為標準誤約與模擬次數的平方根成反比；</li><li>(C) 維持 N 次模擬並更換亂數種子，挑選使樣本標準差降至原來一半的結果，以降低標準誤；</li><li>(D) 將模擬次數維持為 N，獨立重複執行四次，並以四次所得標準誤的平均值作為新的標準誤</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>蒙地卡羅的標準誤 SE = SD/√N；要減半需把次數增為 4 倍。換種子挑結果（C）是造假；平均四次 SE（D）不會降低單次估計的誤差。</div>
+</div>
+
+<div class="q" id="e115b-q2">
+<p class="stem"><span class="qno">2.</span>某電商平台推薦系統上線後，MLOps 團隊建立資料漂移監控機制。模型訓練期與本週的商品類別點擊資料皆轉換為離散機率分布。團隊希望使用一項指標比較兩期間的分布差異，並要求交換兩個分布的比較順序時結果不變，且即使部分商品類別僅出現在其中一個期間，仍能得到有限的衡量值。下列何種指標最符合需求？</p>
+<ul class="opts"><li>(A) 皮爾森相關係數（Pearson Correlation Coefficient）；</li><li>(B) 輪廓係數（Silhouette Coefficient）；</li><li>(C) KL 散度（Kullback-Leibler Divergence）；</li><li>(D) 詹森-夏農散度（Jensen-Shannon Divergence）</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>JS 散度對稱，且以兩分布平均為基準，某類別只出現在一邊時仍為有限值。KL 散度不對稱，遇零機率可能無限大。</div>
+</div>
+
+<div class="q" id="e115b-q3">
+<p class="stem"><span class="qno">3.</span>某影音串流平台欲對 1,000 萬名使用者與 300 個行為特徵的資料集進行 PCA 降維。資料科學家若先計算 300×300 的共變異數矩陣（Covariance Matrix）再進行特徵分解，常因數值精度問題產生誤差。工程師改為將特徵均值歸零後，對資料矩陣直接執行截斷式 SVD（Truncated SVD）。關於此做法，下列敘述何者正確？</p>
+<ul class="opts"><li>(A) 左奇異向量（Left Singular Vectors）為 PCA 主成分方向，右奇異向量（Right Singular Vectors）則對應資料投影結果；</li><li>(B) SVD 僅適用於正方矩陣，故需先將資料矩陣乘上其轉置矩陣轉為 300×300 後方可計算；</li><li>(C) SVD 與 PCA 底層數學原理不同，所得方向僅為近似值，需再透過梯度下降（Gradient Descent）修正；</li><li>(D) 資料矩陣分解所得的右奇異向量（Right Singular Vectors），即為 PCA 的主成分方向</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>資料矩陣（樣本×特徵）中心化後 X = UΣVᵀ，右奇異向量 V 即主成分方向，UΣ 為投影座標。SVD 適用任意矩陣（B），與 PCA 是精確對應（C）。</div>
+</div>
+
+<div class="q" id="e115b-q4">
+<p class="stem"><span class="qno">4.</span>某半導體廠收集 800 個製程感測器資料預測晶圓良率，團隊先以主成分分析（Principal Component Analysis, PCA）將特徵降至 30 個主成分，再訓練迴歸（Regression）模型，預測誤差表現良好。但製程工程師要求模型說明「是哪幾個感測器異常導致良率下降」，以便調整機台參數，團隊卻無法給出明確答案。造成此困難的主要原因為何？</p>
+<ul class="opts"><li>(A) PCA 會參考良率目標變數來挑選主成分，與良率無關的感測器資訊在降維時已被捨棄而無法回溯；</li><li>(B) PCA 主要保留變數間的非線性關係，感測器之間的線性相關結構在轉換後會被移除；</li><li>(C) 降維後的主成分彼此之間高度相關，使模型無法釐清各主成分的個別影響力；</li><li>(D) 每個主成分皆由多個原始感測器線性組合而成，無法逐一對應到個別感測器的物理意義</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>主成分是所有原始感測器的線性組合，無法一一對應物理意義。PCA 是非監督、不看良率（A），保留的是線性結構（B），主成分彼此正交（C）。</div>
+</div>
+
+<div class="q" id="e115b-q5">
+<p class="stem"><span class="qno">5.</span>某共享單車業者將各站點一天中 24 個時段的平均租借次數組成向量，用於尋找需求型態相似的站點。系統以向量內積（Inner Product）排序，卻經常優先選出總租借量較大的站點，其尖峰時段未必與目標站點相近。團隊希望比較各站點的時段需求型態，且任一站點租借次數全部等比例增加時，不影響相似度排序結果。已確認各向量皆非零，下列哪一項調整最符合需求？</p>
+<ul class="opts"><li>(A) 將所有站點向量除以同一個固定常數，再以向量內積排序；</li><li>(B) 將各站點向量減去自身 24 個時段的平均值，再以向量內積排序；</li><li>(C) 將要查詢的目標站點向量進行 L2 正規化（L2 Normalization），再以其與各候選站點的原始向量計算內積排序；</li><li>(D) 將各站點向量分別進行 L2 正規化（L2 Normalization），再以向量內積排序</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>只比形狀、不受等比例放大影響，需把每個向量都做 L2 正規化再內積（即餘弦相似度）。只正規化查詢向量（C）候選的量體仍影響排序；減平均（B）不能消除尺度。</div>
+</div>
+
+<div class="q" id="e115b-q6">
+<p class="stem"><span class="qno">6.</span>某新創公司微調中文 Transformer 進行客服工單分類。使用 Momentum 時，訓練初期收斂速度改善，但發現所有參數仍共用相同的基礎更新尺度。改採另一優化器（Optimizer）後，系統除了保留梯度方向的移動平均，也會依各參數近期梯度平方的統計量調整更新幅度。依各優化器的標準形式，該優化器最可能為何？</p>
+<ul class="opts"><li>(A) Nesterov Momentum；</li><li>(B) Adagrad；</li><li>(C) RMSprop；</li><li>(D) Adam</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>同時維護梯度一階動量與梯度平方的移動平均，是 Adam。RMSprop 的標準形式只有梯度平方統計（C）；Adagrad 累積全部平方和且無動量；Nesterov 無自適應尺度。</div>
+</div>
+
+<div class="q" id="e115b-q7">
+<p class="stem"><span class="qno">7.</span>某電子廠以 K 最近鄰（K-Nearest Neighbors, KNN）依 PCB 焊點量測值判斷是否合格，特徵已完成標準化，目前 K=1。模型訓練準確率接近 100%，但獨立測試表現較差。抽查發現，部分錯誤預測集中在少數疑似誤標的訓練樣本附近。在暫不修改訓練集標籤的前提下，若僅針對模型調校以降低局部標籤雜訊的影響，下列哪一項調整最合理？</p>
+<ul class="opts"><li>(A) 維持 K=1 並改用曼哈頓距離（Manhattan Distance），藉由改變距離計算降低單一樣本的主導程度；</li><li>(B) 維持 K=1 並取消特徵標準化（Standardization），藉由保留原始量測尺度改善鄰居選取結果；</li><li>(C) 增加 K 值並以交叉驗證（Cross-Validation）選定，透過多個鄰居投票降低個別誤標樣本的影響；</li><li>(D) 維持 K=1 並加入更多量測欄位，藉由增加特徵維度降低個別誤標樣本的影響</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>K=1 對誤標樣本極敏感；增大 K 讓多個鄰居投票平滑雜訊，K 以交叉驗證選。取消標準化或增加維度（B、D）不解決雜訊。</div>
+</div>
+
+<div class="q" id="e115b-q8">
+<p class="stem"><span class="qno">8.</span>保險公司以 Bagging 訓練 100 棵決策樹，辨識疑似理賠詐欺。各樹使用 Bootstrap 抽樣資料，且每次節點切分皆考慮全部特徵。驗證發現，各樹預測高度相關，合併預測後改善有限。團隊考慮改用隨機森林（Random Forest），以增加樹之間的多樣性。相較於原設定，主要額外引入何種機制？</p>
+<ul class="opts"><li>(A) 每棵樹以 Bootstrap 重抽樣建立訓練資料，再分別尋找最佳節點切分；</li><li>(B) 每次節點切分時重新抽選候選特徵子集，再從中尋找最佳切分；</li><li>(C) 每棵樹開始訓練前抽選一次特徵子集，所有節點皆使用該固定子集切分；</li><li>(D) 依前一棵樹的分類錯誤調整樣本權重，再訓練下一棵樹進行切分</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>隨機森林在 Bagging 之外，於每個節點隨機抽候選特徵子集，降低樹間相關。Bootstrap（A）原本就有；每棵樹固定子集（C）是隨機子空間法；依前樹錯誤調權重（D）是 Boosting。</div>
+</div>
+
+<div class="q" id="e115b-q9">
+<p class="stem"><span class="qno">9.</span>某電信基地台維運團隊利用 scikit-learn 套件的 DBSCAN 演算法分析設備告警（Alarm）發生位置，參數設定為 min_samples=5，其餘採用預設值。點甲的ε鄰域內含自身共 5 個樣本；點乙的ε鄰域內含自身共 4 個樣本，且位於某核心點的ε鄰域內；點丙的ε鄰域內含自身共 4 個樣本，且不位於任何核心點的ε鄰域內。關於這三點的判定，下列何者正確？</p>
+<ul class="opts"><li>(A) 甲為邊界點、乙為邊界點、丙為雜訊點；</li><li>(B) 甲為核心點、乙為邊界點、丙為雜訊點；</li><li>(C) 甲為核心點、乙為雜訊點、丙為雜訊點；</li><li>(D) 甲為核心點、乙為邊界點、丙為邊界點</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>scikit-learn 的 min_samples 含自身：甲有 5 個是核心點；乙不足但在核心點鄰域內是邊界點；丙不足且不在任何核心點鄰域內是雜訊。</div>
+</div>
+
+<div class="q" id="e115b-q10">
+<p class="stem"><span class="qno">10.</span>某物流公司以決策樹預測訂單是否延遲。某節點有 100 筆訂單，團隊比較 2 個候選切分：方案甲依「是否為偏遠地區」切分，左子節點 20 筆、基尼不純度（Gini Impurity）為 0，右子節點 80 筆、基尼不純度為 0.375；方案乙依「當日出貨量是否超過倉庫產能」切分，左右子節點各 50 筆，基尼不純度分別為 0.40 與 0.15。（註：切分後整體基尼不純度＝各子節點樣本數占比×各子節點基尼不純度之總和）。在其他條件相同下，應優先選擇何者？</p>
+<ul class="opts"><li>(A) 選甲，因其中一個子節點的基尼不純度為 0，代表該群已完全分類；</li><li>(B) 選甲，因方案甲的切分規則較符合物流業常理；</li><li>(C) 選乙，因加權後的整體基尼不純度較低，代表切分後的總不純度下降幅度較大；</li><li>(D) 兩者相同，因父節點相同，兩種切分帶來的不純度下降幅度也相同</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>甲加權 = 0.2×0 + 0.8×0.375 = 0.30；乙 = 0.5×0.40 + 0.5×0.15 = 0.275，較低，故選乙。單看某一子節點純度（A）不正確。</div>
+</div>
+
+<div class="q" id="e115b-q11">
+<p class="stem"><span class="qno">11.</span>某智慧建築團隊運用線性迴歸（Linear Regression）模型預測場域耗電量，發現其中兩個物聯網感測特徵的相關係數高達 0.999。當重新抽樣訓練資料時，這兩個特徵的迴歸係數出現大幅擺動與不穩定現象，但模型的總預測誤差變化不大。在已完成特徵標準化的前提下，若團隊希望保留所有感測特徵並降低迴歸係數的不穩定性，下列哪一種處理方式最合適？</p>
+<ul class="opts"><li>(A) 增加多項式交互特徵，再以普通最小平方法（Ordinary Least Squares,OLS）估計；</li><li>(B) 將目標變數（Target Variable）進行標準化轉換，再以普通最小平方法（Ordinary Least Squares, OLS）估計；</li><li>(C) 加入 L2 正則化（L2 Regularization / Ridge Regression），並透過驗證集評估選擇適當的超參數；</li><li>(D) 加入 L1 正則化（L1 Regularization / Lasso Regression），並透過驗證集評估選擇適當的超參數</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>高度共線使係數不穩；Ridge（L2）收縮係數且保留所有特徵。Lasso（D）會剔除特徵，不符「保留全部」；交互項（A）與目標標準化（B）無助共線。</div>
+</div>
+
+<div class="q" id="e115b-q12">
+<p class="stem"><span class="qno">12.</span>某電信客服中心以多項式樸素貝氏（Multinomial Naive Bayes）分類客訴工單，並依分類閾值（Classification Threshold）進行自動分派。團隊在原有單詞特徵之外加入二元詞組（Bigram）後重新訓練，驗證集準確率（Accuracy）幾乎不變，但許多工單的預測機率變得極端接近 1，導致依閾值自動分派錯誤的件數顯著增加。下列診斷與處置何者最合適？</p>
+<ul class="opts"><li>(A) 研判類別不平衡導致機率偏向多數類別，應對少數類別工單進行過採樣（Oversampling）後重新訓練；</li><li>(B) 研判文字詞頻不符合多項式分布，應改用高斯樸素貝氏（Gaussian Naive Bayes）重新訓練；</li><li>(C) 研判特徵資訊量仍然不足，應再加入三元詞組（Trigram）以提升模型的類別鑑別力；</li><li>(D) 研判相依特徵被重複計入而違反條件獨立假設，使預測機率過度自信，應對機率進行校準（Calibration）後重設閾值</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>加入 Bigram 後特徵高度相依，樸素貝氏重複計算證據，機率過度自信；需做機率校準後重設閾值。類別不平衡或特徵不足（A、C）無法解釋機率極端化。</div>
+</div>
+
+<div class="q" id="e115b-q13">
+<p class="stem"><span class="qno">13.</span>某金融機構工程師為金融客服摘要模型進行除錯（Debugging），發現自行實作的 Transformer 自注意力層（Self-Attention Layer）直接將 Query 與 Key 的點積結果作為 Value 的加權係數，未進行標準的縮放與權重正規化，導致模型訓練不穩定。若不考慮遮罩（Masking）與 Dropout，依標準縮放點積注意力（Scaled Dot-Product Attention）流程，下列修正步驟何者正確？（dₖ是每個 Key 向量的維度）</p>
+<ul class="opts"><li>(A) 先將 Query 與 Key 的點積分數除以 √dₖ，再對每個 Query 對各 Key 的分數進行 Softmax，最後對 Value 加權彙整；</li><li>(B) 先對每個 Query 對各 Key 的點積分數進行 Softmax，再除以 √dₖ，最後對 Value 加權彙整；</li><li>(C) 先將 Query 與 Key 的點積分數除以 √dₖ，再對每個 Key 對各 Query 的分數進行 Softmax，最後對 Value 加權彙整；</li><li>(D) 先將 Query 與 Key 的點積分數除以 √dₖ，再對每個 Value 的特徵維度進行 Softmax，最後對 Value 加權彙整</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>縮放點積注意力：QKᵀ 除以 √dₖ，對每個 Query 在所有 Key 上做 softmax，再加權加總 Value。順序顛倒（B）或 softmax 方向錯誤（C、D）都不對。</div>
+</div>
+
+<div class="q" id="e115b-q14">
+<p class="stem"><span class="qno">14.</span>某客服中心團隊開發輕量意圖分類模型，工程師以 NumPy 自行實作兩層神經網路。訓練過程中發現損失（Loss）持續不變，進行程式除錯時確認：梯度（Gradient）數值有限且非零、學習率（Learning Rate）設定為正值，且更新函式回傳的數值確實與更新前不同；然而，在下一批資料進行前向傳播時，檢查模型實際使用的參數，發現其數值仍未改變。下列哪一種修正方式最合適？</p>
+<ul class="opts"><li>(A) 提高學習率（Learning Rate），使更新函式產生的新權重與原權重之間具有更大的數值差異；</li><li>(B) 將更新函式回傳的新陣列重新指定為模型參數，再執行下一批資料的訓練；</li><li>(C) 增加訓練時的批次大小，使反向傳播（Backpropagation）計算出的梯度更穩定；</li><li>(D) 改用 Xavier 初始化重新建立權重，使各層梯度維持適當的數值尺度</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>更新函式回傳了新陣列但沒有寫回模型參數，應重新指定。調學習率、批次或初始化都無法修正參數沒被更新的程式錯誤。</div>
+</div>
+
+<div class="q" id="e115b-q15">
+<p class="stem"><span class="qno">15.</span>某智慧交通公司欲將路口影像 CNN 模型部署至路側邊緣裝置。工程師將模型中某層原本「以 3×3 卷積直接處理 256 通道（Channels）輸入、輸出 128 通道」的設計，改為先以 1×1 卷積將通道數降為 64，再接 3×3 卷積輸出 128 通道，過程中特徵圖長寬維持不變。關於此改動對參數量（Parameters）與運算量（Floating Point Operations, FLOPs）的影響，下列敘述何者最正確？</p>
+<ul class="opts"><li>(A) 1×1 卷積的卷積核只有單一像素，其權重可忽略不計，總參數量只剩 3×3 卷積的部分；</li><li>(B) 3×3 卷積的權重與運算量隨輸入通道數增加，先降低通道數可大幅減少成本，1×1 層增加的成本相對有限；</li><li>(C) 兩層卷積之間沒有改變特徵圖長寬，推論時可合併為單一卷積運算，因此只需執行一次卷積；</li><li>(D) 特徵圖長寬維持不變，因此運算量不會改變，此改動降低的只有參數量</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>3×3 卷積參數與運算量正比於輸入通道×輸出通道：原 256×128×9 ≈ 29.5 萬權重，改後 256×64（1×1）＋64×128×9 ≈ 9.0 萬，運算量同比例下降。1×1 的權重不可忽略（A），兩層間有降維無法直接合併（C）。</div>
+</div>
+
+<div class="q" id="e115b-q16">
+<p class="stem"><span class="qno">16.</span>某資安團隊利用 GNN（Graph Neural Network）偵測受駭主機，其中節點為主機、邊為主機間的網路連線。模型上線後需對新出現的主機進行即時威脅判定。團隊希望透過圖結構關聯特徵提升偵測效果。下列設計何者最合適？</p>
+<ul class="opts"><li>(A) 擷取各主機事後鑑識報告作為節點特徵，透過鄰近節點傳遞給目標主機；</li><li>(B) 為每台主機建立專屬可訓練的 ID 嵌入向量（Embedding），讓模型記住各主機行為模式；</li><li>(C) 只使用判定時間點前的連線，聚合鄰近主機當時的流量特徵，並結合目標主機自身特徵；</li><li>(D) 採用整段日誌蒐集期間的完整連線圖進行特徵聚合，確保主機取得最全面的關聯資訊</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>要即時判定新主機：只能用判定時點前的連線，聚合鄰居當時特徵加自身特徵（歸納式）。事後鑑識與完整期間圖（A、D）洩漏未來；專屬 ID 嵌入（B）新主機沒有。</div>
+</div>
+
+<div class="q" id="e115b-q17">
+<p class="stem"><span class="qno">17.</span>訓練深度神經網路時，工程師觀察到損失值偶爾突增、梯度異常增大，且不同批次之間的訓練表現波動明顯，因此評估導入梯度裁剪（Gradient Clipping）與批次正規化（Batch Normalization，BN）。關於這兩項技術的功能與限制，下列敘述哪些正確？I、梯度裁剪透過限制梯度的大小或範數，可降低梯度爆炸造成過大參數更新的風險。II、BN 在訓練時利用批次統計量正規化中間表示，通常有助於提升訓練穩定性與收斂速度。III、梯度裁剪限制反向傳播時的梯度幅度，因此可同時避免梯度爆炸與梯度消失問題。IV、BN 可能具有一定的正則化效果，但是否仍需搭配 Dropout，應依模型表現與驗證結果判斷。</p>
+<ul class="opts"><li>(A) I、II；</li><li>(B) I、III、IV；</li><li>(C) II、IV；</li><li>(D) I、II、IV</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>I 梯度裁剪抑制爆炸、II BN 穩定並加速訓練、IV BN 有些正則化效果但是否加 Dropout 看驗證；III 錯，裁剪無法解決梯度消失。</div>
+</div>
+
+<div class="q" id="e115b-q18">
+<p class="stem"><span class="qno">18.</span>某外送平台預測訂單是否會被取消，其中「店家 ID」包含 3 萬種類別。工程師先以全量訓練資料計算各店家的歷史取消率作為目標編碼（Target Encoding），再進行 5 折（5-fold）交叉驗證（Cross-Validation），CV AUC 達 0.93，但模型上線後實際 AUC 僅 0.78。最可能的原因與修正方式為何？</p>
+<ul class="opts"><li>(A) 店家 ID 類別數過多使目標編碼失效，應改用獨熱編碼（One-Hot Encoding）產生 3 萬個欄位；</li><li>(B) 編碼統計量使用了驗證折（Validation Fold）的標籤而造成資料洩漏，應於各折內僅以訓練折（Training Fold）計算並加入平滑（Smoothing）；</li><li>(C) 目標編碼的計算未考量樣本數，少數低單量店家引發雜訊過擬合，應改用標籤編碼（Label Encoding）替換目標編碼；</li><li>(D) 模型在上線後發生嚴重的概念漂移（Concept Drift），應將線上預測資料即時納入，每小時重新計算目標編碼</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>先用全量資料算目標編碼再交叉驗證，驗證折標籤滲入特徵；應在每折內只用訓練折計算並加平滑。</div>
+</div>
+
+<div class="q" id="e115b-q19">
+<p class="stem"><span class="qno">19.</span>某農業團隊建立病蟲害二元分類模型，原始獨立樣本中陽性（Positive）僅占 3%，且資料無時間或個體重複。團隊規劃運用合成少數類過採樣技術（SMOTE）處理資料不平衡問題，並要求最終評估結果能真實反映實際場域的病蟲害發生比例。下列資料處理與驗證流程何者最合適？</p>
+<ul class="opts"><li>(A) 先對全體資料集進行 SMOTE 擴增樣本，再隨機切分出訓練集與測試集；</li><li>(B) 先按類別標籤進行分層切割（Stratified Split），再對訓練集進行 SMOTE 擴增；</li><li>(C) 先將資料隨機切分為訓練集與測試集，再分別於兩集合中進行 SMOTE 擴增以平衡類別比例；</li><li>(D) 先對全體資料集進行 SMOTE 擴增，再透過分層切割（Stratified Split）確保測試集的類別比例為 1:1</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>先分層切分，只對訓練集做 SMOTE，測試集保留實際 3% 比例。切分前擴增（A、D）洩漏；擴增測試集（C）使評估失真。</div>
+</div>
+
+<div class="q" id="e115b-q20">
+<p class="stem"><span class="qno">20.</span>某保險公司以多輪客服對話微調開源大型語言模型，系統提示含約 1,500tokens 的保單條款，max_length 設為 2048 且超過時由右截斷（Right Truncation）。團隊改為僅對客服回覆計算損失（其餘標示為-100）後，訓練損失偶爾出現 NaN；檢查發現 NaN 僅出現在含長對話樣本的批次，且出現前梯度範數並無異常。下列哪一項作法最合適？</p>
+<ul class="opts"><li>(A) 改回對全段對話計算損失，確保每個樣本均含有可計算損失的 token；</li><li>(B) 改用 bf16 混合精度並開啟梯度裁剪，避免長序列造成數值溢位產生 NaN；</li><li>(C) 將學習率預熱（Warmup）步數加倍，避免訓練初期梯度不穩定產生 NaN；</li><li>(D) 改由左截斷（Left Truncation）對話歷史以保留最新客服回覆，並過濾無監督標籤的樣本</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>右側截斷會把後段客服回覆切掉，整個樣本標籤全為 −100，損失除以 0 個有效 token 得 NaN（梯度在此之前正常）。改左截斷保留最新回覆並過濾無監督標籤樣本。</div>
+</div>
+
+<div class="q" id="e115b-q21">
+<p class="stem"><span class="qno">21.</span>某銀行以 DPO（Direct Preference Optimization）微調理財客服模型，目標為提供簡潔且合規的回覆。驗證集的偏好判別準確率與隱含獎勵差距持續上升，但實際測試的平均回覆由 180 字增至 420 字，合規率未提升。檢查發現訓練與驗證資料中，被選為較佳的回覆平均長度皆約為另一回覆的 2.3 倍。法遵規範未設固定字數上限。下列哪一項處理方式最合適？</p>
+<ul class="opts"><li>(A) 控制偏好樣本的長度差異並重新審核偏好標註，重新訓練後以獨立法遵案例驗收；</li><li>(B) 降低 KL 正則化係數（β）以放寬偏離參考模型的限制，重新訓練後以獨立法遵案例驗收；</li><li>(C) 保留現有模型並於推論階段設定輸出長度上限，調整後以獨立法遵案例驗收；</li><li>(D) 沿用原偏好資料並延長訓練，直到偏好判別準確率收斂後，即以該指標作為上線依據</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>偏好資料中「較佳」回答普遍長 2.3 倍，模型學到長度捷徑；應控制長度差異、重審標註並重訓，以獨立法遵案例驗收。放寬 KL（B）、延長訓練（D）加劇；限長（C）治標且可能截斷必要內容。</div>
+</div>
+
+<div class="q" id="e115b-q22">
+<p class="stem"><span class="qno">22.</span>某電信公司建置客戶流失預測基準模型，資料有 20 萬筆、500 個稀疏特徵且含大量缺失值，特徵間存在非線性交互作用。專案須在一週內交付，並能向業務團隊說明特徵對「個別客戶」預測結果的影響程度。針對上述資料特性與時限需求，下列哪一項開發評估方案最為合適？</p>
+<ul class="opts"><li>(A) 採用 RBF 核 SVM 訓練，缺失值以平均值補齊，並透過逐筆 LIME（Local Interpretable Model-agnostic Explanations）說明個別客戶預測；</li><li>(B) 採用羅吉斯迴歸（Logistic Regression）訓練，缺失值一律以 0 補齊，並透過迴歸係數大小說明個別客戶預測；</li><li>(C) 採用多層感知器（Multilayer Perceptron, MLP）訓練，缺失值以中位數補齊，並透過注意力權重說明個別客戶預測；</li><li>(D) 採用 LightGBM（Light Gradient Boosting Machine）訓練並利用其原生缺失值處理機制，再透過 SHAP（Shapley Additive exPlanations）說明個別客戶的特徵貢獻</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>大量缺失、稀疏、非線性交互、時程短：LightGBM 原生處理缺失且訓練快，SHAP（TreeSHAP）提供個別預測的特徵貢獻。其他組合在補值、效率或解釋上較弱。</div>
+</div>
+
+<div class="q" id="e115b-q23">
+<p class="stem"><span class="qno">23.</span>某營造集團導入 AI 工安平台，以工地穿戴裝置與影像特徵預測未來 24 小時內發生工安事故的風險分數。模型團隊離線評估的受試者工作特徵曲線下面積（ROC AUC）為 0.68；系統整合後，平台使用相同模型版本、相同獨立測試集與標籤，經推論 API 取得分數後重新計算 AUC，結果降為 0.32。下列診斷與處置何者最合適？</p>
+<ul class="opts"><li>(A) 研判模型已失去鑑別能力，應改用其他演算法，並以此測試集反覆調整超參數至 AUC 回升；</li><li>(B) 研判上線後資料已發生漂移（Data Drift），應立即以近期工地資料重新訓練模型並更新版本；</li><li>(C) 研判 AUC 落差屬抽樣波動，應擴大測試集的樣本數後重新計算 AUC；</li><li>(D) 研判 API 可能回傳非事故類別（Negative Class）之機率，應核對輸出欄位與類別對應，修正後重新驗證</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>同模型同資料 AUC 從 0.68 變 0.32（恰為 1 − 0.68），表示分數對應到負類機率；核對輸出欄位與類別對應即可。不需換模型或重訓。</div>
+</div>
+
+<div class="q" id="e115b-q24">
+<p class="stem"><span class="qno">24.</span>某券商以 2019 至 2021 年歷史資料訓練個股成交量預測模型，採隨機切分驗證，平均絕對百分比誤差（Mean Absolute Percentage Error, MAPE）為 8%；2023 年模型上線後 MAPE 飆升至 25%。經工程師確認特徵計算邏輯與上線前一致，但近期市場當沖比例與整體成交結構已明顯改變。下列判斷與後續做法何者最合理？</p>
+<ul class="opts"><li>(A) 研判歷史樣本未涵蓋近期市場，合併新舊資料後重新採隨機切分驗證，依 MAPE 選模並更新上線版本；</li><li>(B) 研判市場資料已發生漂移，改採滾動時間窗（Rolling Window）回測，並建置特徵分布與誤差監控機制以觸發模型重訓；</li><li>(C) 研判近期市場僅為成交量尺度改變，依近期平均成交量進行等比例校正，沿用原模型與驗證結果；</li><li>(D) 研判隨機切分造成驗證偏差，改以時間序列切分選模，但固定模型不重訓，僅調整線上告警門檻</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>市場結構改變屬資料漂移，隨機切分也高估表現；應以滾動時間窗回測，監控分布與誤差並觸發重訓。(A) 仍隨機切分；(C)(D) 不更新模型。</div>
+</div>
+
+<div class="q" id="e115b-q25">
+<p class="stem"><span class="qno">25.</span>某電商評估假評論偵測模型，以假評論為正類（Positive Class），測試資料中假評論僅占 1%。模型甲將所有評論判為真實，準確率（Accuracy）達 99%；模型乙準確率為 98.7%，可找出六成假評論，但判為假的評論中僅四成確實為假。團隊希望使用單一指標，同時反映假評論的漏抓情形與送審名單的可靠程度。下列指標何者最合適？</p>
+<ul class="opts"><li>(A) 正類 F1 分數（F1-score）；</li><li>(B) 整體準確率（Accuracy）；</li><li>(C) 特異度（Specificity）；</li><li>(D) 正類召回率（Recall）</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>同時考量漏抓（召回）與送審可靠度（精確率）用正類 F1。極度不平衡下準確率與特異度會誤導，召回只看一面。</div>
+</div>
+
+<div class="q" id="e115b-q26">
+<p class="stem"><span class="qno">26.</span>某電力公司以 AI 預測次日用電度數，住宅用戶與工廠用戶各建立一個模型，兩類用戶的用電規模相差好幾個數量級。測試集評估結果顯示，住宅模型的決定係數（R²）為 0.62，工廠模型為 0.91。主管據此認為工廠模型較準確，可優先投入調度排程。下列解讀何者最合理？</p>
+<ul class="opts"><li>(A) 工廠模型 R²較高，代表其預測準確度較佳且誤差較小，主管的判斷完全正確；</li><li>(B) R²會受各自資料變異影響，應改為直接比較兩模型的均方誤差（MSE），MSE 數值較小者較準確；</li><li>(C) R²反映各自資料的變異解釋程度，應搭配加權絕對百分比誤差（WAPE）等相對誤差指標比較；</li><li>(D) R²低於 0.7 代表住宅模型不具備預測能力，應直接停用住宅模型並改以工廠模型代替</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>R² 是相對各自資料變異的解釋比例，不同尺度、不同資料不能直接比；MSE 受量級影響（B）。應搭配 WAPE 等相對誤差。</div>
+</div>
+
+<div class="q" id="e115b-q27">
+<p class="stem"><span class="qno">27.</span>某港口團隊評估貨櫃偵測模型。固定交併比門檻（IoU Threshold）為 0.5，同一類別同一張影像中有 1 個真實框（Ground Truth）及 2 個預測框，信心分數分別為 0.9 與 0.8，且兩預測框與該真實框的 IoU 皆為 0.7。採信心分數降序排列及一對一配對原則，第二個預測框（信心分數 0.8）應如何計入精確率–召回率（Precision–Recall）統計？</p>
+<ul class="opts"><li>(A) 計為 FP（假陽性），因該真實框已被較高信心的預測框配對；</li><li>(B) 計為 TP（真陽性），因其 IoU 高於設定門檻 0.5；</li><li>(C) 計為 FN（假陰性），因第二個預測框無法配對到未使用的真實框；</li><li>(D) 忽略不計，因同一類別已有較高信心的預測框成功配對</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>依信心由高到低一對一配對：0.9 已配走唯一真實框，0.8 即使 IoU 夠也算 FP（重複偵測）。FN 是沒被配到的真實框。</div>
+</div>
+
+<div class="q" id="e115b-q28">
+<p class="stem"><span class="qno">28.</span>某資安團隊開發惡意程式偵測模型（以惡意程式為 Positive），比較模型在兩種決策門檻（Decision Threshold）下於 1,000 筆測試樣本的評估結果：門檻 0.5 時：TP＝80、FN＝20、FP＝40、TN＝860；門檻 0.3 時：TP＝92、FN＝8、FP＝150、TN＝750。假設每次漏判（FN）導致的資安風險損失估為新台幣 5,000 元，每次誤報（FP）的人工複核成本為新台幣 100 元，其餘結果不計成本。在不考慮團隊人力負荷限制的前提下，若以企業總營運風險與複核成本最小化為目標，模型上線時應採用哪一種門檻？</p>
+<ul class="opts"><li>(A) 採用門檻 0.5，因其模型總體準確率（Accuracy）較高，可維持較佳的整體判斷正確率；</li><li>(B) 採用門檻 0.5，因其精確率（Precision）較高，能有效降低誤報（FP）與無效告警；</li><li>(C) 採用門檻 0.3，因其估算出的總營運成本較低，能達成整體財務損失最小化；</li><li>(D) 兩門檻總成本相近，應改以召回率（Recall）較高者作為唯一的模型選擇依據</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>門檻 0.5 成本 = 20×5,000 + 40×100 = 104,000；門檻 0.3 = 8×5,000 + 150×100 = 55,000，選 0.3。</div>
+</div>
+
+<div class="q" id="e115b-q29">
+<p class="stem"><span class="qno">29.</span>某工具機廠以卷積神經網路（CNN）進行主軸異常聲音分類，訓練資料約 4,000 段音訊，訓練集與驗證集由同一批音訊依類別分層隨機切分。團隊將網路層數由 3 層加深為 12 層，在相同訓練預算下，訓練錯誤率由 8%降至 1%，驗證錯誤率卻由 10%升至 18%，且驗證損失（Validation Loss）在第 15 個 epoch 後持續上升。下列診斷與下一步處置何者最合適？</p>
+<ul class="opts"><li>(A) 研判模型容量相對資料量過大而過擬合（Overfitting），應考慮較淺架構並加強正則化（Regularization）與早停機制（Early Stopping）；</li><li>(B) 研判加深後出現梯度消失（Vanishing Gradient），應加入殘差連接（Residual Connection）以協助底層學習；</li><li>(C) 研判驗證集與訓練集資料分布不一致，應採集其他產線音訊重新建立驗證集；</li><li>(D) 研判學習率（Learning Rate）對深層網路過大，應調降學習率並延長訓練的 epoch 數</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>訓練錯誤降、驗證錯誤升且驗證損失持續上升，是過擬合：用較淺架構、正則化與早停。梯度消失（B）會讓訓練誤差降不下來。</div>
+</div>
+
+<div class="q" id="e115b-q30">
+<p class="stem"><span class="qno">30.</span>某語音辨識模型的架構與資料固定。訓練後段，訓練與驗證損失皆在低值附近小幅反覆震盪，梯度數值有限，且兩者差距未持續擴大。團隊希望從目前權重繼續訓練，改善細部收斂品質。下列調整何者最合理？</p>
+<ul class="opts"><li>(A) 降低後段學習率（Learning Rate），觀察更新幅度與驗證損失是否改善；</li><li>(B) 提高後段學習率（Learning Rate），讓參數更快跳離目前低損失區域；</li><li>(C) 維持後段學習率並延長訓練，以確保損失震盪會隨訓練輪數增加而消失；</li><li>(D) 調高梯度裁剪（Gradient Clipping）上限，以抑制梯度造成的更新幅度</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>低損失附近反覆震盪、無過擬合跡象，調低學習率（或用衰減排程）做細部收斂。提高學習率或放寬裁剪上限（B、D）會加劇震盪。</div>
+</div>
+
+<div class="q" id="e115b-q31">
+<p class="stem"><span class="qno">31.</span>某文物修復團隊以預訓練 CNN 辨識表面劣化，只有 300 張標記影像，且影像外觀與預訓練資料差異明顯。凍結特徵萃取層並訓練分類頭後，訓練與驗證準確率均約 70%。下列下一步做法何者最合適？</p>
+<ul class="opts"><li>(A) 維持全部特徵層凍結，提高分類頭學習率（Learning Rate）並延長訓練輪數（Epochs）；</li><li>(B) 解凍全部特徵層，採用比分類頭更大的學習率進行全模型微調（Fine-Tuning）；</li><li>(C) 移除預訓練權重，以相同 300 張影像從頭訓練全部模型參數；</li><li>(D) 解凍後段特徵層，採用比分類頭更小的學習率微調並搭配早停（Early Stopping）</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>資料少且與預訓練領域差異大，凍結全部欠擬合：解凍後段層以較小學習率微調並早停。全部解凍用大學習率（B）或從頭訓練（C）易破壞特徵或過擬合。</div>
+</div>
+
+<div class="q" id="e115b-q32">
+<p class="stem"><span class="qno">32.</span>某電商以 XGBoost 預測顧客是否回購，原設定學習率（learning_rate）為 0.3、最大訓練輪數（n_estimators）為 200，驗證集 AUC 在第 60 輪達到最高後下降。工程師僅將學習率降為 0.03，最後數十輪仍呈上升趨勢，最終驗證集 AUC 低於原設定的最佳值。團隊希望比較兩種學習率在適當訓練輪數下的表現，下列哪一項作法最合理？</p>
+<ul class="opts"><li>(A) 維持學習率 0.03，提高最大訓練輪數（n_estimators）並搭配早停機制（Early Stopping），再將最佳驗證 AUC 與原設定比較；</li><li>(B) 維持 200 輪，提高最大樹深（max_depth）以抵銷學習率降低的效果，再將最佳驗證 AUC 與原設定比較；</li><li>(C) 維持 200 輪，調低每棵樹的特徵抽樣比例（colsample_bytree）以增加更新幅度，再將最佳驗證 AUC 與原設定比較；</li><li>(D) 維持學習率 0.03，依原設定的最佳輪數將最大訓練輪數改為 60，再將最佳驗證 AUC 與原設定比較</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>學習率降低需要更多輪數；曲線末段仍上升代表尚未收斂，應提高 n_estimators 搭配早停後再公平比較。</div>
+</div>
+
+<div class="q" id="e115b-q33">
+<p class="stem"><span class="qno">33.</span>某橋梁裂縫檢測模型以裂縫為正類，且模型輸出分數越高代表越可能有裂縫。目前模型在預設門檻下的精準率（Precision）為 95%、召回率（Recall）為 40%。由於後續人工複核量能尚有餘裕，主管希望優先減少漏掉的裂縫，下列哪一項模型調整與驗證最為合適？</p>
+<ul class="opts"><li>(A) 降低判定門檻，在測試集上反覆調整至召回率達標，再以同一測試集回報最終結果；</li><li>(B) 降低判定門檻，依驗證集的 PR 曲線選定門檻，再以測試集確認召回率與複核量；</li><li>(C) 維持判定門檻，改用類別權重重新訓練，並以整體準確率（Accuracy）確認表現沒有下降；</li><li>(D) 維持判定門檻，改選 ROC AUC 較高的模型版本，以此確保極端門檻下的召回率能顯著提升</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>模型分數愈高愈可能有裂縫，降低門檻提高召回；用驗證集 PR 曲線選門檻，測試集只做最後確認。在測試集調門檻（A）有洩漏。</div>
+</div>
+
+<div class="q" id="e115b-q34">
+<p class="stem"><span class="qno">34.</span>某精密機械廠僅有一張 24GB 顯示記憶體的 GPU，欲以內部維修手冊微調 13B 參數的開源模型，讓模型能回答設備維修問題。測試發現，以 bf16 精度載入完整模型時，顯示記憶體即已不足。在不更換硬體、仍須於此 GPU 完成微調的前提下，下列技術方案評估何者最適合？</p>
+<ul class="opts"><li>(A) 採用 LoRA，僅在嵌入層（Embedding）加入適配器，無須量化模型即可納入 24GB 記憶體；</li><li>(B) 採用 QLoRA，將適配器（Adapter）亦改以 4-bit 儲存與更新，記憶體最省且精度不受影響；</li><li>(C) 採用 LoRA，將秩（Rank）由 16 提高至 256，透過增加可訓練參數換取更低記憶體用量；</li><li>(D) 採用 QLoRA，將基礎模型以 4-bit 量化並凍結，能大幅降低記憶體，但每步訓練通常較慢</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>QLoRA 將基礎模型 4-bit 量化並凍結，只訓練 LoRA 適配器，大幅省記憶體，代價是每步通常較慢。適配器本身不是 4-bit 訓練且精度可能受影響（B）；提高秩（C）更耗記憶體。</div>
+</div>
+
+<div class="q" id="e115b-q35">
+<p class="stem"><span class="qno">35.</span>某電信公司將大型教師模型蒸餾為小型客服意圖分類模型。訓練時學生同時學習教師輸出的軟標籤（Soft Labels）與人工標註的正確標籤，但損失權重以模仿教師為主。教師整體表現良好，卻常把「退款」與「退貨」兩類混淆。蒸餾後學生在這兩類的錯誤與教師高度一致，即使這些樣本的人工標籤是正確的。下列調整何者最合適？</p>
+<ul class="opts"><li>(A) 提高蒸餾溫度（Temperature），使教師輸出的類別機率分布更平滑；</li><li>(B) 提高模仿教師的損失比重，使學生更充分學習教師的類別關係；</li><li>(C) 改以教師最終判定的硬類別取代人工標籤，降低軟標籤分布造成的影響；</li><li>(D) 對教師判斷與人工標籤不一致的樣本，降低模仿教師的損失權重</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>學生繼承了教師在「退款／退貨」的錯誤：在教師與人工標籤不一致的樣本上降低蒸餾權重。提高溫度或教師比重（A、B）、改用教師硬標籤（C）都會保留甚至放大錯誤。</div>
+</div>
+
+<div class="q" id="e115b-q36">
+<p class="stem"><span class="qno">36.</span>某健康科技公司利用差分隱私隨機梯度下降（Differentially Private SGD, DP-SGD）訓練睡眠品質預測模型。因應法遵要求將隱私預算ε從 8 降至 1，工程師提議將單筆梯度的裁剪門檻（Clipping Threshold, C）與加入的高斯雜訊（Gaussian Noise）標準差同時減半，並保持取樣率、更新步數與δ不變。已知雜訊倍率σ = 雜訊標準差 / C，關於此方案對隱私預算與模型影響的評估，下列何者最適當？</p>
+<ul class="opts"><li>(A) 梯度裁剪門檻減半使單筆資料影響力減半，故ε 將降為原值的一半；</li><li>(B) 雜訊倍率σ與會計條件均未改變，故ε維持原值，無法達到法遵降至 1 的要求；</li><li>(C) 雜訊標準差與裁剪門檻同步減半，加總累積誤差降低，故ε將降為原值的四分之一；</li><li>(D) 加入的雜訊絕對值減少，導致資料隱私洩漏風險增加，故ε會增為原值的兩倍</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>DP-SGD 的隱私保證取決於雜訊倍率 σ、取樣率、步數與 δ；C 與雜訊同時減半則 σ 不變，ε 不變。要降 ε 需提高 σ 或減少步數、取樣率。</div>
+</div>
+
+<div class="q" id="e115b-q37">
+<p class="stem"><span class="qno">37.</span>某職訓媒合平台以 AI 模型評分，並依固定分類閾值推薦學員給合作廠商。群體甲 200 人中有 80 人獲推薦，群體乙 100 人中有 40 人獲推薦；在實際符合資格的學員中，甲有 75%獲推薦，乙僅 50%。若依據「統計均等（Statistical Parity）」與「均等機會（Equal Opportunity）」兩項公平性指標，下列結論何者最合理？</p>
+<ul class="opts"><li>(A) 符合均等機會，但不符合統計均等；</li><li>(B) 符合統計均等，但不符合均等機會；</li><li>(C) 兩項指標皆符合，因兩群體的整體獲推薦比例相同；</li><li>(D) 不符合統計均等，因甲獲推薦的人數為乙的兩倍</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>推薦率甲 80/200 = 40%、乙 40/100 = 40%，符合統計均等；合格者獲推薦率 75% 對 50%，不符均等機會。</div>
+</div>
+
+<div class="q" id="e115b-q38">
+<p class="stem"><span class="qno">38.</span>某招募模型整體準確率達標，稽核發現不同年齡群的漏判率（False Negative Rate,FNR）估計不同，其中一群僅有 12 筆實際正例。團隊要判斷差異是否值得採取改善措施，下列分析何者最合適？</p>
+<ul class="opts"><li>(A) 比較各群漏判率，差距超過預設容忍值（Tolerance Threshold）就啟動改善；</li><li>(B) 對各群漏判率做顯著性檢定，未達顯著就不需改善；</li><li>(C) 計算各群漏判率的信賴區間（Confidence Interval），再對照可接受的差距決定下一步；</li><li>(D) 分別計算各年齡群的 AUC，數值相近就代表沒有差異</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>僅 12 筆正例時估計不確定性很大，應計算信賴區間並對照可接受差距決定下一步。只看點估計（A）、把不顯著當沒差（B）、用 AUC 代替 FNR（D）都不恰當。</div>
+</div>
+
+<div class="q" id="e115b-q39">
+<p class="stem"><span class="qno">39.</span>某人才媒合團隊已建立並驗證因果圖模型，顯示敏感屬性會影響求職者的受訓機會，而受訓機會又會影響系統的推薦結果。稽核人員欲依此因果模型檢驗推薦模型是否符合反事實公平性（Counterfactual Fairness）。下列檢驗方式何者最合適？</p>
+<ul class="opts"><li>(A) 將個體的敏感屬性替換為另一數值，其餘特徵欄位維持原值，比較推薦結果是否改變；</li><li>(B) 固定個體背景因素，依因果模型介入敏感屬性並重新推估受訓機會，再比較推薦結果是否改變；</li><li>(C) 比較不同敏感屬性群體的總體推薦比例，若通過 Four-Fifths Rule（80% Rule）即視為符合公平性要求；</li><li>(D) 直接移除敏感屬性欄位後重新訓練模型，再比較移除前後各群體的推薦準確率差異</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>反事實公平需固定個體背景因素，介入敏感屬性並沿因果圖更新下游變數（受訓機會）後比較結果。只改屬性、其他不動（A）忽略因果傳遞；群體比例（C）、移除欄位（D）不是反事實檢驗。</div>
+</div>
+
+<div class="q" id="e115b-q40">
+<p class="stem"><span class="qno">40.</span>以下部分程式碼展示資料載入與處理，關於深度學習中常用的激活函數（Activation Functions）之敘述，下列何者正確？</p>
+<div class="fig">
+<pre>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-10, 10, 100)</pre>
+</div>
+<ul class="opts"><li>(A) Leaky ReLU 定義為：def relu(x): return np.maximum(0, x)</li><li>(B) Sigmoid 函數輸出範圍(-1, 1)</li><li>(C) ReLU（Rectified Linear Unit）函數 f(x)=max(0,x)能有效解決死神經元（dead neurons）問題</li><li>(D) Tanh 函數（Hyperbolic Tangent）輸出範圍(-1, 1)</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>Tanh 輸出範圍 (−1, 1)。(A) 是 ReLU 的定義；Sigmoid 為 (0, 1)；ReLU 反而可能產生死神經元。</div>
+</div>
+
+<div class="qctx" data-q="41-43" data-src="e115b">
+<span class="lab">第 41–43 題共用資料</span>
+<p>工程師使用 PyTorch 建立一個三分類的多層感知器（MLP），對表格資料進行訓練，程式中(甲)為待填入的程式碼。請依據附圖程式碼回答第 41～43 題。</p><pre>import torch
+import torch.nn as nn
+
+torch.manual_seed(0)
+
+X = torch.randn(64, 8)            # 64 筆資料，每筆 8 個特徵
+y = torch.randint(0, 3, (64,))    # 3 個類別的整數標籤
+
+model = nn.Sequential(
+    nn.Linear(8, 16),
+    nn.ReLU(),
+    nn.Linear(16, 3)
+)
+
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+
+for epoch in range(20):
+    optimizer.zero_grad()
+    logits = model(X)
+    loss = criterion(logits, y)
+    (甲)
+    optimizer.step()</pre>
+</div>
+
+<div class="q" id="e115b-q41">
+<p class="stem"><span class="qno">41.</span>logits = model(X) 輸出張量的形狀（shape）為何？</p>
+<ul class="opts"><li>(A) torch.Size([64, 8])</li><li>(B) torch.Size([64, 16])</li><li>(C) torch.Size([64, 3])</li><li>(D) torch.Size([16, 3])</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>輸入 64 筆×8 特徵，最後一層 Linear(16, 3)，輸出 [64, 3]。</div>
+</div>
+
+<div class="q" id="e115b-q42">
+<p class="stem"><span class="qno">42.</span>程式碼中的(甲)處應填入下列何者，訓練流程才能正確計算梯度並更新權重？</p>
+<ul class="opts"><li>(A) loss.backward()</li><li>(B) model.backward()</li><li>(C) optimizer.backward()</li><li>(D) loss.step()</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>由損失張量呼叫 loss.backward() 計算梯度，再 optimizer.step() 更新。</div>
+</div>
+
+<div class="q" id="e115b-q43">
+<p class="stem"><span class="qno">43.</span>承上題，將 optimizer.zero_grad()這一行移除，最可能發生下列何種情況？</p>
+<ul class="opts"><li>(A) 程式立即拋出 RuntimeError 而中斷執行；</li><li>(B) 各次迭代計算出的梯度會不斷累加，參數更新將使用累積後的梯度；</li><li>(C) 模型參數完全不會被更新；</li><li>(D) 學習率 lr 會在每個 epoch 自動歸零</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>PyTorch 梯度預設累加；不呼叫 zero_grad() 會用累積梯度更新，不會報錯。</div>
+</div>
+
+<div class="qctx" data-q="44-45" data-src="e115b">
+<span class="lab">第 44–45 題共用資料</span>
+<p>以 PyTorch 微調 BERT 類模型時，受限於 GPU VRAM，每次只能送入 16 筆資料，因此採用梯度累積：每處理 4 個批次執行一次參數更新，以模擬 batch size = 64 的訓練。已知條件如下，請根據這份資料來回答第 44～45 題。</p><ul><li>訓練資料筆數為 64 的整數倍，每個批次皆為 16 筆</li><li>criterion 使用 reduction="mean"</li><li>模型不含 BatchNorm</li><li>不考慮 Dropout 的隨機性與浮點數誤差。</li></ul>
+</div>
+
+<div class="q" id="e115b-q44">
+<p class="stem"><span class="qno">44.</span>目標是讓每一次執行 optimizer.step() 時，參數的 .grad 在數學上等於「單次送入 64 筆資料並計算平均損失」所得到的梯度。下列哪一段程式能達成此目標？</p>
+<div class="fig">
+<p class="figlab">程式 (A)</p><pre>optimizer.zero_grad()
+for idx, (x, y) in enumerate(train_loader):
+    optimizer.zero_grad()
+    loss = criterion(model(x), y) / 4
+    loss.backward()
+    if (idx + 1) % 4 == 0:
+        optimizer.step()</pre><p class="figlab">程式 (B)</p><pre>optimizer.zero_grad()
+for idx, (x, y) in enumerate(train_loader):
+    loss = criterion(model(x), y)
+    loss.backward()
+    if (idx + 1) % 4 == 0:
+        optimizer.step()
+        optimizer.zero_grad()</pre><p class="figlab">程式 (C)</p><pre>optimizer.zero_grad()
+for idx, (x, y) in enumerate(train_loader):
+    loss = criterion(model(x), y) / 4
+    loss.backward()
+    if (idx + 1) % 4 == 0:
+        optimizer.step()
+        optimizer.zero_grad()</pre><p class="figlab">程式 (D)</p><pre>optimizer.zero_grad()
+for idx, (x, y) in enumerate(train_loader):
+    if (idx + 1) % 4 == 0:
+        optimizer.step()
+        optimizer.zero_grad()
+    loss = criterion(model(x), y) / 4
+    loss.backward()</pre>
+</div>
+<ul class="opts"><li>(A) 程式 (A)</li><li>(B) 程式 (B)</li><li>(C) 程式 (C)</li><li>(D) 程式 (D)</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>(C) 將每批平均損失除以 4 並累積 4 批後 step 再清零，等同 64 筆平均梯度。(A) 每批都清零只剩最後一批；(B) 沒除以 4 梯度為 4 倍；(D) 在第 4 批 backward 之前就更新，只累積到 3 批。</div>
+</div>
+
+<div class="q" id="e115b-q45">
+<p class="stem"><span class="qno">45.</span>訓練共進行 num_epochs 個 epoch，並使用線性 warmup 的學習率排程器。程式中每次呼叫 optimizer.step() 後，都會緊接著呼叫一次 scheduler.step()。為使學習率在訓練結束時恰好線性衰減至 0，空格處應填入下列何者？</p>
+<div class="fig">
+<pre>total_steps = ________
+scheduler = get_linear_schedule_with_warmup(
+    optimizer,
+    num_warmup_steps=int(0.1 * total_steps),
+    num_training_steps=total_steps,
+)</pre>
+</div>
+<ul class="opts"><li>(A) len(train_loader) * num_epochs</li><li>(B) len(train_loader) // 4 * num_epochs</li><li>(C) len(train_loader) // 4</li><li>(D) len(train_loader.dataset) // 4 * num_epochs</li></ul>
+<span class="ans">答案：B</span>
+<div class="exp"><span class="lab">解析</span>total_steps 是實際更新次數：每 4 批 step 一次，每個 epoch 有 len(train_loader) // 4 次，乘上 num_epochs。</div>
+</div>
+
+<div class="qctx" data-q="46-48" data-src="e115b">
+<span class="lab">第 46–48 題共用資料</span>
+<p>某葡萄酒進口商與產地認證實驗室合作，開發「葡萄品種真偽鑑別模型」，以酒液化學分析數據輔助判斷進口酒標示的品種是否屬實。公司規定，模型必須通過內部模型驗證審查，證明效能估計可靠、可重現，才能上線。團隊先以 scikit-learn 內建的 Wine 資料集建立原型：共 178 筆、3 個品種（59／71／48 筆）、13 個化學特徵（如酒精濃度、蘋果酸、類黃酮、色度、脯胺酸等），各特徵數值範圍差異極大（脯胺酸可達上千，部分特徵僅介於 0～1）。前一版程式碼在審查中被指出 PCA 的 fit 方式有疑慮，團隊修改後如下圖，請依據此情境和程式碼回答後續第 46～48 題。</p><pre>X, y = load_wine(return_X_y=True)
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)                  # 行(A)
+
+pipe = Pipeline([
+    ('pca', PCA(n_components=5)),
+    ('svm', SVC(kernel='rbf'))
+])
+scores = cross_val_score(pipe, X_scaled, y, cv=5)   # 行(B)</pre>
+</div>
+
+<div class="q" id="e115b-q46">
+<p class="stem"><span class="qno">46.</span>審查人員檢視修改後的程式碼，評估交叉驗證分數能否作為審查依據。下列敘述何者最合理？</p>
+<ul class="opts"><li>(A) 不會有洩漏：PCA 與 SVM 已在 Pipeline 內逐折以訓練折 fit；但考量上線時新資料需套用相同轉換，建議將 StandardScaler 一併移入 Pipeline；</li><li>(B) 仍有洩漏：行(A)的 fit_transform 會依據各品種的特徵分布計算統計量，使標籤資訊滲入特徵，應將 StandardScaler 移入 Pipeline；</li><li>(C) 仍有洩漏：行(A)在切分前就以全部樣本估計平均值與標準差，各折測試樣本的資訊已進入轉換參數，應將 StandardScaler 移入 Pipeline；</li><li>(D) 不會有洩漏：StandardScaler 未使用標籤 y，屬於非監督轉換；將其移入 Pipeline 僅是為了讓程式結構與 PCA、SVM 一致</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>StandardScaler 在交叉驗證前對全部資料 fit，各折驗證樣本的統計量滲入訓練；應放進 Pipeline。非監督轉換同樣可能洩漏（D）。</div>
+</div>
+
+<div class="q" id="e115b-q47">
+<p class="stem"><span class="qno">47.</span>團隊將程式碼重構如下，並以 GridSearchCV 調校 SVM 超參數，打算將 grid.best_score_ 寫入審查報告，作為模型在新進口批次上的預期準確率，下列敘述何者最合理？</p>
+<div class="fig">
+<pre>pipe = Pipeline([
+    ('scaler', StandardScaler()),
+    ('pca', PCA(n_components=5)),
+    ('svm', SVC(kernel='rbf'))
+])
+param_grid = {'svm__C': [0.1, 1, 10], 'svm__gamma': [0.01, 0.1, 1]}
+grid = GridSearchCV(pipe, param_grid, cv=5)
+grid.fit(X, y)
+print(grid.best_score_)</pre>
+</div>
+<ul class="opts"><li>(A) 不宜直接採用：svm__C 與 svm__gamma 是依這 5 折的驗證分數挑出的最佳組合，驗證折已間接參與模型選擇，可改以巢狀交叉驗證取得較不偏的估計；</li><li>(B) 不宜直接採用：5 折下每折驗證樣本僅約 36 筆，估計變異過大，應將 cv 提高為 10，再以新的 best_score_作為預期表現；</li><li>(C) 可以直接採用：best_score_為 5 折驗證分數的平均，且 Pipeline 已確保各折前處理僅以訓練折 fit，驗證折未參與訓練；</li><li>(D) 可以直接採用：本例僅有 3×3 共 9 組候選參數，選擇空間小，挑選最高分所帶來的偏誤可以忽略，不需額外驗證設計</li></ul>
+<span class="ans">答案：A</span>
+<div class="exp"><span class="lab">解析</span>best_score_ 是在 9 組參數中依驗證分數挑出的最大值，帶樂觀偏誤；以巢狀交叉驗證取得較不偏的估計。</div>
+</div>
+
+<div class="q" id="e115b-q48">
+<p class="stem"><span class="qno">48.</span>依公司模型驗證規範，任何模型上線前都必須以一份保留測試集做最終確認。團隊沿用 StandardScaler → PCA(n_components=5) → SVC(kernel='rbf') 的 Pipeline 結構，以及 svm__C ∈ {0.1, 1, 10}、svm__gamma ∈ {0.01, 0.1, 1} 的候選範圍，下列哪一個作業流程最合理？</p>
+<div class="fig">
+<ul class="figlist"><li>甲、在訓練集上，執行 GridSearchCV（cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42)，refit=False），比較各組 svm__C 與 svm__gamma 的交叉驗證分數</li><li>乙、使用 train_test_split(X, y, stratify=y, random_state=42) 切分出訓練集與保留測試集</li><li>丙、以 svm__C 與 svm__gamma 的最佳組合設定 Pipeline，並在訓練集上 fit 最終模型</li><li>丁、將最終模型套用於保留測試集，計算準確率並寫入審查報告</li><li>戊、依保留測試集的準確率，重新調整 svm__C 與 svm__gamma 後再次 fit Pipeline</li></ul>
+</div>
+<ul class="opts"><li>(A) 甲→乙→丙→丁；</li><li>(B) 乙→甲→丙→戊→丁；</li><li>(C) 乙→甲→丙→丁；</li><li>(D) 乙→甲→丙→丁→戊</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>先切出保留測試集（乙），只在訓練集做交叉驗證選參數（甲），以最佳參數在訓練集重新 fit（丙），最後在測試集評估一次（丁）；依測試結果再調參（戊）會污染測試集。</div>
+</div>
+
+<div class="qctx" data-q="49-50" data-src="e115b">
+<span class="lab">第 49–50 題共用資料</span>
+<p>某電商公司想以 10 項候選指標預測每週銷售額，但不確定哪些指標真正有影響。在套用到真實資料前，資料科學團隊先以下列程式碼產生模擬資料，比較 Lasso（L1）與 Ridge（L2）兩種正則化迴歸的係數結果。請根據上述情境與下圖程式碼，回答第 49～50 題。</p><pre>from sklearn.linear_model import Lasso, Ridge
+from sklearn.datasets import make_regression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+import numpy as np
+
+X, y = make_regression(n_samples=200, n_features=10,
+                       n_informative=3, noise=15, random_state=42)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2,
+                                          random_state=42)
+
+lasso_pipe = make_pipeline(StandardScaler(), Lasso(alpha=1.0))
+ridge_pipe = make_pipeline(StandardScaler(), Ridge(alpha=1.0))
+lasso_pipe.fit(X_tr, y_tr)
+ridge_pipe.fit(X_tr, y_tr)
+
+coef = lasso_pipe[-1].coef_
+z_lasso = np.sum(coef == 0)
+z_ridge = np.sum(ridge_pipe[-1].coef_ == 0)
+print(f'Lasso零係數:{z_lasso}, Ridge零係數:{z_ridge}')</pre>
+</div>
+
+<div class="q" id="e115b-q49">
+<p class="stem"><span class="qno">49.</span>執行題組程式碼後，關於 z_lasso 與 z_ridge 的結果，下列何者正確？</p>
+<ul class="opts"><li>(A) z_lasso &gt; 0，z_ridge &gt; 0</li><li>(B) z_lasso = 0，z_ridge = 0</li><li>(C) z_lasso &gt; 0，z_ridge = 0</li><li>(D) z_lasso = 0，z_ridge &gt; 0</li></ul>
+<span class="ans">答案：C</span>
+<div class="exp"><span class="lab">解析</span>10 個特徵中只有 3 個有資訊；Lasso 會把部分係數壓成精確的 0（本程式為 5 個），Ridge 只收縮不歸零。</div>
+</div>
+
+<div class="q" id="e115b-q50">
+<p class="stem"><span class="qno">50.</span>依據題組程式碼，若團隊採用 Lasso 模型，要取出實際參與預測的所有特徵索引，下列哪一行程式碼正確？</p>
+<ul class="opts"><li>(A) np.where(coef &gt; 0)[0]</li><li>(B) coef[coef != 0]</li><li>(C) np.argsort(np.abs(coef))[-3:]</li><li>(D) np.where(coef != 0)[0]</li></ul>
+<span class="ans">答案：D</span>
+<div class="exp"><span class="lab">解析</span>取「參與預測的特徵索引」即係數非零者：np.where(coef != 0)[0]，含負係數。(A) 漏掉負係數；(B) 回傳係數值；(C) 固定取 3 個。</div>
+</div>
+
 <footer>
-<p>官方答案取自 iPAS 經濟部產業人才能力鑑定公告試題（114 年第二梯次、115 年第一次「中級 科目三：機器學習技術與應用」）；本檔【答案】欄完全採用官方公告答案，不予更改。</p>
+<p>官方答案取自 iPAS 經濟部產業人才能力鑑定公告試題（114 年第二梯次、115 年第一次、115 年第二次「中級 科目三：機器學習技術與應用」）；本檔【答案】欄完全採用官方公告答案，不予更改。</p>
 <p>【解析】與【考前重點】為依官方學習指引整理之學習用內容，屬學習整理，<strong>非官方標準解析</strong>。附程式碼／附圖判讀題的程式碼、執行輸出與表格已依原卷逐字轉錄於題幹之後，圖表類附圖則取自原 PDF；題組共用資料標示於題組第一題之前。</p>
 <p>本教材僅供學習參考，不保證考試通過；請以官方公告之評鑑主題與簡章為準。</p>
 </footer>
