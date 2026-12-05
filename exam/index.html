@@ -207,7 +207,6 @@ document.addEventListener('DOMContentLoaded',syncThemeBtn);
   <p class="lead">題庫共 <b id="bank-total"></b> 題，全數取自 iPAS 官方公告試題（含官方答案），解析為學習整理。每題 2 分、滿分 100、70 分及格。</p>
   <div class="grid2" id="subject-cards"></div>
   <div id="derived-card" class="hidden" style="margin-top:18px"></div>
-  <div id="extra-card" class="hidden" style="margin-top:18px"></div>
   <div class="notice">💡 模式說明 — <b>全真模擬</b>：隨機抽 50 題、依正式考試時間倒數（初級 75 分鐘、中級 90 分鐘）、交卷後才對答案。<b>歷屆原卷</b>：依原始梯次卷面順序作答。<b>快速練習</b>：自訂題數、每題作答後立即顯示答案與解析。作答時可用鍵盤 <kbd>1</kbd>–<kbd>4</kbd> 選答、<kbd>←</kbd><kbd>→</kbd> 換題、<kbd>F</kbd> 標記。</div>
 </div>
 
@@ -287,13 +286,11 @@ document.addEventListener('DOMContentLoaded',syncThemeBtn);
 
 <footer>
   題庫來源：iPAS 公告試題（官方答案）；解析為依官方學習指引撰寫之學習整理，非官方標準解析。<br>
-  「非官方補充題」為依外部課程（YouTube・VISION PRO）整理之自製練習題，已與官方學習指引交叉核對，與官方題庫分開統計，僅供延伸練習。<br>
   「中級延伸題庫」為以公告試題考點與官方學習指引為基礎擴展之自製練習題，非官方試題，答案與解析為自行整理，與官方題庫分開統計。<br>
   本網站為離線學習工具，成績與錯題僅儲存於本機瀏覽器；可於「成績紀錄」頁匯出／匯入備份以跨裝置延續紀錄。
 </footer>
 
 <script src="data/questions.js"></script>
-<script src="data/questions-extra.js"></script>
 <script src="data/questions-derived.js"></script>
 <script>
 /* ================= 資料層 ================= */
@@ -315,26 +312,17 @@ const COURSE_BASE = "../materials/";
 /* 題目附件：ctx（題組共用資料）與 fig（程式碼／輸出／表格／圖）為題庫內建 HTML，圖片路徑相對於教材目錄 */
 const fixImg=h=>String(h).replace(/src="img\//g,`src="${COURSE_BASE}img/`);
 const attachHtml=q=>(q.ctx?`<div class="qctx"><span class="lab">題組共用資料</span>${fixImg(q.ctx)}</div>`:"")+(q.fig?`<div class="fig">${fixImg(q.fig)}</div>`:"");
-/* 非官方補充題庫（data/questions-extra.js，可能不存在）：與官方題庫完全分離，
-   不列入官方科目卡與題數統計，僅供「非官方補充題」專卡練習。 */
-const EXTRA = (typeof EXTRA_BANK!=="undefined" && Array.isArray(EXTRA_BANK)) ? EXTRA_BANK : [];
 /* 中級延伸題庫（data/questions-derived.js，可能不存在）：以考古題與官方指引擴展的自製題，level 固定 "延伸"、subject 1–3；
    與官方題庫分開統計，僅供「中級延伸題庫」專卡的全真模擬／快速練習。 */
 const DERIVED = (typeof DERIVED_BANK!=="undefined" && Array.isArray(DERIVED_BANK)) ? DERIVED_BANK : [];
-const QMAP = Object.fromEntries([...QUESTION_BANK,...EXTRA,...DERIVED].map(q=>[q.id,q]));
+const QMAP = Object.fromEntries([...QUESTION_BANK,...DERIVED].map(q=>[q.id,q]));
 const poolOf = (level,no)=>QUESTION_BANK.filter(q=>q.level===level&&q.subject===no);
 const sessionsOf = pool=>[...new Set(pool.map(q=>q.session))];
-const extraWeeks = ()=>{ // 依週次分組 [{no,name,count}]
-  const m=new Map();
-  EXTRA.forEach(q=>{ if(!m.has(q.subject)) m.set(q.subject,{no:q.subject,name:q.subjectName,count:0}); m.get(q.subject).count++; });
-  return [...m.values()].sort((a,b)=>a.no-b.no);
-};
-const isExtra = q=>q&&q.level==="補充";
 const isDerived = q=>q&&q.level==="延伸";
 const derivedPool = no=>no?DERIVED.filter(q=>q.subject===no):DERIVED.slice();
 const DERIVED_FILES = {1:"非官方補充教材_延伸題庫_中級_科目1_人工智慧技術應用規劃.html",2:"非官方補充教材_延伸題庫_中級_科目2_大數據處理分析與應用.html",3:"非官方補充教材_延伸題庫_中級_科目3_機器學習技術與應用.html"};
-const metaOf = q=>isExtra(q)?`非官方補充題・${q.subjectName}・${q.lesson}`:isDerived(q)?`中級延伸題（非官方）・科目${q.subject} ${q.subjectName}・第 ${q.no} 題・${q.src}`:`${q.level}・科目${q.subject}・${q.session} 第 ${q.no} 題`;
-const ansLabel = q=>(isExtra(q)||isDerived(q))?"參考答案":"官方答案";
+const metaOf = q=>isDerived(q)?`中級延伸題（非官方）・科目${q.subject} ${q.subjectName}・第 ${q.no} 題・${q.src}`:`${q.level}・科目${q.subject}・${q.session} 第 ${q.no} 題`;
+const ansLabel = q=>isDerived(q)?"參考答案":"官方答案";
 
 /* ================= 儲存層 ================= */
 const store = {
@@ -348,7 +336,7 @@ const getNotes=()=>store.get(NKEY,{});
 function setNote(qid,text){const n=getNotes(); if(text)n[qid]={text,ts:Date.now()}; else delete n[qid]; store.set(NKEY,n);}
 function addWrong(qid){const w=getWrong(); w[qid]=w[qid]||{count:0}; w[qid].count++; w[qid].last=Date.now(); store.set(WKEY,w); updateWbBadge();}
 function removeWrong(qid){const w=getWrong(); delete w[qid]; store.set(WKEY,w); updateWbBadge();}
-function updateWbBadge(){const n=Object.keys(getWrong()).length; document.getElementById("wb-count").textContent=n?`(${n})`:"";}
+function updateWbBadge(){const n=Object.keys(getWrong()).filter(id=>QMAP[id]).length; document.getElementById("wb-count").textContent=n?`(${n})`:"";}
 
 /* ================= 導覽 ================= */
 const VIEWS=["home","courses","wrongbook","history","exam","result"];
@@ -386,7 +374,6 @@ function renderHome(){
     </div>`;
   }).join("");
   renderDerivedCard();
-  renderExtraCard();
 }
 function renderDerivedCard(){
   if(!DERIVED.length) return;
@@ -404,24 +391,6 @@ function renderDerivedCard(){
         <button class="btn" onclick="dlgDerivedPractice(${s.no})">快速練習</button>
       </div>
     </div>`).join("")}
-  </div>`;
-}
-function renderExtraCard(){
-  if(!EXTRA.length) return;
-  const holder=document.getElementById("extra-card");
-  holder.classList.remove("hidden");
-  holder.innerHTML=`<div class="card" style="border-top:4px solid var(--warn)">
-    <span class="lv" style="background:var(--warn)">非官方補充</span>
-    <h2 style="font-size:17px;margin:0 0 2px">補充練習題（YouTube 課程整理）</h2>
-    <p class="sub">共 ${EXTRA.length} 題，依 VISION PRO 頻道「iPAS AI 應用規劃師中級」課程整理自製，內容已與官方學習指引交叉核對；<b>非官方試題</b>，與上方官方題庫分開計算。詳見教材「非官方補充教材」頁。</p>
-    ${extraWeeks().map(w=>`<div class="subject-row">
-      <div class="name">${w.name}<small>補充題 ${w.count} 題</small></div>
-      <div class="btnrow"><button class="btn" onclick="dlgExtraPractice(${w.no})">快速練習</button></div>
-    </div>`).join("")}
-    <div class="subject-row">
-      <div class="name">全部範圍<small>混合出題 ${EXTRA.length} 題</small></div>
-      <div class="btnrow"><button class="btn primary" onclick="dlgExtraPractice(0)">快速練習</button></div>
-    </div>
   </div>`;
 }
 
@@ -501,19 +470,6 @@ function dlgPractice(level,no){
         title:`快速練習｜${level} 科目${no} ${s.name}`, level, subject:no});
     });
 }
-function dlgExtraPractice(week){
-  const pool = week ? EXTRA.filter(q=>q.subject===week) : EXTRA.slice();
-  const name = week ? (extraWeeks().find(w=>w.no===week)||{}).name : "全部範圍";
-  openDlg(`非官方補充題｜${name}`,
-    "自製補充練習題（已與官方學習指引核對），隨機抽題、不計時，每題作答後立即顯示答案與解析。",
-    `<label>題數（此範圍共 ${pool.length} 題）</label><select id="f-n"><option>10</option><option selected>15</option><option>${pool.length}</option></select>`,
-    ()=>{
-      const n=Math.min(+document.getElementById("f-n").value, pool.length);
-      const qids=shuffle(pool).slice(0,n).map(q=>q.id);
-      startExam({qids, mode:"practice", instant:true, seconds:0,
-        title:`非官方補充題｜${name}`, level:"補充", subject:week||0});
-    });
-}
 function dlgDerivedMock(no){
   const s=SUBJECTS.find(x=>x.level==="中級"&&x.no===no), pool=derivedPool(no);
   openDlg(`全真模擬｜中級延伸題庫 科目${no} ${s.name}`,
@@ -541,8 +497,7 @@ function dlgDerivedPractice(no){
 function startWrongRetry(level,no){
   const w=getWrong();
   let qs=Object.keys(w).map(id=>QMAP[id]).filter(Boolean);
-  if(level==="補充") qs=qs.filter(isExtra);
-  else if(level) qs=qs.filter(q=>q.level===level&&q.subject===no);
+  if(level) qs=qs.filter(q=>q.level===level&&q.subject===no);
   if(!qs.length){alert("目前沒有符合的錯題。");return;}
   const qids=shuffle(qs).map(q=>q.id);
   startExam({qids, mode:"retry", instant:true, seconds:0,
@@ -782,7 +737,7 @@ function refreshNote(ctx,qid){const el=document.getElementById(`note-${ctx}-${qi
 /* ================= 錯題本 ================= */
 function renderWrongbook(){
   const w=getWrong();
-  const ids=Object.keys(w).sort((a,b)=>w[b].last-w[a].last);
+  const ids=Object.keys(w).filter(id=>QMAP[id]).sort((a,b)=>w[b].last-w[a].last);
   const holder=document.getElementById("wrongbook-body");
   if(!ids.length){holder.innerHTML=`<div class="empty">目前沒有錯題 🎉　完成任何測驗後，答錯的題目會自動收錄。</div>`;return;}
   // 依科目分組統計
@@ -796,7 +751,6 @@ function renderWrongbook(){
         return n?`<button class="btn" onclick="startWrongRetry('${s.level}',${s.no})">${s.level}科${s.no}（${n}）</button>`:"";
       }).join("")}
       ${[1,2,3].map(no=>{const n=ids.filter(id=>isDerived(QMAP[id])&&QMAP[id].subject===no).length;return n?`<button class="btn" onclick="startWrongRetry('延伸',${no})">延伸科${no}（${n}）</button>`:"";}).join("")}
-      ${(()=>{const n=ids.filter(id=>isExtra(QMAP[id])).length;return n?`<button class="btn" onclick="startWrongRetry('補充')">非官方補充題（${n}）</button>`:"";})()}
       <button class="btn ghost" onclick="if(confirm('清空整本錯題本？')){store.set('${WKEY}',{});updateWbBadge();renderWrongbook();}">清空錯題本</button>
     </div>`+
     ids.map(id=>{

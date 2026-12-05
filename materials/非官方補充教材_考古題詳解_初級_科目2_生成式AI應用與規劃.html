@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初級 科目 2（考古題詳解）— iPAS AI 應用規劃師 非官方補充教材</title>
+<style>
+:root{--accent:#be123c;--accent-soft:#ffe4e6;--ink:#1f2933;--muted:#647084;--line:#e2e8f0;--bg:#f7f9fb;--ok:#15803d;--ok-soft:#dcfce7;--no:#b91c1c;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.78;}
+.wrap{display:grid;grid-template-columns:280px 1fr;max-width:1400px;margin:0 auto;background:#fff;}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:24px 18px;background:#fbfdfe;border-right:1px solid var(--line);font-size:14px;}
+nav.toc h2{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:0 0 12px;}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:6px;}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);}
+nav.toc a.sub{padding-left:14px;font-size:13px;color:var(--muted);}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600;}
+nav.toc a.sess{font-weight:700;margin-top:10px;}
+nav.toc .cnt{display:inline-block;min-width:18px;text-align:center;font-size:11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;padding:0 5px;line-height:17px;}
+nav.toc .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:4px 0 6px;}
+nav.toc .grid a{padding:0;text-align:center;font-size:12px;line-height:22px;border:1px solid var(--line);border-radius:4px;color:var(--muted);}
+nav.toc .grid a.active,nav.toc .grid a:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.view{display:flex;gap:4px;margin:10px 0 6px;border:1px solid var(--line);border-radius:8px;padding:3px;}
+.view button{flex:1;font:inherit;font-size:13px;border:0;background:transparent;color:var(--muted);border-radius:6px;padding:4px 0;cursor:pointer;}
+.view button.on{background:var(--accent);color:#fff;font-weight:600;}
+html[data-qxview="sec"] #toc-sess,html[data-qxview="sess"] #toc-sec{display:none;}
+html[data-qxview="sec"] section.sess,html[data-qxview="sess"] section.secgrp{display:none;}
+main{padding:40px 52px;max-width:980px;min-width:0;}
+header.page{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:28px;}
+header.page .level{display:inline-block;background:var(--accent);color:#fff;font-size:13px;padding:3px 12px;border-radius:999px;}
+header.page h1{margin:12px 0 4px;font-size:28px;}
+header.page .sub{color:var(--muted);margin:0;}
+header.page .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+header.page .tags span{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+h2.chap{margin:46px 0 14px;padding:11px 16px;background:var(--accent);color:#fff;border-radius:8px;font-size:20px;scroll-margin-top:16px;}
+h2.chap small{font-size:13px;font-weight:400;margin-left:8px;opacity:.9;}
+h2.chap a.back{color:#fff;border-color:rgba(255,255,255,.5);margin-top:4px;}
+h2.chap a.back:hover{background:rgba(255,255,255,.15);color:#fff;}
+h4{margin:0;font-size:17px;}
+p{margin:10px 0;}
+ul,ol{margin:8px 0;padding-left:24px;}
+li{margin:4px 0;}
+code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:90%;}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;}
+a.back{float:right;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:8px;white-space:nowrap;}
+a.back:hover{color:var(--accent);border-color:var(--accent);}
+.howto{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0 6px;font-size:14px;}
+.howto div{border:1px solid var(--line);border-radius:8px;padding:8px 12px;}
+.practice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:10px 14px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:14.5px;}
+.practice label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--accent);cursor:pointer;}
+.practice input{width:18px;height:18px;accent-color:var(--accent);}
+.practice span{color:var(--muted);}
+/* 出題熱區表 */
+table.hot{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+table.hot th,table.hot td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;}
+table.hot th{color:var(--accent);font-size:13px;}
+table.hot td:first-child,table.hot th:first-child{text-align:left;}
+table.hot td:first-child a:not(.back){color:var(--ink);text-decoration:none;font-weight:600;}
+table.hot td:first-child a:not(.back):hover{color:var(--accent);}
+table.hot td.bar{width:26%;padding-left:4px;} table.hot td.bar i{display:block;height:10px;border-radius:999px;background:var(--accent);opacity:.75;min-width:3px;}
+table.hot a.back{float:none;margin-left:6px;font-size:11px;padding:0 8px;}
+/* 題卡 */
+article.q{border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:18px 0 26px;background:#fff;scroll-margin-top:16px;overflow-wrap:anywhere;}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;font-size:13px;}
+.qhead .num{font-weight:700;letter-spacing:.03em;color:#fff;background:var(--accent);padding:2px 10px;border-radius:999px;white-space:nowrap;}
+.qhead a.sec{color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;text-decoration:none;font-weight:600;}
+.qhead .links{margin-left:auto;display:flex;gap:6px;} .qhead .links a.back{float:none;margin:0;}
+article.q .stem{font-weight:600;margin:0 0 10px;font-size:15.5px;}
+article.q .opts{list-style:none;padding:0;margin:0 0 10px;}
+article.q .opts li{padding:4px 10px;border-radius:6px;} article.q .opts li .k{font-weight:700;color:var(--muted);margin-right:2px;}
+article.q .opts li.ok{background:var(--ok-soft);color:var(--ok);font-weight:600;} article.q .opts li.ok .k{color:var(--ok);}
+.fig{margin:0 0 12px;overflow-x:auto;} details.ctx{overflow-x:auto;border:1px dashed var(--accent);border-radius:10px;padding:8px 14px;margin:0 0 12px;background:var(--accent-soft);font-size:14.5px;}
+details.ctx summary{cursor:pointer;font-weight:700;color:var(--accent);} details.ctx p{margin:6px 0;}
+.fig pre,details.ctx pre{background:#f4f6f9;border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:13px;line-height:1.55;margin:8px 0;font-family:Consolas,"Cascadia Mono",Menlo,"Courier New",monospace;white-space:pre;}
+.fig img,details.ctx img{max-width:100%;height:auto;display:block;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px;}
+.fig table,details.ctx table{width:auto;max-width:100%;display:block;overflow-x:auto;margin:8px 0;font-size:14px;border-collapse:collapse;} .fig td,.fig th,details.ctx td,details.ctx th{border:1px solid var(--line);padding:3px 10px;}
+.fig .figlab,details.ctx .figlab{font-weight:700;color:var(--accent);margin:10px 0 2px;font-size:14px;}
+.fig .figlist,details.ctx .figlist{margin:6px 0;padding-left:22px;font-size:14.5px;}
+.fig .formula,details.ctx .formula{font-family:"Cambria Math","Segoe UI",serif;font-size:17px;background:#f4f5fb;border:1px dashed #c7cbe8;border-radius:6px;padding:8px 14px;margin:8px 0;}
+button.reveal{display:none;font:inherit;font-size:14px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;margin:4px 0 6px;}
+html[data-qxhide] article.q:not(.open) button.reveal{display:inline-block;}
+html[data-qxhide] article.q:not(.open) .sol{display:none;}
+html[data-qxhide] article.q:not(.open) .opts li.ok{background:transparent;color:inherit;font-weight:400;} html[data-qxhide] article.q:not(.open) .opts li.ok .k{color:var(--muted);}
+.ansline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;}
+.ansline .ans{display:inline-block;background:var(--ok);color:#fff;font-weight:700;border-radius:6px;padding:2px 12px;font-size:14px;}
+.ansline .key{font-weight:700;color:var(--accent);}
+p.quick{background:var(--accent-soft);border-radius:8px;padding:8px 14px;margin:6px 0 10px;font-size:14.5px;} p.quick .lab{font-weight:700;color:var(--accent);margin-right:6px;}
+.ask,.oa,.more,.memo{border-radius:10px;padding:10px 16px;margin:10px 0;border:1px solid;}
+.ask .tag,.oa .tag,.more .tag,.memo .tag{display:block;font-weight:700;font-size:13px;margin-bottom:2px;}
+.ask{background:#fffbeb;border-color:#fde68a;} .ask .tag{color:#b45309;} .ask p{margin:2px 0;}
+.oa{background:#f8fafc;border-color:#cbd5e1;} .oa .tag{color:#334155;}
+.oa table{border-collapse:collapse;width:100%;margin:4px 0 0;font-size:14.5px;}
+.oa td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;} .oa tr:first-child td{border-top:0;}
+.oa td.k{white-space:nowrap;font-weight:700;width:52px;} .oa tr.ok td.k{color:var(--ok);} .oa tr.no td.k{color:var(--no);}
+.oa tr.ok td{background:var(--ok-soft);}
+.more{background:#f0f7ff;border-color:#bfdbfe;} .more .tag{color:#1d4ed8;} .more ul{margin:4px 0;}
+.memo{background:#fdf4ff;border-color:#f0abfc;} .memo .tag{color:#a21caf;} .memo p{margin:2px 0;}
+p.rel{font-size:13.5px;color:var(--muted);margin:8px 0 2px;} p.rel .lab{margin-right:6px;}
+p.rel a{display:inline-block;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 10px;margin:2px 4px 2px 0;}
+p.rel a:hover{border-color:var(--accent);}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}main{padding:20px 16px}article.q{padding:14px 12px 10px}.qhead .links{margin-left:0;width:100%}table.hot{font-size:12.5px}table.hot td.bar{display:none}table.hot th.bar{display:none}}
+/* 深色 */
+[data-theme="dark"]{--ok:#4ade80;--ok-soft:#14301f;--no:#f87171;}
+[data-theme="dark"] .ask{background:#2a2410;border-color:#6b5a1f;} [data-theme="dark"] .ask .tag{color:#f5b74e;}
+[data-theme="dark"] .oa{background:#0f1522;border-color:#2b3447;} [data-theme="dark"] .oa .tag{color:#a3b1c6;}
+[data-theme="dark"] .oa tr:nth-child(even) td{background:transparent;} [data-theme="dark"] .oa tr.ok td{background:var(--ok-soft);}
+[data-theme="dark"] .more{background:#13223a;border-color:#2c4a77;} [data-theme="dark"] .more .tag{color:#8ab4ff;}
+[data-theme="dark"] .memo{background:#2a1630;border-color:#6b2f78;} [data-theme="dark"] .memo .tag{color:#f0a6ff;}
+[data-theme="dark"] .fig pre,[data-theme="dark"] details.ctx pre{background:#0f1522;border-color:#2b3447;}
+[data-theme="dark"] .fig img,[data-theme="dark"] details.ctx img{border-color:#2b3447;}
+[data-theme="dark"] .fig .formula,[data-theme="dark"] details.ctx .formula{background:#1a2133;border-color:#3b4766;}
+[data-theme="dark"] .ansline .ans{background:#166534;}
+[data-theme="dark"] table.hot tr:nth-child(even) td{background:transparent;}
+[data-theme="dark"] .qhead a.sec,[data-theme="dark"] .ansline .key,[data-theme="dark"] p.quick .lab,[data-theme="dark"] details.ctx summary,[data-theme="dark"] .practice label,[data-theme="dark"] .fig .figlab,[data-theme="dark"] details.ctx .figlab,[data-theme="dark"] p.rel a,[data-theme="dark"] table.hot td:first-child a:not(.back):hover{color:var(--accent-bright);}
+[data-theme="dark"] .qhead .num,[data-theme="dark"] .view button.on,[data-theme="dark"] nav.toc .grid a.active,[data-theme="dark"] nav.toc .grid a:hover,[data-theme="dark"] button.reveal{background:var(--accent);color:#fff;}
+</style>
+<script src="theme.js"></script>
+<script>(function(){try{var v=localStorage.getItem('ipas-qx-view');if(location.hash.indexOf('#sec-')===0)v='sec';document.documentElement.setAttribute('data-qxview',v==='sec'?'sec':'sess');if(localStorage.getItem('ipas-qx-hide')==='1')document.documentElement.setAttribute('data-qxhide','');}catch(e){document.documentElement.setAttribute('data-qxview','sess');}})();</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc">
+    <h2>題目導覽</h2>
+    <a href="index.html">← 回教材首頁</a>
+    <a href="初級_科目2_生成式AI應用與規劃.html">↗ 對照完整教材</a>
+    <a href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html">↗ 白話加強版</a>
+    <a href="初級_科目2_考前重點與試題解析.html">↗ 考前重點與試題解析</a>
+    
+    <a href="#guide">使用說明與出題熱區</a>
+    <div class="view"><button type="button" data-view="sess">依梯次</button><button type="button" data-view="sec">依考點</button></div>
+    <div id="toc-sess"><a class="sess" href="#e115d">115 年第四次</a><div class="grid"><a href="#e115d-q1" title="第 1 題" data-sec="sec2-5">1</a><a href="#e115d-q2" title="第 2 題" data-sec="sec2-1">2</a><a href="#e115d-q3" title="第 3 題" data-sec="sec2-4">3</a><a href="#e115d-q4" title="第 4 題" data-sec="sec2-5">4</a><a href="#e115d-q5" title="第 5 題" data-sec="sec2-1">5</a><a href="#e115d-q6" title="第 6 題" data-sec="sec3-1">6</a><a href="#e115d-q7" title="第 7 題" data-sec="sec3-4">7</a><a href="#e115d-q8" title="第 8 題" data-sec="sec3-1">8</a><a href="#e115d-q9" title="第 9 題" data-sec="sec3-4">9</a><a href="#e115d-q10" title="第 10 題" data-sec="sec3-4">10</a><a href="#e115d-q11" title="第 11 題" data-sec="sec3-4">11</a><a href="#e115d-q12" title="第 12 題" data-sec="sec3-1">12</a><a href="#e115d-q13" title="第 13 題" data-sec="sec5-4">13</a><a href="#e115d-q14" title="第 14 題" data-sec="sec2-2">14</a><a href="#e115d-q15" title="第 15 題" data-sec="sec3-4">15</a><a href="#e115d-q16" title="第 16 題" data-sec="sec5-4">16</a><a href="#e115d-q17" title="第 17 題" data-sec="sec5-3">17</a><a href="#e115d-q18" title="第 18 題" data-sec="sec3-3">18</a><a href="#e115d-q19" title="第 19 題" data-sec="sec3-3">19</a><a href="#e115d-q20" title="第 20 題" data-sec="sec3-1">20</a><a href="#e115d-q21" title="第 21 題" data-sec="sec3-1">21</a><a href="#e115d-q22" title="第 22 題" data-sec="sec3-3">22</a><a href="#e115d-q23" title="第 23 題" data-sec="sec3-3">23</a><a href="#e115d-q24" title="第 24 題" data-sec="sec3-3">24</a><a href="#e115d-q25" title="第 25 題" data-sec="sec3-4">25</a><a href="#e115d-q26" title="第 26 題" data-sec="sec3-1">26</a><a href="#e115d-q27" title="第 27 題" data-sec="sec3-1">27</a><a href="#e115d-q28" title="第 28 題" data-sec="sec3-1">28</a><a href="#e115d-q29" title="第 29 題" data-sec="sec6-3">29</a><a href="#e115d-q30" title="第 30 題" data-sec="sec6-2">30</a><a href="#e115d-q31" title="第 31 題" data-sec="sec5-5">31</a><a href="#e115d-q32" title="第 32 題" data-sec="sec6-5">32</a><a href="#e115d-q33" title="第 33 題" data-sec="sec5-4">33</a><a href="#e115d-q34" title="第 34 題" data-sec="sec5-4">34</a><a href="#e115d-q35" title="第 35 題" data-sec="sec4-1">35</a><a href="#e115d-q36" title="第 36 題" data-sec="sec5-5">36</a><a href="#e115d-q37" title="第 37 題" data-sec="sec4-2">37</a><a href="#e115d-q38" title="第 38 題" data-sec="sec6-2">38</a><a href="#e115d-q39" title="第 39 題" data-sec="sec4-1">39</a><a href="#e115d-q40" title="第 40 題" data-sec="sec6-2">40</a><a href="#e115d-q41" title="第 41 題" data-sec="sec5-4">41</a><a href="#e115d-q42" title="第 42 題" data-sec="sec3-3">42</a><a href="#e115d-q43" title="第 43 題" data-sec="sec5-3">43</a><a href="#e115d-q44" title="第 44 題" data-sec="sec5-5">44</a><a href="#e115d-q45" title="第 45 題" data-sec="sec5-4">45</a><a href="#e115d-q46" title="第 46 題" data-sec="sec5-6">46</a><a href="#e115d-q47" title="第 47 題" data-sec="sec6-2">47</a><a href="#e115d-q48" title="第 48 題" data-sec="sec2-4">48</a><a href="#e115d-q49" title="第 49 題" data-sec="sec6-5">49</a><a href="#e115d-q50" title="第 50 題" data-sec="sec6-5">50</a></div></div>
+    <div id="toc-sec"><a class="sub" href="#sec-sec1-1">一、職能基準與報考資格 <span class="cnt">0</span></a><a class="sub" href="#sec-sec1-2">二、初級兩科考科內容 <span class="cnt">0</span></a><a class="sub" href="#sec-sec2-1">一、基本概念與差異 <span class="cnt">2</span></a><a class="sub" href="#sec-sec2-2">二、生成式AI 對 No Code / Low Code 的強化 <span class="cnt">1</span></a><a class="sub" href="#sec-sec2-3">三、生成式AI 結合 NC/LC 的跨產業應用 <span class="cnt">0</span></a><a class="sub" href="#sec-sec2-4">四、平台選擇與評估的 6 個關鍵因素 <span class="cnt">2</span></a><a class="sub" href="#sec-sec2-5">五、生成式AI 結合 NC/LC 的挑戰與因應策略 <span class="cnt">2</span></a><a class="sub" href="#sec-sec2-6">六、市場價值與未來發展 <span class="cnt">0</span></a><a class="sub" href="#sec-sec2-7">七、AI 民主化（AI Democratization） <span class="cnt">0</span></a><a class="sub" href="#sec-sec3-1">一、技術架構與關鍵特徵 <span class="cnt">8</span></a><a class="sub" href="#sec-sec3-2">二、市場價值與影響 <span class="cnt">0</span></a><a class="sub" href="#sec-sec3-3">三、技術突破與發展方向 <span class="cnt">6</span></a><a class="sub" href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具） <span class="cnt">6</span></a><a class="sub" href="#sec-sec3-5">五、產業應用領域 <span class="cnt">0</span></a><a class="sub" href="#sec-sec4-1">一、導入時的五大評估面向 <span class="cnt">2</span></a><a class="sub" href="#sec-sec4-2">二、導入策略與實施建議 <span class="cnt">1</span></a><a class="sub" href="#sec-sec4-3">三、技術人才的培養與發展 <span class="cnt">0</span></a><a class="sub" href="#sec-sec5-1">一、四階段導入流程總覽 <span class="cnt">0</span></a><a class="sub" href="#sec-sec5-2">二、準備階段（挑選 AI 應用方案） <span class="cnt">0</span></a><a class="sub" href="#sec-sec5-3">三、設計階段（確認 AI 生成規格） <span class="cnt">2</span></a><a class="sub" href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果） <span class="cnt">6</span></a><a class="sub" href="#sec-sec5-5">五、實施／營運階段（持續發揮價值） <span class="cnt">3</span></a><a class="sub" href="#sec-sec5-6">六、ROI 的計算方式 <span class="cnt">1</span></a><a class="sub" href="#sec-sec6-1">一、風險管理重點 <span class="cnt">0</span></a><a class="sub" href="#sec-sec6-2">二、資料隱私與安全 <span class="cnt">4</span></a><a class="sub" href="#sec-sec6-3">三、倫理與偏見 <span class="cnt">1</span></a><a class="sub" href="#sec-sec6-4">四、生成式AI 與法規 <span class="cnt">0</span></a><a class="sub" href="#sec-sec6-5">五、風險的種類與風險管理策略 <span class="cnt">3</span></a></div>
+  </nav>
+  <main>
+    <header class="page">
+      <span class="level">初級 · 科目 2 · 考古題詳解</span>
+      <h1>生成式AI應用與規劃</h1>
+      <p class="sub">非官方補充教材 · 歷屆公告試題逐題詳解：考點歸屬、題意拆解、逐選項分析、觀念延伸</p>
+      <div class="tags"><span>共 50 題 · 1 個梯次</span><span>115 年第四次</span><span>官方答案取自 iPAS 公告試題</span></div>
+    </header>
+
+    <section id="guide">
+      <h2 class="chap">使用說明與出題熱區</h2>
+      <p>本科考題以導入實務為主：No-Code／Low-Code 與 RPA 的分工、提示詞設計、RAG 與微調的選擇、MCP 與 Skill 等代理元件、上線評估、成本計算與風險控管。題目常給一個「已經做了什麼、還出了什麼問題」的情境，答案通常是對症下藥、最小改動、兼顧效率與風險的那一個；一律套用同一種解法、讓 AI 自行判斷、事後才補救的選項多半是錯的。本頁把 115 年第四次 50 題逐題拆開：標出考點對應完整教材的哪一節、說明題目在問什麼、逐一分析四個選項為何對或錯，再補充觀念延伸與解題口訣。</p>
+      <div class="howto">
+        <div><b style="color:var(--accent)">🏷️ 考點歸屬</b><br>每題對應完整教材的一節，可一鍵跳回教材或白話版</div>
+        <div><b style="color:#b45309">🧭 題目在問什麼</b><br>抓題幹關鍵字、辨認題型，先想清楚再看選項</div>
+        <div><b style="color:#334155">🔍 逐選項分析</b><br>四個選項逐一說明為何對、為何錯，錯誤選項通常就是下次的考點</div>
+        <div><b style="color:#1d4ed8">📚 觀念延伸</b><br>把題目背後的觀念、公式與易混淆對照補齊</div>
+        <div><b style="color:#a21caf">💡 解題技巧</b><br>口訣、判斷順序與陷阱提醒</div>
+        <div><b style="color:var(--accent)">🔗 同考點題目</b><br>同一節的其他考題，順手一起練</div>
+      </div>
+      <div class="practice">
+        <label><input type="checkbox" id="hide-ans">練習模式：先遮住答案與詳解</label>
+        <span>勾選後每題先只看題目，按「顯示答案與詳解」再對答案；設定會記住。側欄可切換「依梯次」或「依考點」閱讀。</span>
+      </div>
+      <h4 style="margin-top:18px">出題熱區（各節題數）</h4>
+      <p style="font-size:14px;color:var(--muted);margin:4px 0 6px">依本頁考點歸屬統計；題數多的節是複習優先順序，點章節名稱可切到「依考點」檢視。</p>
+      <table class="hot"><thead><tr><th>考點（完整教材章節）</th><th>115-4</th><th>合計</th><th class="bar"></th></tr></thead><tbody><tr><td><a href="#sec-sec1-1">一、職能基準與報考資格</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec1-1">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec1-2">二、初級兩科考科內容</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec1-2">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec2-1">一、基本概念與差異</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-1">教材 ↗</a></td><td>2</td><td><b>2</b></td><td class="bar"><i style="width:25%"></i></td></tr><tr><td><a href="#sec-sec2-2">二、生成式AI 對 No Code / Low Code 的強化</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-2">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:12%"></i></td></tr><tr><td><a href="#sec-sec2-3">三、生成式AI 結合 NC/LC 的跨產業應用</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-3">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec2-4">四、平台選擇與評估的 6 個關鍵因素</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-4">教材 ↗</a></td><td>2</td><td><b>2</b></td><td class="bar"><i style="width:25%"></i></td></tr><tr><td><a href="#sec-sec2-5">五、生成式AI 結合 NC/LC 的挑戰與因應策略</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-5">教材 ↗</a></td><td>2</td><td><b>2</b></td><td class="bar"><i style="width:25%"></i></td></tr><tr><td><a href="#sec-sec2-6">六、市場價值與未來發展</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-6">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec2-7">七、AI 民主化（AI Democratization）</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-7">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec3-1">一、技術架構與關鍵特徵</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">教材 ↗</a></td><td>8</td><td><b>8</b></td><td class="bar"><i style="width:100%"></i></td></tr><tr><td><a href="#sec-sec3-2">二、市場價值與影響</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-2">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec3-3">三、技術突破與發展方向</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">教材 ↗</a></td><td>6</td><td><b>6</b></td><td class="bar"><i style="width:75%"></i></td></tr><tr><td><a href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具）</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">教材 ↗</a></td><td>6</td><td><b>6</b></td><td class="bar"><i style="width:75%"></i></td></tr><tr><td><a href="#sec-sec3-5">五、產業應用領域</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-5">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec4-1">一、導入時的五大評估面向</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-1">教材 ↗</a></td><td>2</td><td><b>2</b></td><td class="bar"><i style="width:25%"></i></td></tr><tr><td><a href="#sec-sec4-2">二、導入策略與實施建議</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-2">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:12%"></i></td></tr><tr><td><a href="#sec-sec4-3">三、技術人才的培養與發展</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-3">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec5-1">一、四階段導入流程總覽</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-1">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec5-2">二、準備階段（挑選 AI 應用方案）</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-2">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec5-3">三、設計階段（確認 AI 生成規格）</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-3">教材 ↗</a></td><td>2</td><td><b>2</b></td><td class="bar"><i style="width:25%"></i></td></tr><tr><td><a href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果）</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">教材 ↗</a></td><td>6</td><td><b>6</b></td><td class="bar"><i style="width:75%"></i></td></tr><tr><td><a href="#sec-sec5-5">五、實施／營運階段（持續發揮價值）</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-5">教材 ↗</a></td><td>3</td><td><b>3</b></td><td class="bar"><i style="width:38%"></i></td></tr><tr><td><a href="#sec-sec5-6">六、ROI 的計算方式</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-6">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:12%"></i></td></tr><tr><td><a href="#sec-sec6-1">一、風險管理重點</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-1">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec6-2">二、資料隱私與安全</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-2">教材 ↗</a></td><td>4</td><td><b>4</b></td><td class="bar"><i style="width:50%"></i></td></tr><tr><td><a href="#sec-sec6-3">三、倫理與偏見</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-3">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:12%"></i></td></tr><tr><td><a href="#sec-sec6-4">四、生成式AI 與法規</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-4">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec6-5">五、風險的種類與風險管理策略</a> <a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-5">教材 ↗</a></td><td>3</td><td><b>3</b></td><td class="bar"><i style="width:38%"></i></td></tr></tbody></table>
+    </section>
+
+    <section class="sess" id="e115d"><h2 class="chap">115 年第四次 初級 科目 2 生成式AI應用與規劃（50 題）</h2>
+<article class="q" id="e115d-q1" data-sec="sec2-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 1 題</span><a class="sec" href="#sec-sec2-5">五、生成式AI 結合 NC/LC 的挑戰與因應策略</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q1">原題卡 ↗</a></span></div>
+<p class="stem">某企業以 No-Code 平台建立供應商請款流程。系統可自動比對採購單、收貨紀錄與請款金額，三者一致時直接送入付款程序。實際運作後發現，部分請款資料格式正確且比對成功，但付款前供應商帳戶可能已被財務部門標記為暫停付款。若希望維持自動化效率又避免不當付款，下列流程設計何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 三項資料比對成功後直接付款，帳戶狀態留待財務人員於付款後定期檢查</li><li class="ok"><span class="k">(B)</span> 將帳戶狀態納入付款前判斷條件，符合暫停條件時轉入例外處理流程</li><li><span class="k">(C)</span> 三項資料比對成功後降低付款金額，待帳戶狀態恢復後再補足剩餘款項</li><li><span class="k">(D)</span> 將被暫停付款的供應商資料排除於系統之外，其請款紀錄不再進入自動流程</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 自動化流程要把關鍵控制條件放在動作前，例外狀況轉人工處理</span></div>
+<p class="quick"><span class="lab">速解</span>付款前帳戶狀態可能改變，應把它納入付款前的自動判斷條件，符合暫停條件就轉例外流程，兼顧效率與控管，(B) 正確。(A) 事後檢查已經付錯款；(C) 打折付款仍是不當付款；(D) 排除資料會讓請款紀錄失去追蹤。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>自動比對成功就付款，但付款前帳戶可能已被財務標記暫停。要「維持自動化效率又避免不當付款」：關鍵是在付款「之前」就檢查帳戶狀態。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>付款後才檢查，錢已經付出去了，無法避免不當付款。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。把帳戶狀態加入付款前的判斷條件，正常案件照常自動付款，被暫停的帳戶轉入例外處理流程，兼顧效率與控管。</td></tr><tr class="no"><td class="k">✗ C</td><td>降低金額付款仍是付款給被暫停的帳戶，而且沒有任何依據。</td></tr><tr class="no"><td class="k">✗ D</td><td>把供應商資料排除在系統之外，這些請款紀錄就無法追蹤與處理，也可能違反內控。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>設計自動化流程的原則：正常路徑（Happy Path）自動完成，例外路徑（Exception Path）清楚定義並轉給人處理。</li><li>付款、出貨、刪除資料等無法輕易回復的動作，前面要有完整的檢查條件。</li><li>No-Code 平台通常以「條件判斷」節點分流，再接到通知或人工審核節點。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>不能回頭的動作之前，先把該查的查完。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q4">115-4 第 4 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q2" data-sec="sec2-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 2 題</span><a class="sec" href="#sec-sec2-1">一、基本概念與差異</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q2">原題卡 ↗</a></span></div>
+<p class="stem">某企業預計推動採購流程數位轉型。目前各部門仍以電子郵件提出請購，企業希望建立統一的線上請購表單、分級簽核機制及進度查詢功能；另一方面，財務人員需定期登入沒有 API 串接功能的既有舊系統，查詢相關資料，再逐筆輸入財務系統。若企業希望儘量不改造既有舊系統，並大幅縮短導入時間，下列哪一種技術規劃最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 以機器人流程自動化（Robotic Process Automation, RPA）自動執行舊系統的資料查詢與輸入，並以 RPA 建立請購表單、簽核及進度查詢功能</li><li class="ok"><span class="k">(B)</span> 以 No-Code 建立請購表單、簽核及進度查詢功能，並以 RPA 自動執行舊系統與財務系統間的重複操作</li><li><span class="k">(C)</span> 以 No-Code 建立請購表單、簽核及進度查詢功能，並以人工操作舊系統與財務系統</li><li><span class="k">(D)</span> 以 No-Code 建立請購表單與簽核流程，並以 No-Code 重新建置舊系統功能後整合財務系統</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 新的表單與簽核用 No-Code 快速建置；沒有 API 的舊系統重複操作用 RPA</span></div>
+<p class="quick"><span class="lab">速解</span>新的表單、簽核與進度查詢適合 No-Code 快速建置；沒有 API 的舊系統重複查詢與輸入適合 RPA 模擬人工操作，不需改造舊系統，(B) 正確。(A) RPA 不是用來建表單與簽核介面的工具；(C) 保留人工操作沒解決痛點；(D) 重建舊系統功能違反「儘量不改造」且耗時。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩種需求：一是新建請購表單、分級簽核與進度查詢；二是在沒有 API 的舊系統查資料、再逐筆輸入財務系統。限制是儘量不改舊系統、大幅縮短導入時間。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>RPA 擅長模擬人在介面上的重複操作，不是用來建立表單、簽核流程與查詢介面的工具。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。No-Code 平台能快速建立表單、簽核與進度查詢；RPA 模擬人工登入舊系統、查詢並輸入財務系統，不需要舊系統提供 API，也不必改造它。</td></tr><tr class="no"><td class="k">✗ C</td><td>舊系統與財務系統之間仍靠人工操作，最耗時的重複工作沒有改善。</td></tr><tr class="no"><td class="k">✗ D</td><td>用 No-Code 重建舊系統功能，等於改造甚至取代舊系統，違反限制，也耗時。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>RPA（機器人流程自動化）：模擬人在畫面上點擊、輸入、複製貼上，適合規則固定、重複性高、系統沒有 API 的工作。</li><li>RPA 的弱點：畫面改版就可能失效，需要持續維護；有 API 時，優先用 API 串接較穩定。</li><li>No-Code 適合由業務人員快速建立表單、流程與簡單應用；需要客製邏輯時可改用 Low-Code。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>新流程用 No-Code 蓋；舊系統沒 API 用 RPA 代打。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q5">115-4 第 5 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q3" data-sec="sec2-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 3 題</span><a class="sec" href="#sec-sec2-4">四、平台選擇與評估的 6 個關鍵因素</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q3">原題卡 ↗</a></span></div>
+<p class="stem">某醫療院所考慮以 No-Code 平台建立用藥紀錄管理系統，系統涉及病患個資，需依不同職務限制資料存取範圍，並保留操作紀錄供後續查核。院方正在比較不同平台，下列哪一種平台特性最符合此系統的需求？</p>
+<ul class="opts"><li><span class="k">(A)</span> 平台主打快速建置與豐富的醫療流程範本，可設定基本使用權限、建立自動化派工流程，並支援定期檔案批次同步</li><li class="ok"><span class="k">(B)</span> 平台支援依角色設定資料存取範圍、保留完整操作紀錄及資料保護措施，並提供標準 API 介面進行資料交換</li><li><span class="k">(C)</span> 平台主打高彈性客製化與視覺化流程，提供資料加密及完整操作紀錄，所有使用者採相同的資料存取範圍</li><li><span class="k">(D)</span> 平台強調跨平台相容性與自動化工作流，可設定不同使用角色，並提供跨系統資料匯入與匯出工具</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 涉及個資：依角色限制存取、完整操作紀錄、資料保護，並有標準 API</span></div>
+<p class="quick"><span class="lab">速解</span>涉及病患個資需要角色型存取控制（RBAC）、完整稽核紀錄與資料保護，並能以標準 API 交換資料，(B) 正確。(A) 只有基本權限且僅批次同步，缺稽核要求；(C) 所有人存取範圍相同，違反最小權限；(D) 偏重相容與匯出入，缺資料存取範圍控管細節、稽核與保護。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>需求明確列出：系統涉及病患個資、要依職務限制存取範圍、要保留操作紀錄供查核。逐一檢查每個平台是否「全部」符合，而不是只符合一部分。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>範本與流程豐富，但只有基本權限，沒有提到操作紀錄；批次同步也不是安全的資料交換方式。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。依角色設定存取範圍（以角色為基礎的存取控制）、完整操作紀錄（稽核軌跡）、資料保護措施都符合，標準 API 也便於與院內其他系統安全地交換資料。</td></tr><tr class="no"><td class="k">✗ C</td><td>有加密與操作紀錄，但所有使用者存取範圍相同，違反依職務限制的需求。</td></tr><tr class="no"><td class="k">✗ D</td><td>能設定角色，但重點在相容與匯出匯入，沒有提到依角色限制資料範圍、操作紀錄與資料保護。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>以角色為基礎的存取控制（RBAC）：依職務（醫師、藥師、行政）給予不同權限，並遵守最小權限原則。</li><li>稽核軌跡（Audit Trail）：記錄誰在何時對哪些資料做了什麼操作，是醫療、金融系統的基本要求。</li><li>評估 No-Code／Low-Code 平台時，安全性與合規是關鍵面向之一，其他還有整合能力、擴展性、成本、易用性、供應商支援等。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>個資系統：權限分級、留下紀錄、資料保護，缺一不可。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q48">115-4 第 48 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q4" data-sec="sec2-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 4 題</span><a class="sec" href="#sec-sec2-5">五、生成式AI 結合 NC/LC 的挑戰與因應策略</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q4">原題卡 ↗</a></span></div>
+<p class="stem">某連鎖健身場館規劃以 Low-Code 平台建置團體課程預約系統。會員登入、課程表單及通知可使用平台現成元件，既有會員與付款系統亦可透過標準 API 串接；但熱門課程開放預約時會有大量會員同時操作，候補順位須依會員方案、取消紀錄及場館規則即時計算。在縮短開發時間且不改變既有候補規則的前提下，下列做法何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 全程使用 Low-Code 平台，將候補規則改成平台內建的先到先得，以降低開發及維護成本</li><li><span class="k">(B)</span> 改為全系統自行開發，避免 Low-Code 平台受到尖峰負載及元件功能限制，並保留所有調整彈性</li><li class="ok"><span class="k">(C)</span> 以 Low-Code 平台處理表單、通知及系統串接，候補計算另以自訂程式處理，並先測試尖峰量能與使用成本</li><li><span class="k">(D)</span> 各場館分別建立 Low-Code 預約系統，候補結果於每日結束後彙整，以分散熱門課程的使用流量</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 現成元件交給 Low-Code，複雜即時計算用自訂程式，並先測尖峰量能</span></div>
+<p class="quick"><span class="lab">速解</span>現成元件與標準 API 部分交給 Low-Code；高併發且規則複雜的候補計算以自訂程式處理，並先測試尖峰量能與成本，(C) 正確。(A) 改掉候補規則違反題目限制；(B) 全部自行開發失去縮短時程的好處；(D) 每日彙整無法即時遞補。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>一般功能（登入、表單、通知、API 串接）平台都有現成元件；困難的是熱門課程時大量同時操作，以及候補順位要依多項規則即時計算。前提是縮短開發時間、不改變候補規則。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>把候補規則改成先到先得，違反「不改變既有候補規則」的前提。</td></tr><tr class="no"><td class="k">✗ B</td><td>全部自行開發，失去 Low-Code 縮短開發時間的好處。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。標準功能用平台元件快速完成，平台難以處理的複雜候補計算以自訂程式處理；並在上線前測試尖峰負載與使用成本，避免熱門課程開放時系統撐不住。</td></tr><tr class="no"><td class="k">✗ D</td><td>每日結束後才彙整候補結果，無法即時遞補，也讓各場館規則不一致。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>Low-Code 的常見限制：高併發效能、複雜商業邏輯、深度客製介面、供應商鎖定。</li><li>Low-Code 平台多半允許插入自訂程式碼或呼叫外部服務，用來補足元件不足的部分。</li><li>許多平台依使用者數、執行次數或 API 呼叫量計費，尖峰流量大時要事先估算成本。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>能用元件就用元件，元件做不到的才寫程式；上線前先壓測。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q1">115-4 第 1 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q5" data-sec="sec2-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 5 題</span><a class="sec" href="#sec-sec2-1">一、基本概念與差異</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q5">原題卡 ↗</a></span></div>
+<p class="stem">某物流公司希望建立內部異常處理系統。一般情況下，系統可依訂單狀態與延遲時間套用既有規則，自動通知負責人；但部分大型客戶另有特殊合約條件，處理方式需依多項即時營運資料進行客製判斷，而現有平台元件無法完整支援。若希望兼顧開發效率與特殊需求，下列作法何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 所有流程均改以傳統程式重新開發，以避免視覺化元件限制後續功能</li><li><span class="k">(B)</span> 將特殊判斷拆成更多平台既有元件，確保所有功能均不使用自訂程式</li><li><span class="k">(C)</span> 將特殊客戶資料轉為一般客戶格式，使全部案件共用相同的處理規則</li><li class="ok"><span class="k">(D)</span> 一般流程使用平台既有元件，特殊判斷則透過自訂程式或服務擴充處理</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 Low-Code：一般流程用平台元件，特殊需求用自訂程式或外部服務擴充</span></div>
+<p class="quick"><span class="lab">速解</span>一般流程用平台元件快速完成，平台無法支援的特殊客製判斷以自訂程式或服務擴充，是 Low-Code 的典型混合做法，(D) 正確。(A) 全部重寫效率低；(B) 硬用元件拼湊仍受限且難維護；(C) 扭曲資料套一般規則會違反合約。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>一般異常可以用既有規則自動通知；但大型客戶的特殊合約需要依即時營運資料做客製判斷，平台元件無法支援。要兼顧開發效率與特殊需求。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>全部改用傳統程式重新開發，為了少數特殊情況犧牲了大部分流程的開發效率。</td></tr><tr class="no"><td class="k">✗ B</td><td>把特殊判斷硬拆成許多元件，題目已說平台元件無法完整支援；即使勉強拼湊，也很難維護。</td></tr><tr class="no"><td class="k">✗ C</td><td>把特殊客戶當一般客戶處理，等於不遵守合約條件。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。這正是 Low-Code 的典型用法：大部分流程用視覺化元件快速完成，平台不足的部分透過自訂程式或外部服務擴充。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>No-Code：完全不寫程式，適合業務人員；Low-Code：以視覺化為主，允許加入程式碼，適合需要客製的應用。</li><li>把特殊邏輯寫成獨立服務（例如 API），平台只負責呼叫，之後規則變更也比較好維護。</li><li>本梯次第 4 題同一觀念：現成元件加上自訂程式的混合做法。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>八成用元件，兩成寫程式補。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q2">115-4 第 2 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q6" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 6 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q6">原題卡 ↗</a></span></div>
+<p class="stem">某保險公司建立 AI 理賠規章查詢系統，並採用檢索增強生成（Retrieval-Augmented Generation，RAG）架構。知識庫保留歷次修訂版本，且每份文件均已標記適用險種、生效日期及失效日期。測試發現，新舊規章內容相近時，系統有時會引用不適用於案件發生日期的版本。在保留歷史版本的前提下，為降低上述情形，應如何調整檢索流程？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 先依案件條件篩選適用版本，再從篩選結果中進行語意檢索</li><li><span class="k">(B)</span> 先對所有版本進行語意檢索，再優先採用上傳時間較新的文件</li><li><span class="k">(C)</span> 先將案件日期加入查詢文字，再由模型比較各版本內容後決定</li><li><span class="k">(D)</span> 先依語意相似程度重排所有版本，再選擇修訂日期最近的文件</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 版本適用性是結構化條件：先用中繼資料篩選適用版本，再做語意檢索</span></div>
+<p class="quick"><span class="lab">速解</span>版本適用性由險種與生效／失效日期決定，屬結構化條件，應先以中繼資料過濾出案件日期適用的版本，再做語意檢索，(A) 正確。(B)、(D) 取最新版本不等於適用案件發生日的版本；(C) 只靠模型比較內容相近的版本容易出錯。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>每份規章都有險種、生效日期、失效日期等標記，但新舊版本內容很相似，語意檢索分不出來。要在保留歷史版本的前提下，讓系統引用「案件發生日適用」的版本。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。先依險種與案件日期，用生效、失效日期篩出適用的版本，再在這些版本中做語意檢索；不適用的版本根本不會被取回。</td></tr><tr class="no"><td class="k">✗ B</td><td>上傳時間較新的文件不一定適用於案件發生日，例如去年的案件應該適用當時的規章。</td></tr><tr class="no"><td class="k">✗ C</td><td>把日期寫進查詢文字，語意檢索仍無法精確比對日期範圍；再交給模型比較相似的版本，也容易出錯。</td></tr><tr class="no"><td class="k">✗ D</td><td>選擇修訂日期最近的版本，同樣不等於案件發生日適用的版本。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>中繼資料過濾（Metadata Filtering）：依日期、類別、部門、權限等結構化欄位先篩選，再做向量檢索，大部分向量資料庫都支援。</li><li>語意檢索擅長找「意思相近」的內容，不擅長判斷日期、數字範圍等精確條件，兩者應搭配使用。</li><li>同樣的做法也適用於權限控管：先過濾使用者有權限讀取的文件，再檢索。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>能用條件篩的先篩，剩下的再交給語意檢索。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q26">115-4 第 26 題</a><a href="#e115d-q27">115-4 第 27 題</a><a href="#e115d-q28">115-4 第 28 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q7" data-sec="sec3-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 7 題</span><a class="sec" href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q7">原題卡 ↗</a></span></div>
+<p class="stem">某食品公司使用生成式 AI 撰寫相關管道包含包裝標示、官網介紹及社群貼文。公司發現，產品資訊調整後，部分管道仍引用舊內容；此外，修改其中一種文案的字數或用語要求時，偶爾也會影響其他管道的輸出。若希望在維持各管道內容要求的同時，降低產品資訊更新與提示詞維護所造成的不一致，下列哪一種提示詞設計最符合需求？</p>
+<ul class="opts"><li><span class="k">(A)</span> 將產品資訊與三種管道規則整合於單一提示詞，每次指定需要產生的內容類型</li><li><span class="k">(B)</span> 為三種管道分別建立完整提示詞，各自保存產品資訊、撰寫規則及輸出範例</li><li class="ok"><span class="k">(C)</span> 將核准產品資訊集中管理，各管道另行設定專屬規則與輸出格式後分別生成</li><li><span class="k">(D)</span> 將各管道歷史文案集中提供模型參考，由模型依文案特徵判斷適用資訊與格式</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 產品資訊集中為單一來源，各管道只維護自己的規則與格式</span></div>
+<p class="quick"><span class="lab">速解</span>單一事實來源：核准的產品資訊集中管理，各管道只維護自己的規則與格式，更新一次即全部生效且互不干擾，(C) 正確。(A) 單一大提示詞改一處易影響其他管道；(B) 資訊重複三份，更新容易不同步；(D) 歷史文案含舊資訊且規則不明確。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩個問題：產品資訊更新後部分管道仍用舊內容，以及改一個管道的規則會影響其他管道。要同時解決「資訊不同步」與「規則互相干擾」。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>全部塞在同一個提示詞裡，修改某個管道的規則就可能影響其他管道的輸出，正是目前的問題。</td></tr><tr class="no"><td class="k">✗ B</td><td>每個管道各存一份產品資訊，更新時要改三處，容易漏改，造成資訊不一致。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。核准的產品資訊集中管理，更新一次三個管道都用到最新內容；各管道的規則與格式分開設定，修改時互不影響。</td></tr><tr class="no"><td class="k">✗ D</td><td>歷史文案可能含有舊資訊，讓模型自行判斷適用格式，規則也不明確。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>提示詞也應模組化：把「資料」與「指示」分開，資料由系統帶入，指示依用途分別維護。</li><li>提示詞範本化：例如「{產品資訊}＋{管道規則}＋{輸出格式}」，變更時只需改動對應的部分。</li><li>建立提示詞的版本管理與測試案例，修改後確認各管道輸出仍符合要求。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>資料只放一份，規則各管各的。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q15">115-4 第 15 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q8" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 8 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q8">原題卡 ↗</a></span></div>
+<p class="stem">某電商團隊準備引進生成式 AI 工具，希望將設計師繪製的手繪商品頁版面配置圖轉換為可供後續開發與設計說明的結構化網頁原型規格檔。該配置圖同時包含圖像元素（商品圖片位置、操作流程箭頭）與文字標註（按鈕文字、區塊層級）。團隊在評估候選 AI 工具時，應優先確認該工具具備下列何種能力？</p>
+<ul class="opts"><li><span class="k">(A)</span> 辨識圖中文字並轉換為可編輯文字的光學字元辨識（OCR）能力</li><li class="ok"><span class="k">(B)</span> 結合圖像配置與文字標註進行綜合理解，並產生結構化輸出的多模態能力</li><li><span class="k">(C)</span> 依商品頁的整體外觀判斷其網站類型的圖像分類能力</li><li><span class="k">(D)</span> 根據文字描述重新繪製不同配色及風格頁面的圖像生成能力</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 同時理解圖像配置與文字標註、輸出結構化規格：多模態能力</span></div>
+<p class="quick"><span class="lab">速解</span>需求是同時理解手繪圖中的版面配置、箭頭與文字標註，並輸出結構化規格，需要多模態理解與結構化生成，(B) 正確。(A) OCR 只轉文字、看不懂配置關係；(C) 圖像分類只給類別；(D) 生成新圖不是需求。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>輸入是手繪版面圖，同時有圖像元素（圖片位置、流程箭頭）與文字標註（按鈕文字、區塊層級），輸出要是結構化的網頁原型規格。要找能把兩者一起理解並轉成結構化輸出的能力。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>OCR 只能把圖中的文字轉成可編輯文字，看不懂版面配置、箭頭代表的流程，也不會產出規格。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。多模態模型能同時理解影像中的位置關係與文字內容，再依要求輸出結構化的規格（例如 JSON 或 HTML 結構）。</td></tr><tr class="no"><td class="k">✗ C</td><td>圖像分類只會給出一個類別標籤（例如「電商網站」），無法描述版面細節。</td></tr><tr class="no"><td class="k">✗ D</td><td>圖像生成是產生新的圖片，與「把手繪圖轉成規格」的需求方向相反。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>多模態（Multimodal）：模型能處理多種資料型態，例如文字、影像、聲音、影片，並理解它們之間的關係。</li><li>常見應用：圖表解讀、文件理解（表單、發票）、截圖轉程式碼、影像問答。</li><li>評估工具時要用實際的手繪稿測試，而不是只看支援的功能清單（本梯次第 13 題）。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>圖和字要一起看懂：多模態。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q26">115-4 第 26 題</a><a href="#e115d-q27">115-4 第 27 題</a><a href="#e115d-q28">115-4 第 28 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q9" data-sec="sec3-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 9 題</span><a class="sec" href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q9">原題卡 ↗</a></span></div>
+<p class="stem">某製造公司使用生成式 AI，依據工程師撰寫的設備控制規格，例如機台啟停條件、警報門檻及異常處理方式，自動生成產線控制系統使用的領域專用語言（Domain-Specific Language, DSL）程式碼草稿。雖然已在提示詞中提供 DSL 語法說明及範例，但當控制規格包含多項條件與例外情況時，模型仍經常遺漏部分規則。下列哪一種提示詞設計最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 指定模型扮演控制系統工程師，並要求直接依完整規格一次生成程式碼草稿</li><li class="ok"><span class="k">(B)</span> 將完整規格分成數個處理步驟，要求模型依序完成各部分，再整合並檢查程式碼草稿</li><li><span class="k">(C)</span> 增加數個語法正確的程式碼範例，要求模型仿照結構最相近的範例生成程式碼草稿</li><li><span class="k">(D)</span> 要求模型先將完整規格濃縮為較短的需求摘要，再依摘要一次生成程式碼草稿</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 規格多條件、多例外時容易遺漏：把任務拆成步驟，依序完成再整合檢查</span></div>
+<p class="quick"><span class="lab">速解</span>多條件與例外容易遺漏時，用任務分解（逐步處理各部分，再整合檢查）降低單次負擔，(B) 正確。(A) 角色設定加一次生成沒有處理遺漏；(C) 模仿相近範例可能漏掉本次特有規則；(D) 先濃縮需求更容易丟失條件。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>已經提供語法說明與範例，但規格條件多、例外多時，模型仍常遺漏規則。問題不在語法，而在一次要處理的內容太多。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>指定角色有助於語氣與觀點，但仍要求一次完成全部規格，遺漏問題沒有解決。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。把規格拆成啟停條件、警報門檻、異常處理等部分，讓模型逐一完成，最後整合並檢查每條規則是否都已實作，可以降低遺漏。</td></tr><tr class="no"><td class="k">✗ C</td><td>更多範例能幫助語法正確，但模仿「最相近」的範例，反而可能漏掉這次規格特有的條件。</td></tr><tr class="no"><td class="k">✗ D</td><td>先把規格濃縮成摘要，條件與例外更容易在摘要時被省略。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>任務分解（Task Decomposition）與提示鏈（Prompt Chaining）：一次只處理一部分，前一步的輸出作為下一步的輸入。</li><li>可以要求模型先列出規格中的所有條件清單，再逐條產生程式碼並標示對應的條件，最後對照清單檢查。</li><li>控制系統等高風險程式碼，產生後仍要由工程師審查並在模擬環境測試。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>一次做太多就會漏：拆開做，最後再對清單。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q15">115-4 第 15 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q10" data-sec="sec3-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 10 題</span><a class="sec" href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q10">原題卡 ↗</a></span></div>
+<p class="stem">某電商使用生成式 AI 分析客訴內容，輸出主要問題類別及客服回覆建議，並在提示中提供各類別的標示範例。測試發現，客訴只涉及單一問題時，輸出大致符合要求；但同時提到「商品損壞」與「退款未入帳」等情況時，模型選擇的主要類別不一致，連帶使回覆重點偏離。在不調整模型參數的前提下，下列哪一種提示調整方式最適當？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 加入同時涉及多項問題的標註範例，並說明主要類別及回覆重點的判斷優先順序</li><li><span class="k">(B)</span> 增加各類別的典型標註範例，並維持不同類別的範例數量與內容長度大致一致</li><li><span class="k">(C)</span> 增加各類別常見關鍵字及對應範例，並要求模型依關鍵字符合程度決定主要類別</li><li><span class="k">(D)</span> 加入多項問題的歷史客訴範例，並要求模型自行歸納主要類別及回覆重點的判斷方式</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 問題出在多重問題時缺判定準則：補上多問題範例並寫明優先順序</span></div>
+<p class="quick"><span class="lab">速解</span>問題出在多重問題時缺乏判定準則，應提供多問題標註範例並明定主要類別與回覆重點的優先順序，(A) 正確。(B)、(C) 仍以單一類別或關鍵字比對為主，無法解決取捨；(D) 讓模型自行歸納，判準仍不明確、結果依舊不穩。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>單一問題的客訴輸出正常，只有同時提到多個問題時，主要類別的選擇不一致。關鍵是模型不知道「多個問題同時出現時，哪個是主要的」。限制是不能調整模型參數。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。加入同時涉及多項問題的範例，並寫明判斷主要類別與回覆重點的優先順序（例如涉及金錢的退款問題優先），模型就有一致的依據。</td></tr><tr class="no"><td class="k">✗ B</td><td>增加典型的單一類別範例，不會告訴模型多問題時該怎麼取捨。</td></tr><tr class="no"><td class="k">✗ C</td><td>依關鍵字符合程度判斷，兩個問題的關鍵字可能一樣多，仍然沒有判定準則。</td></tr><tr class="no"><td class="k">✗ D</td><td>提供範例但要模型「自行歸納」判斷方式，準則仍不明確，結果依舊可能不一致。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>少樣本提示的範例應涵蓋容易出錯的邊界情況，而不只是典型情況。</li><li>明確的規則（判斷準則）加上示範（範例），比只給其中一種更穩定。</li><li>也可以改成輸出「所有問題類別＋主要類別」，讓後續流程依需要處理多個問題。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>哪裡不一致，就在哪裡補規則和範例。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q15">115-4 第 15 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q11" data-sec="sec3-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 11 題</span><a class="sec" href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q11">原題卡 ↗</a></span></div>
+<p class="stem">某物流公司利用生成式 AI 讀取客戶反映配送問題的客服信件，擷取訂單編號、聯絡方式及配送地址，並自動建立配送異常案件表單。模型輸出的欄位名稱與格式均符合系統要求，但當信件同時出現帳單地址與配送地址時，模型有時會將帳單地址填入配送地址欄位。若要在維持既有輸出格式下優先改善此問題，下列哪一項提示調整最適當？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 明確定義兩類地址的判斷規則，並提供同時包含兩類地址的輸入與正確輸出範例</li><li><span class="k">(B)</span> 將配送地址設為必填欄位，並加強檢查欄位名稱及資料格式</li><li><span class="k">(C)</span> 降低模型生成的隨機性，並再次強調三個欄位必須依固定順序輸出</li><li><span class="k">(D)</span> 增加僅含單一地址的信件範例，並要求模型選擇內容最詳細完整的地址填入欄位</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 格式正確但欄位語意混淆：定義判斷規則並提供易混淆情況的範例</span></div>
+<p class="quick"><span class="lab">速解</span>格式正確但欄位語意混淆，需在提示中定義帳單地址與配送地址的判斷規則，並提供同時含兩者的正確範例，(A) 正確。(B) 必填與格式檢查抓不到填錯內容；(C) 降低隨機性只讓錯誤更穩定；(D) 單一地址範例學不到區辨，「最詳細」也不是正確判準。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>輸出的欄位名稱與格式都正確，問題是信件同時有帳單地址與配送地址時，模型會填錯。要在維持既有格式下優先改善「填錯內容」的問題。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。在提示中明確定義兩種地址的區別（例如「送至」「收件地址」為配送地址），並提供同時出現兩種地址的範例與正確輸出，直接針對混淆的情況教模型。</td></tr><tr class="no"><td class="k">✗ B</td><td>必填與格式檢查只能確認有填、格式對，抓不到把帳單地址填進配送欄位的錯誤。</td></tr><tr class="no"><td class="k">✗ C</td><td>降低隨機性只會讓錯誤更穩定，強調欄位順序也與填錯內容無關。</td></tr><tr class="no"><td class="k">✗ D</td><td>只含單一地址的範例學不到如何區分兩種地址；「選最詳細的地址」也不是正確的判斷依據。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>資訊擷取的常見錯誤：欄位張冠李戴、遺漏、捏造不存在的資訊；格式檢查無法發現語意錯誤。</li><li>可要求模型在輸出時附上擷取依據（原文片段），方便自動或人工核對。</li><li>把容易混淆的情況整理成測試案例，每次修改提示後重新驗證。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>格式對不代表內容對；在容易搞混的地方給規則和例子。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q15">115-4 第 15 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q12" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 12 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q12">原題卡 ↗</a></span></div>
+<p class="stem">某公司將設備維修手冊建立為 RAG 知識庫。手冊中的故障處理通常包含「適用機型、故障現象、檢查條件、處理步驟」等連續內容。測試發現，系統常能找到包含故障名稱的片段，卻漏掉緊接其後的重要處理條件。若主要問題來自文件切分方式，下列調整何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 依固定字數切成更短片段，使故障名稱更容易單獨被檢索到</li><li class="ok"><span class="k">(B)</span> 依文件結構與語意單元切分，適度保留相鄰內容及必要的上下文</li><li><span class="k">(C)</span> 將所有手冊合併成單一大型文件，每次完整提供給模型進行判斷</li><li><span class="k">(D)</span> 移除處理條件較多的段落，使每個片段只保留主要故障與處理方式</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 切分破壞語意完整：依文件結構與語意單元切分，保留相鄰內容</span></div>
+<p class="quick"><span class="lab">速解</span>漏掉相鄰的重要條件是切分破壞語意完整性，應依文件結構與語意單元切分，並保留重疊或上下文，(B) 正確。(A) 切更短會更碎；(C) 整份丟給模型成本高且受上下文限制；(D) 刪除條件直接損失關鍵資訊。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>手冊的故障處理是一段連續內容（機型、現象、條件、步驟），系統能找到故障名稱的片段，卻漏掉緊接其後的處理條件。題目指定問題出在切分方式。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>切得更短，故障名稱與處理條件更容易被切到不同片段，問題更嚴重。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。依標題、段落等文件結構與完整的語意單元切分，讓同一個故障的機型、現象、條件與步驟留在同一片段，並保留適度重疊或上下文。</td></tr><tr class="no"><td class="k">✗ C</td><td>把全部手冊一次交給模型，成本高、受上下文長度限制，模型也容易忽略重要細節。</td></tr><tr class="no"><td class="k">✗ D</td><td>刪除條件多的段落，等於丟掉關鍵資訊。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>常見切分方式：固定長度切分（簡單但可能切斷語意）、依結構切分（標題、段落、表格）、語意切分（依內容主題變化）。</li><li>重疊切分（Overlap）：相鄰片段保留部分重複內容，避免重要資訊剛好被切在邊界。</li><li>也可採「小片段檢索、大片段提供」：用較小的片段比對，命中後把所屬的整段內容交給模型。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>一個完整的故障處理，就要放在同一塊。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q26">115-4 第 26 題</a><a href="#e115d-q27">115-4 第 27 題</a><a href="#e115d-q28">115-4 第 28 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q13" data-sec="sec5-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 13 題</span><a class="sec" href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q13">原題卡 ↗</a></span></div>
+<p class="stem">某電商平台評估多模態生成式 AI（Multimodal Generative AI）工具，希望同時分析商品文字說明與商品圖片，協助檢查兩者內容是否一致，例如顏色、規格不符。若要評估該工具能否勝認此任務，下列哪一種作法最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 確認具有多語言翻譯文字能力</li><li><span class="k">(B)</span> 分別測試工具理解商品文字與辨識商品圖片的效果</li><li class="ok"><span class="k">(C)</span> 使用實際商品案例，同時輸入文字說明與商品圖片，測試其整合不同資料型態進行判斷的效果</li><li><span class="k">(D)</span> 選用可處理最多資料型態的工具，並以支援的資料種類作為判斷實際應用能力的主要依據</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 評估多模態工具：用實際案例同時輸入文字與圖片，測整合判斷的效果</span></div>
+<p class="quick"><span class="lab">速解</span>任務是檢查圖片與文字是否一致，應用實際商品案例同時輸入兩種資料，測整合判斷能力，(C) 正確。(A) 翻譯能力無關；(B) 分開測不代表能跨模態比對；(D) 支援資料種類多不代表任務表現好。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>任務是檢查商品文字說明與圖片是否一致（顏色、規格）。評估工具能否勝任，關鍵是測「跨模態比對」這個實際任務，而不是個別能力或規格。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>多語言翻譯與本任務無關。</td></tr><tr class="no"><td class="k">✗ B</td><td>分別測文字理解與圖片辨識都很好，不代表能把兩者對照、找出不一致。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。用真實的商品案例（包含一致與不一致的情況）同時輸入文字與圖片，直接測試工具能否判斷兩者是否相符，最能反映實際表現。</td></tr><tr class="no"><td class="k">✗ D</td><td>支援的資料種類多，不代表在這個任務上表現好。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>POC（概念驗證）的原則：用實際業務資料、實際任務測試，並事先定義成功標準（例如找出不一致的比例）。</li><li>測試資料應包含刻意設計的不一致案例（顏色不同、尺寸不同），才能衡量偵測能力。</li><li>評估結果要同時看準確度、處理速度與成本。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>要測什麼任務，就拿真的案例測那個任務。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q16">115-4 第 16 題</a><a href="#e115d-q33">115-4 第 33 題</a><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q41">115-4 第 41 題</a><a href="#e115d-q45">115-4 第 45 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q14" data-sec="sec2-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 14 題</span><a class="sec" href="#sec-sec2-2">二、生成式AI 對 No Code / Low Code 的強化</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-2">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q14">原題卡 ↗</a></span></div>
+<p class="stem">某企劃人員使用 Vibe Coding 製作活動報名網站。系統目前已有「一般票、學生票與候補名單」三種流程。當企劃人員請 AI 新增「取消報名後自動釋出名額」功能時，AI 雖完成新功能，卻同時改動原本的票種判斷邏輯，造成部分學生票名額計算錯誤。若要降低後續修改再次影響既有功能的機率，下列哪一種提示方式最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 只描述「新增取消後釋出名額功能」，讓 AI 自行判斷哪些既有邏輯需要一併調整</li><li><span class="k">(B)</span> 要求 AI 自行比較舊版與新版後決定最佳修改方式</li><li><span class="k">(C)</span> 要求 AI 先重新整理與新功能相關的票種及候補流程，再依整理後的結構加入取消功能</li><li class="ok"><span class="k">(D)</span> 在提出新需求時，同時說明既有票種規則、不可更動的流程，以及新增功能預期影響的範圍</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 Vibe Coding 修改時要明確說明既有規則、不可更動的部分與影響範圍</span></div>
+<p class="quick"><span class="lab">速解</span>提出需求時同時交代既有規則、不可更動的部分與影響範圍，等於給明確的限制條件，降低誤改，(D) 正確。(A)、(B) 讓 AI 自行決定正是問題來源；(C) 要求先重整既有流程反而擴大改動範圍。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>AI 新增功能時順便改動了原本的票種邏輯，造成錯誤。要降低之後修改再次影響既有功能的機率，關鍵是在提出需求時給 AI 明確的限制。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>只描述新功能、讓 AI 自行判斷要改哪些地方，正是這次誤改的原因。</td></tr><tr class="no"><td class="k">✗ B</td><td>讓 AI 自行比較並決定修改方式，仍沒有告訴它哪些不能動。</td></tr><tr class="no"><td class="k">✗ C</td><td>先重新整理既有流程，反而擴大了改動範圍，更可能影響原本正常的功能。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。同時說明現有票種規則、不可更動的流程，以及新功能預期影響的範圍，等於替 AI 劃出修改邊界，降低誤改的機率。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>Vibe Coding：以自然語言描述需求，讓 AI 產生與修改程式，使用者不一定逐行理解程式碼。</li><li>降低風險的做法：每次只改一個功能、修改前保留版本（如 Git）、準備測試案例在修改後重新驗證既有功能。</li><li>非技術人員使用 Vibe Coding 時，更需要測試與版本管理，因為不易從程式碼看出副作用。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>告訴 AI 要做什麼，也要告訴它什麼不能動。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q15" data-sec="sec3-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 15 題</span><a class="sec" href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q15">原題卡 ↗</a></span></div>
+<p class="stem">某企業希望依工作需求選擇合適的 AI 輔助工具，並避免為一次性工作進行不必要的專案設定。業務部門偶爾需要為單次銷售報表撰寫 Excel 巨集或資料查詢腳本，各項任務彼此獨立，不涉及既有程式專案；工程部門則需維護大型訂單系統，程式分散在多個檔案中，修改一處可能連帶影響其他程式。下列工具選用方式何者最合理？</p>
+<ul class="opts"><li><span class="k">(A)</span> 業務部門與工程部門皆使用一般文字生成型聊天工具，工程部門再將大型系統的維護工作拆成多次獨立提問</li><li><span class="k">(B)</span> 業務部門與工程部門皆使用整合式程式碼輔助工具，並分別建立專案索引後再處理簡單腳本及大型系統</li><li class="ok"><span class="k">(C)</span> 業務部門使用一般文字生成型聊天工具取得簡單腳本建議；工程部門使用可理解專案整體脈絡的整合式程式碼輔助工具</li><li><span class="k">(D)</span> 業務部門使用整合式程式碼輔助工具管理簡單腳本；工程部門將主要程式碼片段貼入一般文字生成型聊天工具處理</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 一次性獨立腳本用聊天工具；跨多檔案的大型系統用能理解專案脈絡的程式輔助工具</span></div>
+<p class="quick"><span class="lab">速解</span>一次性獨立腳本用一般聊天工具即可，免專案設定；跨多檔案的大型系統需要能理解專案脈絡的整合式程式輔助工具，(C) 正確。(A) 大型系統拆成獨立提問缺少脈絡；(B) 為簡單腳本建索引是不必要的設定；(D) 兩者選用顛倒。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>業務部門是偶爾、彼此獨立的小腳本，不涉及既有專案；工程部門是多檔案、互相影響的大型系統。依任務性質選工具，並避免不必要的專案設定。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>大型系統拆成多次獨立提問，AI 看不到檔案之間的關係，修改一處可能影響其他程式卻不自知。</td></tr><tr class="no"><td class="k">✗ B</td><td>業務部門的一次性腳本也去建立專案索引，是不必要的設定。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。單次獨立的腳本用一般聊天工具就能快速取得；大型系統需要能讀取整個專案、理解檔案相依關係的整合式程式輔助工具。</td></tr><tr class="no"><td class="k">✗ D</td><td>兩個部門的工具選用正好相反。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>整合式程式輔助工具（整合在開發環境或命令列中）能讀取專案多個檔案、執行測試、修改多處程式碼。</li><li>一般聊天工具適合：問語法、寫小段程式、解釋錯誤訊息、一次性的資料處理腳本。</li><li>選工具的原則：依任務的範圍與複雜度選擇，不是越強大越好。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>小事用聊天，大專案用懂專案的工具。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q16" data-sec="sec5-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 16 題</span><a class="sec" href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q16">原題卡 ↗</a></span></div>
+<p class="stem">某影視製作團隊請生成式 AI 依拍攝通告與場記紀錄製作每日進度表，但首次結果不僅遺漏場次與補拍註記，部分拍攝完成狀態也與原始紀錄不符。下列調整步驟的合理順序為何？①依問題原因補強欄位、格式或範例②重新產生並逐欄核對結果③建立必要欄位及內容正確性的檢核標準④比對提示、原始紀錄與輸出，判斷問題來自指示不足或內容生成錯誤。</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> ③→④→①→②</li><li><span class="k">(B)</span> ④→③→②→①</li><li><span class="k">(C)</span> ③→①→④→②</li><li><span class="k">(D)</span> ①→②→④→③</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 改善生成結果：先訂檢核標準→找出問題原因→對症補強→重新產生並核對</span></div>
+<p class="quick"><span class="lab">速解</span>先訂檢核標準（③），再比對找出問題來源（④），依原因補強提示（①），最後重新產生逐欄核對（②），(A) 正確。沒有標準無法判斷對錯，沒分析原因就調整是盲改，因此 (B)、(C)、(D) 順序不合理。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>排序題。四個步驟是：補強提示（①）、重新產生並核對（②）、建立檢核標準（③）、比對找出問題原因（④）。思考順序：先知道「什麼叫對」，才能判斷錯在哪、怎麼改、改好了沒。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。③先訂必要欄位與正確性標準 → ④比對提示、原始紀錄與輸出，判斷是指示不足還是生成錯誤 → ①依原因補強 → ②重新產生並逐欄核對。</td></tr><tr class="no"><td class="k">✗ B</td><td>沒有檢核標準就先分析原因，判斷錯誤沒有依據；而且先重新產生再補強，順序顛倒。</td></tr><tr class="no"><td class="k">✗ C</td><td>還沒分析原因就先補強提示，是盲目調整。</td></tr><tr class="no"><td class="k">✗ D</td><td>一開始就補強與重新產生，最後才訂標準，前面的調整都沒有依據。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>這是提示工程的迭代循環：定義標準 → 測試 → 分析 → 調整 → 再測試。</li><li>區分兩種錯誤：指示不足（提示沒說清楚要哪些欄位、格式）與內容生成錯誤（資料都給了但模型寫錯），對策不同。</li><li>檢核標準最好可量化，例如「所有場次都要出現」「完成狀態與場記一致」。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>先定標準，再找原因，然後改，最後驗。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q13">115-4 第 13 題</a><a href="#e115d-q33">115-4 第 33 題</a><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q41">115-4 第 41 題</a><a href="#e115d-q45">115-4 第 45 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q17" data-sec="sec5-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 17 題</span><a class="sec" href="#sec-sec5-3">三、設計階段（確認 AI 生成規格）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q17">原題卡 ↗</a></span></div>
+<p class="stem">某設備維護公司讓外勤人員以語音向生成式 AI 口述巡檢紀錄，再自動整理成標準表單。實際使用後發現，環境噪音容易造成設備編號誤辨，而部分專有名詞雖發音相近，實際代表的零件不同。公司希望維持語音輸入的效率，同時降低關鍵欄位記錄錯誤。下列哪一種作法最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 先將語音完整轉成一般文字，再由生成式 AI 依上下文自行修正疑似錯誤的設備編號與專有名詞</li><li><span class="k">(B)</span> 將每段巡檢語音重複錄製兩次，只保留兩次轉寫結果中內容完全相同的紀錄</li><li><span class="k">(C)</span> 改用處理較長上下文的大型語言模型，使模型能根據前後巡檢內容推測不清楚的設備編號與專有名詞</li><li class="ok"><span class="k">(D)</span> 提供設備編號清單與專有名詞資料作為辨識參考，並針對無法對應或低可信度的關鍵欄位要求人工確認</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 用設備編號清單與詞彙表約束辨識，低可信度的關鍵欄位交人工確認</span></div>
+<p class="quick"><span class="lab">速解</span>用設備編號清單與詞彙表約束辨識結果，無法對應或低信心的關鍵欄位交人工確認，兼顧效率與正確，(D) 正確。(A)、(C) 靠模型推測編號容易「合理地猜錯」；(B) 重錄比對增加負擔，兩次可能同樣聽錯。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>語音輸入在噪音下會聽錯設備編號，發音相近的專有名詞也容易混淆。要維持語音輸入的效率，又降低「關鍵欄位」記錄錯誤。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>讓模型依上下文自行修正編號與專有名詞，容易「合理地猜錯」，錯誤反而更難察覺。</td></tr><tr class="no"><td class="k">✗ B</td><td>每段重錄兩次增加外勤人員負擔；噪音環境下兩次都可能聽錯成一樣的內容。</td></tr><tr class="no"><td class="k">✗ C</td><td>改用長上下文模型推測不清楚的編號，仍然是在猜。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。提供設備編號清單與專有名詞表，讓辨識結果只能對應到有效值；無法對應或可信度低的關鍵欄位再請人員確認，大部分紀錄仍能自動完成。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>語音辨識常可設定自訂詞彙或提示詞（Hotwords），提高專有名詞的辨識率。</li><li>關鍵欄位（設備編號、數值）應做有效值檢查：不在清單中的編號一律標示待確認。</li><li>人機協作設計：自動處理有把握的部分，人只處理少數不確定的部分。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>關鍵欄位不要讓模型猜：用清單約束，不確定就問人。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q43">115-4 第 43 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q18" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 18 題</span><a class="sec" href="#sec-sec3-3">三、技術突破與發展方向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q18">原題卡 ↗</a></span></div>
+<p class="stem">某大型展覽場館規劃以模型上下文協定（Model Context Protocol, MCP）連接文件庫與維修系統。設備發生異常時，AI 須先參考設備手冊及場館安全規範，再依標準流程詢問故障現象，並於值班人員確認後建立維修工單。依 MCP 各項功能的分工，下列規劃何者最合理？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 以 Resources 提供設備手冊及安全規範，以 Prompts 提供標準詢問流程，再以 Tools 於人員確認後建立維修工單</li><li><span class="k">(B)</span> 以 Prompts 保存設備手冊及安全規範，以 Resources 提供工單欄位，再以 Tools 於人員確認後建立維修工單</li><li><span class="k">(C)</span> 以 Resources 提供設備手冊及安全規範，以 Tools 直接判斷故障並建立維修工單，再以 Prompts 要求人員確認結果</li><li><span class="k">(D)</span> 以 Resources 提供設備手冊及安全規範，以 Prompts 詢問故障現象並直接建立工單，再以 Tools 顯示處理結果</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 MCP 分工：Resources 提供資料、Prompts 提供互動範本、Tools 執行動作</span></div>
+<p class="quick"><span class="lab">速解</span>MCP 分工：Resources 提供可讀取的資料（手冊、規範）；Prompts 是可重用的互動範本（標準詢問流程）；Tools 執行動作（建立工單，且經人員確認），(A) 正確。(B) 把文件放 Prompts；(C) 讓工具直接判斷建單、確認在後，順序錯誤；(D) Prompts 不負責建立工單。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>流程有三部分：參考設備手冊與安全規範（資料）、依標準流程詢問故障現象（互動範本）、人員確認後建立工單（動作）。把三者對應到 MCP 的三種功能。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。手冊與規範是供讀取的資料（Resources）；標準詢問流程是可重複使用的提示範本（Prompts）；建立工單是會改變系統狀態的動作（Tools），並在值班人員確認後才執行。</td></tr><tr class="no"><td class="k">✗ B</td><td>把手冊放進 Prompts、工單欄位放進 Resources，功能分工錯置。</td></tr><tr class="no"><td class="k">✗ C</td><td>讓工具直接判斷故障並建單、之後才要求人員確認，違反「確認後才建立工單」的順序。</td></tr><tr class="no"><td class="k">✗ D</td><td>Prompts 是提示範本，不負責執行建立工單的動作；Tools 才是執行動作的功能。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>MCP（模型上下文協定）是連接 AI 應用與外部資料、工具的開放標準，由 Anthropic 於 2024 年提出，常被比喻為 AI 的 USB-C 介面。</li><li>Resources 通常由應用程式決定何時提供；Tools 由模型決定何時呼叫；Prompts 通常由使用者選擇使用。</li><li>會改變資料的 Tools（建立、修改、刪除）應搭配人員確認，降低誤操作風險。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>讀的是 Resources，照著問的是 Prompts，動手做的是 Tools。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q42">115-4 第 42 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q19" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 19 題</span><a class="sec" href="#sec-sec3-3">三、技術突破與發展方向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q19">原題卡 ↗</a></span></div>
+<p class="stem">某旅遊平台的 AI 客服需查詢最新天氣、航班座位及即時票價等持續變動的資訊，且這些資料分散於不同外部系統。若希望 AI 能依使用者問題取得當下正確的系統資料，下列哪一種系統設計最適合？</p>
+<ul class="opts"><li><span class="k">(A)</span> 採用模型微調（Fine-tuning），定期以最新資料重新訓練模型後直接回答</li><li><span class="k">(B)</span> 採用上下文輸入，將各系統的完整資料放入提示（Prompt）中供模型尋找答案</li><li class="ok"><span class="k">(C)</span> 採用工具呼叫（Tool Calling），依查詢需求連接相應系統並取得最新結果</li><li><span class="k">(D)</span> 採用檢索增強生成（Retrieval-Augmented Generation, RAG），將各系統定期匯出的資料建立知識庫，再檢索相關內容產生回答</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 持續變動、分散在外部系統的資料：工具呼叫即時查詢</span></div>
+<p class="quick"><span class="lab">速解</span>天氣、座位、票價持續變動且分散於外部系統，應以工具呼叫即時查詢相應系統，(C) 正確。(A) 微調跟不上即時變化；(B) 把全部資料塞提示不可行；(D) 定期匯出建知識庫仍是過時資料。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>天氣、航班座位、票價持續變動，而且分散在不同外部系統。要讓 AI 依使用者問題取得「當下正確」的資料。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>微調把資料寫進模型參數，重新訓練的頻率遠跟不上即時變動的票價與座位。</td></tr><tr class="no"><td class="k">✗ B</td><td>把所有系統的完整資料放進提示不可行：資料量太大，而且放進去時就已經過時了。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。AI 依問題判斷要查哪個系統，透過工具呼叫向天氣、航班、票價系統即時查詢，取得最新結果再回答。</td></tr><tr class="no"><td class="k">✗ D</td><td>定期匯出建立知識庫，查到的是匯出當時的資料，對座位、票價這種即時資訊仍然過時。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>選擇方式：知識穩定的文件（規章、手冊）適合 RAG；即時變動的資料（庫存、價格、狀態）適合工具呼叫或 API；風格與格式適合微調。</li><li>工具呼叫（Function Calling）：模型輸出要呼叫的工具與參數，由系統實際執行，再把結果交回模型產生回答。</li><li>MCP 可以把這些外部系統統一包裝成工具，讓不同的 AI 應用共用。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>會變的資料當場查，不要背起來。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q42">115-4 第 42 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q20" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 20 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q20">原題卡 ↗</a></span></div>
+<p class="stem">某家電公司建立生成式 AI 維修客服系統，系統會先從產品手冊找出相關內容，再據以產生故障排除建議。使用者詢問「冷氣運轉一段時間後自己停掉」，但產品手冊記載的是「壓縮機因過熱保護而暫停運轉」，系統因兩者用詞不同而未能找出相關內容。由於使用者口語表達方式多元，公司不希望逐一建立同義詞對照表。下列哪一種改善方式最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 對問題與手冊內容進行關鍵字擷取，依關鍵字的符合程度排列檢索結果</li><li><span class="k">(B)</span> 先依產品類型與故障部位篩選手冊，再依故障詞彙出現的頻率排列檢索結果</li><li><span class="k">(C)</span> 先依過去客服案件的查閱紀錄篩選手冊，再依各段落被採用的次數排列檢索結果</li><li class="ok"><span class="k">(D)</span> 改採語意比對機制，依問題與手冊段落所表達的概念接近程度排列檢索結果</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 用詞不同、意思相同而找不到：改用語意（向量）檢索</span></div>
+<p class="quick"><span class="lab">速解</span>用詞不同、意思相近導致檢索失敗，應改用向量語意檢索，以概念相似度排序，(D) 正確。(A)、(B) 依賴關鍵字與詞頻，同樣受用詞差異影響；(C) 依查閱紀錄排序與語意匹配無關。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>使用者說「自己停掉」，手冊寫「過熱保護而暫停運轉」，用詞不同導致檢索不到。限制是不想逐一建立同義詞對照表。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>關鍵字擷取與比對仍依賴相同的詞彙，用詞不同還是找不到。</td></tr><tr class="no"><td class="k">✗ B</td><td>依詞彙出現頻率排序，一樣受用詞差異影響。</td></tr><tr class="no"><td class="k">✗ C</td><td>依過去查閱紀錄與採用次數排序，與這次問題的意思是否相符無關。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。語意檢索把問題與手冊段落轉成向量（嵌入），依意思的接近程度排序，即使用詞完全不同，只要表達的概念相近就能找到。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>嵌入（Embedding）：把文字轉成一組數字向量，意思相近的文字在向量空間中距離較近，常用餘弦相似度比較。</li><li>混合檢索（Hybrid Search）：同時使用關鍵字檢索（擅長型號、代碼等精確詞）與語意檢索（擅長同義表達），效果通常最好。</li><li>也可以先讓模型把使用者的口語問題改寫成較正式的查詢，再進行檢索。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>找不到是因為說法不同：改比意思，不比字面。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q26">115-4 第 26 題</a><a href="#e115d-q27">115-4 第 27 題</a><a href="#e115d-q28">115-4 第 28 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q21" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 21 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q21">原題卡 ↗</a></span></div>
+<p class="stem">某保險公司導入生成式 AI 協助整理長篇理賠案件資料。測試時發現兩種現象：部分回覆遺漏原始資料後半段的重要條件；另有部分回覆尚未完成指定段落便中途停止。團隊懷疑問題與 Token 限制有關。為避免不必要地增加 API 呼叫與運算成本，下列哪一項後續評估與處置最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 檢查輸入內容是否遭到截斷，並將兩種情況一律改用支援較大上下文視窗（Context Window）的模型</li><li><span class="k">(B)</span> 檢查回覆是否達到最大輸出 Token 數，並將兩種情況一律提高最大輸出 Token 數</li><li><span class="k">(C)</span> 先比較各模型的參數規模，再將兩種現象一律改用參數較多的模型處理</li><li class="ok"><span class="k">(D)</span> 分別檢查輸入是否完整及輸出是否達到上限，再依各自原因調整輸入內容與輸出長度</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 兩種 Token 問題分開診斷：遺漏後段查輸入截斷，中途停止查輸出上限</span></div>
+<p class="quick"><span class="lab">速解</span>兩種現象原因不同：後半段條件遺漏要查輸入是否被截斷（上下文長度）；回覆中途停止要查是否達最大輸出 Token。分別診斷再對症調整，避免不必要成本，(D) 正確。(A)、(B) 一律套同一種解法；(C) 參數量與 Token 限制無直接關係。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩種現象：回覆遺漏原始資料「後半段」的條件，以及回覆「還沒寫完就停止」。都可能與 Token 限制有關，但成因不同；而且要避免不必要的成本。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>換成大上下文視窗的模型只能處理輸入被截斷的問題，對輸出被截斷沒有幫助；兩種情況一律換模型也增加成本。</td></tr><tr class="no"><td class="k">✗ B</td><td>提高最大輸出 Token 只能處理中途停止，無法解決輸入被截斷造成的遺漏。</td></tr><tr class="no"><td class="k">✗ C</td><td>參數規模與 Token 限制沒有直接關係，換大模型不一定能解決，成本卻更高。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。遺漏後段條件，要檢查輸入是否超過上下文長度而被截斷；回覆中途停止，要檢查是否達到最大輸出 Token 數（例如回應的結束原因顯示達到長度上限）。依原因分別調整，才不會浪費成本。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>上下文視窗＝輸入 Token＋輸出 Token 的總上限；最大輸出 Token 是另外設定的輸出長度上限。</li><li>輸入太長的處理：先摘要、只放相關段落（RAG）、分段處理再彙整。</li><li>API 回應通常會說明結束原因，例如自然結束或達到長度上限，可用來判斷是否被截斷。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>前面讀不完是輸入問題，後面寫不完是輸出問題。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q26">115-4 第 26 題</a><a href="#e115d-q27">115-4 第 27 題</a><a href="#e115d-q28">115-4 第 28 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q22" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 22 題</span><a class="sec" href="#sec-sec3-3">三、技術突破與發展方向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q22">原題卡 ↗</a></span></div>
+<p class="stem">某企業的文件審查 AI 代理（AI Agent）已能透過外部工具（Tools）讀取雲端文件並寫入審查結果，但執行不同文件的審查任務時，經常遺漏必要步驟，輸出格式也不一致。團隊準備新增技能（Skill）模組以改善此問題，下列何者最適合納入該模組？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 文件審查步驟、輸出格式規範及合格結果範例</li><li><span class="k">(B)</span> 雲端文件系統的呼叫介面及檔案讀寫功能</li><li><span class="k">(C)</span> 不同使用者的跨對話偏好及過往互動紀錄</li><li><span class="k">(D)</span> 不依特定審查規範，自主規劃任務步驟及選擇所需工具的通用能力</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 Skill 封裝「怎麼做」：審查步驟、輸出格式規範與合格範例</span></div>
+<p class="quick"><span class="lab">速解</span>Skill 封裝完成特定任務的做法知識：步驟、輸出格式規範與合格範例，正好解決漏步驟與格式不一，(A) 正確。(B) 呼叫介面與讀寫屬工具（Tools）；(C) 偏好與互動紀錄屬記憶；(D) 通用規劃能力屬代理／模型本身。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>代理已經能用工具讀寫文件（工具沒問題），問題是漏步驟、格式不一致。要找出應放進 Skill 模組、能解決這兩個問題的內容。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。Skill 用來封裝完成某類任務的做法知識：審查要走哪些步驟、輸出依什麼格式、合格結果長什麼樣子，正好對應漏步驟與格式不一致的問題。</td></tr><tr class="no"><td class="k">✗ B</td><td>雲端文件的呼叫介面與讀寫功能屬於工具（Tools），代理已經具備。</td></tr><tr class="no"><td class="k">✗ C</td><td>使用者的跨對話偏好與互動紀錄屬於記憶（Memory）功能。</td></tr><tr class="no"><td class="k">✗ D</td><td>不依特定規範、自主規劃的通用能力是代理與模型本身的能力，無法解決「遺漏必要步驟」的問題。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>Skill 通常是一個資料夾，含 SKILL.md（名稱、用途描述與操作說明），也可附腳本、範本與參考資料；代理需要時才載入完整內容。</li><li>分工：工具讓代理「能做」（能讀、能寫），Skill 讓代理「知道怎麼做好」（步驟與標準）。</li><li>本梯次第 24 題考 Skill 的用途描述如何影響代理是否選用它。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>工具給能力，Skill 給做法。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q42">115-4 第 42 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q23" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 23 題</span><a class="sec" href="#sec-sec3-3">三、技術突破與發展方向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q23">原題卡 ↗</a></span></div>
+<p class="stem">某研究機構目前使用三套不同的 AI 助理，分別協助研究進度整理、程式碼分析與專案管理。三套 AI 助理在執行任務時，都可能需要查詢同一套研究計畫管理系統中的計畫期限、經費狀態與申請文件。機構準備導入模型上下文協定（Model Context Protocol, MCP），未來也可能增加其他 AI 助理。下列哪一種架構設計最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 依三套 AI 助理的用途分別建立 MCP Server，各 Server 僅提供該 AI 助理目前所需的研究計畫查詢能力</li><li><span class="k">(B)</span> 將研究計畫管理系統的資料定期匯出為文件，分別上傳至各 AI 助理作為參考資料</li><li class="ok"><span class="k">(C)</span> 建立共用 MCP Server 銜接研究計畫管理系統，將共同需要的系統能力集中提供給不同支援 MCP 的 AI 助理使用</li><li><span class="k">(D)</span> 建立共用 MCP Server，並依三套 AI 助理的名稱分別撰寫專屬查詢功能，新增助理時再另行開發</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 多個 AI 助理共用同一系統：建一個共用 MCP Server，標準化提供能力</span></div>
+<p class="quick"><span class="lab">速解</span>多個助理需要同一系統能力，建一個共用 MCP Server 集中提供，任何支援 MCP 的助理（含未來新增）都能接用，(C) 正確。(A) 各建一套重複開發；(B) 匯出文件會過時且重複維護；(D) 依助理名稱寫專屬功能失去標準協定的重用性。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>三套 AI 助理都要查同一套研究計畫管理系統，未來還可能增加其他助理。要選能減少重複開發、新增助理時也能直接使用的架構。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>每個助理各建一個 Server，功能重複開發與維護，新增助理時又要再建一套。</td></tr><tr class="no"><td class="k">✗ B</td><td>定期匯出文件，資料會過時，而且每個助理都要各自上傳、維護。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。一個 MCP Server 連接研究計畫管理系統，把期限、經費、文件等共同需要的能力標準化提供；任何支援 MCP 的助理，包括未來新增的，都能直接連線使用。</td></tr><tr class="no"><td class="k">✗ D</td><td>共用 Server 是對的，但依助理名稱撰寫專屬功能，又回到客製化，新增助理就要再開發，失去標準協定的好處。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>MCP 解決 M×N 整合問題：M 個 AI 應用與 N 個系統原本要各自串接 M×N 次，透過標準協定只需 M＋N 個實作。</li><li>MCP Server 依「系統能力」設計（查期限、查經費），而不是依「使用者是誰」設計。</li><li>共用 Server 也方便統一管理權限、紀錄與資安控管。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>按系統建 Server，不按助理建；大家共用一套標準介面。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q42">115-4 第 42 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q24" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 24 題</span><a class="sec" href="#sec-sec3-3">三、技術突破與發展方向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q24">原題卡 ↗</a></span></div>
+<p class="stem">某運動賽事營運公司建立「競賽規章檢核」、「賽後戰報摘要」及「活動宣傳貼文」三項供 AI 代理（AI Agent）選用的技能模組（Skill）。經測試，「競賽規章檢核」Skill 在被正確選用時能順利完成任務，但其 SKILL.md 的用途描述（description）僅寫為「協助處理賽事資料」，導致 AI 代理收到戰報摘要或宣傳貼文需求時，也經常誤選該 Skill。公司希望在不變動既有功能的原則下，避免 AI 代理再次選錯 Skill。下列調整方式何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 修改 Skill 名稱，並在 Skill 載入後要求 AI 代理於執行任務前，再向使用者確認需求類型</li><li><span class="k">(B)</span> 保留原用途描述，但在 SKILL.md 內文開頭加入任務分類表，讓 AI 代理載入後再判斷是否退出</li><li><span class="k">(C)</span> 在用途描述中增加規章檢核的關鍵字及正向案例，但不補充適用範圍與排除條件</li><li class="ok"><span class="k">(D)</span> 在用途描述中明確列出規章檢核的適用任務，並加入不適用於戰報摘要及宣傳貼文等排除條件</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 代理依 description 選 Skill：寫明適用任務與排除條件</span></div>
+<p class="quick"><span class="lab">速解</span>代理靠 description 決定是否選用 Skill，描述太籠統才誤選。應寫明適用任務與排除條件，不動功能，(D) 正確。(A)、(B) 是載入後才補救，仍會誤選；(C) 只加正向關鍵字、缺排除條件，與其他賽事任務的界線仍模糊。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>Skill 功能本身沒問題，被選對時運作正常；問題是用途描述只寫「協助處理賽事資料」，太籠統，導致其他賽事任務也選到它。要在不動功能的情況下避免誤選。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>改名稱並在載入後再向使用者確認，是選錯之後的補救，仍會誤選，還增加使用者負擔。</td></tr><tr class="no"><td class="k">✗ B</td><td>代理是先看用途描述決定要不要載入；描述沒改，仍會誤選，載入後再退出也浪費資源。</td></tr><tr class="no"><td class="k">✗ C</td><td>只加正向關鍵字與案例，沒有寫清楚哪些任務不適用，與戰報摘要、宣傳貼文的界線仍然模糊。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。在用途描述中寫明適用任務（檢核競賽規章），並列出不適用的情況（戰報摘要、宣傳貼文），代理在選擇階段就能正確判斷。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>代理平時只讀取各 Skill 的名稱與用途描述，判斷相關才載入完整內容（漸進式揭露），所以描述的品質決定能否被正確選用。</li><li>好的用途描述：說明做什麼、什麼時候用、什麼時候不要用，並使用使用者可能提到的關鍵詞。</li><li>工具（Tools）的說明也是同樣道理：描述越清楚，模型越能正確選用。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>描述要寫「什麼時候用」，也要寫「什麼時候不要用」。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q42">115-4 第 42 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q25" data-sec="sec3-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 25 題</span><a class="sec" href="#sec-sec3-4">四、工具發展的八大趨勢（如何善用工具）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q25">原題卡 ↗</a></span></div>
+<p class="stem">某博物館使用生成式 AI，將篇幅較長的典藏研究資料改寫成 90 秒兒童語音導覽稿。測試發現，若在單一提示詞中同時要求模型進行資料整理、用語轉換、篇幅控制及內容檢查，模型容易遺漏重要史實或產生原始資料未提及的虛構敘述。下列哪一種提示詞策略最適合改善此問題？</p>
+<ul class="opts"><li><span class="k">(A)</span> 先要求模型設定為兒童教育專家，再一次完成資料整理、內容改寫及事實檢查</li><li><span class="k">(B)</span> 提供數篇既有兒童導覽稿作為範例，再要求模型直接模仿其語氣改寫新資料</li><li class="ok"><span class="k">(C)</span> 先擷取史實與限制條件，再依擷取結果撰寫導覽稿，最後對照原始資料進行檢查</li><li><span class="k">(D)</span> 使用相同提示詞產生多份導覽稿，再選擇文字流暢度最高的一份作為結果</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 單一提示塞太多任務：拆成提示鏈（擷取→撰寫→對照檢查）</span></div>
+<p class="quick"><span class="lab">速解</span>單一提示塞太多任務易遺漏或虛構，用提示鏈分段：先擷取史實與限制，再撰寫，最後對照原文查核，(C) 正確。(A)、(B) 仍一次完成且缺事實檢查；(D) 以流暢度挑選與正確性無關。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>一次要求整理資料、轉換用語、控制篇幅、檢查內容，模型容易遺漏史實或加入虛構內容。要改善提示策略，重點在拆解任務並加入事實檢查。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>設定角色有助於語氣，但仍要求一次完成所有工作，問題沒有解決。</td></tr><tr class="no"><td class="k">✗ B</td><td>模仿範例的語氣可以，但仍然一次完成，也沒有檢查是否遺漏或虛構。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。先擷取重要史實與限制條件，再依擷取結果撰寫兒童導覽稿，最後對照原始資料檢查有無遺漏或虛構，每一步任務單純，錯誤也容易發現。</td></tr><tr class="no"><td class="k">✗ D</td><td>產生多份再挑最流暢的，流暢度與內容正確無關，可能挑到虛構最多的一份。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>提示鏈（Prompt Chaining）：把複雜任務拆成多個步驟，每步的輸出作為下一步的輸入，便於檢查與除錯。</li><li>先「擷取」再「生成」，可以讓生成只依據擷取出的事實，降低幻覺。</li><li>最後的對照檢查可以由另一次模型呼叫或人工完成，對照原文逐項確認。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>先抓重點、再寫、最後對答案。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q15">115-4 第 15 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q26" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 26 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q26">原題卡 ↗</a></span></div>
+<p class="stem">某觀光機構長期保存數百組景點原始資料，以及由專業編輯依統一規範審定的對應介紹文稿。近期機構採用檢索增強生成（Retrieval-Augmented Generation, RAG）架構生成多語景點介紹，系統已能正確取得開放時間、交通方式及歷史資料，但即使在提示詞中規定三段式結構並提供範例，段落安排與編輯語氣仍不穩定。下列改善方式何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 提高每次檢索的文件涵蓋範圍，讓模型取得更多景點背景資料，再依提示詞重新組織內容</li><li class="ok"><span class="k">(B)</span> 保留 RAG 提供景點資料，並利用既有的成對資料進行模型微調，使其學習指定的段落結構與編輯語氣</li><li><span class="k">(C)</span> 利用既有的成對資料進行模型微調（Fine-tuning），並由微調後的模型直接提供各景點的最新旅遊資訊</li><li><span class="k">(D)</span> 重新調整知識庫的文件切分長度（Chunk Size），使檢索結果包含較完整的景點資訊與上下文</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 RAG 管事實、微調管風格：保留 RAG，用成對資料微調結構與語氣</span></div>
+<p class="quick"><span class="lab">速解</span>資料正確（RAG 有效），不穩的是結構與語氣。已有大量成對範例，適合微調學習風格，同時保留 RAG 提供事實，(B) 正確。(A)、(D) 改檢索解決不了風格問題；(C) 拿掉 RAG 讓微調模型供應最新資訊，會過時或幻覺。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>RAG 已能正確取得開放時間、交通等資料（事實沒問題），但即使提示詞有規定與範例，段落結構與編輯語氣仍不穩定。機構手上有數百組「原始資料→審定文稿」的成對資料。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>擴大檢索範圍只會給更多資料，解決不了結構與語氣的問題。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。事實資訊繼續由 RAG 提供；用數百組成對資料微調模型，學會指定的三段式結構與編輯語氣。兩者分工，各自解決擅長的問題。</td></tr><tr class="no"><td class="k">✗ C</td><td>微調是對的，但拿掉 RAG、讓模型直接提供最新旅遊資訊，資訊會過時，也容易出現幻覺。</td></tr><tr class="no"><td class="k">✗ D</td><td>調整切分長度影響的是檢索結果，題目說檢索已經正確，問題不在這裡。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>選擇方法的口訣：要「知道新知識」用 RAG，要「學會某種行為或風格」用微調。</li><li>微調需要高品質的成對資料（輸入與理想輸出），本題的審定文稿正好可以使用。</li><li>提示工程（規定與範例）是成本最低的第一步；效果不穩定且有足夠資料時，再考慮微調。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>RAG 給內容，微調給風格。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q27">115-4 第 27 題</a><a href="#e115d-q28">115-4 第 28 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q27" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 27 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q27">原題卡 ↗</a></span></div>
+<p class="stem">某團隊使用大型語言模型協助產生程式碼。模型首次產生的內容未通過檢查，團隊便將錯誤資訊加入下一次輸入，請模型重新修正；經過數次調整後，通過檢查的比例提高。下列何者最能說明此方法的運作方式？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 錯誤資訊成為模型下一次生成時的參考內容，引導模型調整輸出，但不會直接改變模型參數</li><li><span class="k">(B)</span> 錯誤資訊會在對話過程中轉換為訓練資料，使模型參數隨每次修正同步更新</li><li><span class="k">(C)</span> 錯誤資訊主要用來觸發模型重新生成，改善效果來自每次生成的隨機差異，與錯誤內容無關</li><li><span class="k">(D)</span> 模型會將此次對話的修正經驗自動轉化為跨對話的長期記憶，使開啟全新對話時也能直接繼承該修復能力</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 把錯誤資訊放回輸入：以上下文引導下一次生成，模型參數不變</span></div>
+<p class="quick"><span class="lab">速解</span>把錯誤訊息放回輸入，是以上下文引導下一次生成，模型參數不變，(A) 正確。(B) 對話不會即時更新權重；(C) 改善來自錯誤資訊的引導，不只是隨機性；(D) 開新對話不會自動繼承（除非另有記憶機制）。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>程式碼未通過檢查，團隊把錯誤資訊加進下一次輸入，數次後通過率提高。題目問這個方法的運作原理：改變的是「輸入」，不是模型本身。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。錯誤訊息成為下一次輸入的一部分，模型依據這些資訊調整輸出；模型參數沒有改變。</td></tr><tr class="no"><td class="k">✗ B</td><td>一般對話過程不會即時把內容轉成訓練資料更新參數。</td></tr><tr class="no"><td class="k">✗ C</td><td>改善主要來自錯誤資訊提供的方向，例如錯誤訊息指出哪一行、哪個變數出錯，不只是隨機重試。</td></tr><tr class="no"><td class="k">✗ D</td><td>模型參數不變，開啟新對話時不會自動記得之前的修正，除非系統另外設計了記憶功能。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>這種「產生→檢查→回饋→修正」的循環是 AI 程式助理的常見做法，也常稱為自我修正或反思（Reflection）。</li><li>回饋越具體越有效：完整的錯誤訊息、失敗的測試案例，比「有錯，請修正」更好。</li><li>如果希望修正經驗跨對話保留，可以寫進專案說明文件或系統提示，或另外收集資料進行微調。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>改的是給它看的內容，不是它的腦袋。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q26">115-4 第 26 題</a><a href="#e115d-q28">115-4 第 28 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q28" data-sec="sec3-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 28 題</span><a class="sec" href="#sec-sec3-1">一、技術架構與關鍵特徵</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q28">原題卡 ↗</a></span></div>
+<p class="stem">某候選人的競選團隊依據候選人正式公布的政見、政府機關公開的預算資料及統計資料，以相同大型語言模型與提示多次產生政見說明草稿，兩組測試僅有模型 Temperature 設定不同。甲組各次草稿的訴求角度與用語差異較大；乙組則多次出現相近的段落結構與措辭。然而，兩組偶爾都會加入資料未記載的政見內容，需經人工確認。下列對測試結果的判讀何者最適當？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 甲組可能採較高 Temperature，乙組可能採較低 Temperature；若需維持政見表述一致可採乙組設定，但仍須另行查核政見內容</li><li><span class="k">(B)</span> 甲組可能採較高 Temperature，乙組可能採較低 Temperature；甲組具有較多訴求角度，因此較能避免加入資料未記載的政見內容</li><li><span class="k">(C)</span> 甲組可能採較低 Temperature，乙組可能採較高 Temperature；乙組措辭較為集中，表示提高 Temperature 可使模型優先採用固定表達</li><li><span class="k">(D)</span> 甲組可能採較低 Temperature，乙組可能採較高 Temperature；兩組皆加入資料未記載的政見內容，表示 Temperature 與模型是否產生幻覺（Hallucination）無關</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 溫度高輸出多樣、溫度低輸出一致；溫度不能保證內容正確</span></div>
+<p class="quick"><span class="lab">速解</span>輸出差異大者 Temperature 較高、趨於一致者較低。要一致可用低溫度，但兩組都出現未記載內容，仍須查核，(A) 正確。(B) 角度多不代表較不幻覺；(C) 高低溫判讀相反；(D) 判讀相反，且僅憑兩組都有幻覺不能推論溫度完全無關。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩組只差溫度設定：甲組每次差異大，乙組每次相近。兩組都偶爾加入資料沒有的政見。要判斷溫度高低，並正確解讀幻覺與溫度的關係。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。差異大的甲組溫度較高，相近的乙組溫度較低；要維持表述一致可用乙組設定，但兩組都會產生未記載的內容，所以無論溫度高低都要人工查核。</td></tr><tr class="no"><td class="k">✗ B</td><td>溫度判讀對，但「訴求角度多」不代表較不會幻覺，甲組同樣出現未記載的內容。</td></tr><tr class="no"><td class="k">✗ C</td><td>溫度判讀相反：提高溫度會讓輸出更分散，不是更固定。</td></tr><tr class="no"><td class="k">✗ D</td><td>溫度判讀相反；而且溫度會影響輸出的隨機程度，只是「兩組都有幻覺」並不能推論溫度與幻覺完全無關。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>溫度（Temperature）調整下一個 Token 的機率分布：低溫讓高機率的選項更突出，高溫讓分布更平均。</li><li>事實型、需要一致的任務用低溫；創意發想、多版本文案用較高溫度。</li><li>政見、法規、醫療等內容，不論設定為何，都要以原始資料核對。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>溫度管多樣性，不管真假。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q26">115-4 第 26 題</a><a href="#e115d-q27">115-4 第 27 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q29" data-sec="sec6-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 29 題</span><a class="sec" href="#sec-sec6-3">三、倫理與偏見</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q29">原題卡 ↗</a></span></div>
+<p class="stem">某企業導入生成式 AI 協助產生求職者履歷的初步評估意見，上線前希望檢查系統對條件相近但性別不同的求職者，是否可能產生不一致的評估結果。下列哪一種測試方式最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 使用不同職務的履歷進行測試，比較不同性別群體的整體評估結果差異</li><li class="ok"><span class="k">(B)</span> 固定求職者的經歷與能力條件，僅改變性別資訊後比較評估結果</li><li><span class="k">(C)</span> 將相同履歷重複輸入模型，比較多次產生的評估意見是否一致</li><li><span class="k">(D)</span> 先移除所有履歷中的性別資訊，再比較 AI 與招募人員評估結果的一致程度</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 檢查性別偏誤：固定其他條件、只改性別，比較結果（反事實測試）</span></div>
+<p class="quick"><span class="lab">速解</span>公平性的反事實測試：控制經歷與能力不變，只改性別資訊，比較結果差異，(B) 正確。(A) 不同職務履歷混入其他變因；(C) 測的是一致性不是性別偏誤；(D) 移除性別後比對人機一致度，無法檢驗性別的影響。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>要檢查「條件相近但性別不同」的求職者是否得到不一致的評估。測試設計要排除其他變因，讓結果差異只可能來自性別。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>不同職務的履歷混入了職務、經歷等其他差異，看到的差距無法確定是不是性別造成的。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。經歷與能力完全相同、只改性別資訊（例如姓名、性別欄位），若評估結果不同，就能確定是性別影響了判斷。</td></tr><tr class="no"><td class="k">✗ C</td><td>同一份履歷重複輸入，測的是輸出的一致性，不是性別偏誤。</td></tr><tr class="no"><td class="k">✗ D</td><td>移除性別資訊後，就無法檢驗性別是否影響結果；與招募人員比較一致度，也可能把人的偏見當成標準。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>反事實公平性：同一個人如果只有敏感屬性不同，結果應該相同。</li><li>除了直接的性別欄位，姓名、照片、社團、學校也可能透露性別，測試時要一併考慮。</li><li>偏見的來源：歷史資料本身的不公平（例如過去錄取多為男性）、資料代表性不足、標註者的偏見。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>只改性別、其他全部一樣，結果就該一樣。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q30" data-sec="sec6-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 30 題</span><a class="sec" href="#sec-sec6-2">二、資料隱私與安全</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-2">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q30">原題卡 ↗</a></span></div>
+<p class="stem">某醫療研究機構運用病患資料建置生成式 AI 研究摘要工具，並採用差分隱私（Differential Privacy）降低模型洩露單一病患資訊的風險。調高隱私保護強度後，團隊發現部分摘要任務的準確性開始下降。下列何者最能解釋此現象？</p>
+<ul class="opts"><li><span class="k">(A)</span> 隱私保護提高後，模型會更著重少數病例的個別特徵，因而降低對一般病例的分析能力</li><li class="ok"><span class="k">(B)</span> 隱私保護提高後，部分具有分析價值的資料規律也可能受到干擾，因而影響摘要表現</li><li><span class="k">(C)</span> 隱私保護提高後，系統會減少模型可使用的臨床資料欄位，因而降低可供分析的資訊量</li><li><span class="k">(D)</span> 隱私保護提高後，系統會加強資料存取權限，因此模型取得訓練資料的頻率降低</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 差分隱私的隱私—效用取捨：保護越強，雜訊越大，模型表現越受影響</span></div>
+<p class="quick"><span class="lab">速解</span>差分隱私加雜訊或限制單筆資料影響力，保護越強，可分析的細微規律越受干擾，效用下降（隱私—效用取捨），(B) 正確。(A) 差分隱私反而抑制個別特徵影響；(C)、(D) 刪欄位或存取權限不是差分隱私的機制。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>調高差分隱私的保護強度後，部分摘要任務準確性下降。題目問原因，要知道差分隱私怎麼保護隱私：加入雜訊或限制單一資料的影響。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>差分隱私正是要減少模型對個別病例特徵的依賴，不會讓模型更著重少數病例。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。保護越強，加入的雜訊越多、單筆資料的影響越受限，一些有分析價值的細微規律也會被干擾，模型表現因此下降，這就是隱私與效用的取捨。</td></tr><tr class="no"><td class="k">✗ C</td><td>差分隱私不是靠刪除資料欄位運作。</td></tr><tr class="no"><td class="k">✗ D</td><td>差分隱私也不是存取權限控管，與取得訓練資料的頻率無關。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>隱私預算 ε：ε 越小，隱私保護越強，但雜訊越大、準確度越低；需依用途選擇合適的平衡點。</li><li>在模型訓練中常見的做法是 DP-SGD：裁剪每筆資料的梯度，再加入雜訊。</li><li>資料量越大，同樣的隱私保護下，雜訊對整體表現的影響越小。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>隱私要多一點，準確就要讓一點。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q47">115-4 第 47 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q31" data-sec="sec5-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 31 題</span><a class="sec" href="#sec-sec5-5">五、實施／營運階段（持續發揮價值）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q31">原題卡 ↗</a></span></div>
+<p class="stem">某企業透過生成式 AI API 建立客服系統，供應商依輸入與輸出的 Token 用量計費。使用紀錄顯示，輸入 Token 占整體用量的大部分，主要是系統在每次請求中附上完整對話紀錄及多段參考文件，其中部分內容與當次問題無關。若企業希望降低 Token 用量，同時盡可能保留回答所需的對話脈絡與資料依據，下列哪一項調整最為適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 保留完整對話與全部參考文件，僅調低模型產生內容時的隨機性</li><li><span class="k">(B)</span> 移除對話紀錄與參考文件，僅依模型既有知識產生簡短回答</li><li class="ok"><span class="k">(C)</span> 摘要較早的對話內容，僅帶入相關的參考文件，並設定合理的回覆長度</li><li><span class="k">(D)</span> 保留完整對話與全部參考文件，僅大幅限制模型產生的回覆長度</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 輸入 Token 占大宗：摘要舊對話、只帶相關文件、設定合理回覆長度</span></div>
+<p class="quick"><span class="lab">速解</span>輸入 Token 占大宗且含無關內容：摘要早期對話、只帶相關文件、合理限制回覆長度，兼顧脈絡與成本，(C) 正確。(A) 降溫度不省 Token；(B) 全移除會失去依據；(D) 只限輸出沒處理最大宗的輸入。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>費用依輸入＋輸出 Token 計算，而輸入占了大部分，原因是每次都附完整對話與多段參考文件，其中有些與問題無關。要降低用量，同時保留需要的脈絡與依據。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>降低隨機性不會減少任何 Token 用量。</td></tr><tr class="no"><td class="k">✗ B</td><td>移除對話紀錄與參考文件雖然省 Token，但失去脈絡與依據，回答品質下降，也容易產生幻覺。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。較早的對話改成摘要、只帶入與當次問題相關的文件，從最大宗的輸入下手；再設定合理的回覆長度，在保留脈絡與依據的前提下降低用量。</td></tr><tr class="no"><td class="k">✗ D</td><td>只限制輸出長度，沒有處理占大部分的輸入 Token，效果有限，回答還可能被截斷。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>常見的 Token 成本最佳化：對話摘要、只檢索相關片段、精簡系統提示、提示快取（Prompt Caching）、依任務難度選用較小的模型。</li><li>提示快取：重複使用相同開頭的提示（例如固定的系統提示與文件）時，部分供應商會以較低費率計算。</li><li>最佳化前先分析用量組成（輸入、輸出各占多少），從最大宗的部分下手。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>先看錢花在哪，再從最大的地方省。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q32" data-sec="sec6-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 32 題</span><a class="sec" href="#sec-sec6-5">五、風險的種類與風險管理策略</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q32">原題卡 ↗</a></span></div>
+<p class="stem">某醫療院所的 AI 助理僅需查詢衛教資料，但後端同時開放了病歷查詢與修改工具。院方雖在系統提示（System Prompt）中規定不得修改病歷，測試人員仍能在使用者提示詞中，以不同說法要求 AI 修改病歷，使系統呼叫修改工具。若要以 AI 防護機制（AI guardrails）直接降低此風險，下列哪一項設計最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 增加禁止修改病歷的提示與拒答範例，但保留查詢及修改工具的完整權限</li><li class="ok"><span class="k">(B)</span> 在工具權限層停用病歷修改功能，只允許 AI 助理呼叫病歷查詢工具</li><li><span class="k">(C)</span> 在病歷修改工具呼叫前增加第二層模型檢查，判斷使用者要求是否符合系統提示規範</li><li><span class="k">(D)</span> 降低模型回覆的隨機性與長度，但維持查詢及修改工具的原有權限</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 提示詞限制可被繞過：在工具權限層移除不需要的功能（最小權限）</span></div>
+<p class="quick"><span class="lab">速解</span>提示詞禁止可被繞過，最直接的防護是權限最小化：在工具層停用修改功能，只開放查詢，(B) 正確。(A)、(D) 仍保留修改權限；(C) 第二層模型檢查也是機率性判斷，不如直接移除不需要的權限。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>AI 助理只需要查衛教資料，後端卻開放了病歷查詢與修改工具；系統提示雖禁止修改，測試人員仍能換個說法讓它呼叫修改工具。題目要求「直接降低此風險」的防護設計。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>增加禁止提示與拒答範例仍是提示層的防護，使用者可以想出新的說法繞過，修改權限依然存在。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。在權限層直接停用修改功能、只允許呼叫查詢工具，模型無論被如何誘導，都不可能修改病歷，從根本消除風險。</td></tr><tr class="no"><td class="k">✗ C</td><td>第二層模型檢查有幫助，但同樣是機率性的判斷，仍可能被繞過；而且助理根本不需要修改功能。</td></tr><tr class="no"><td class="k">✗ D</td><td>降低隨機性與長度與能不能呼叫修改工具無關。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>最小權限原則：只給 AI 完成任務所需的最低權限；不需要的工具與資料一律不開放。</li><li>防護要分層：權限控管（硬性限制）＞ 輸入輸出過濾 ＞ 系統提示（軟性指示）。</li><li>提示注入（Prompt Injection）難以完全防止，所以高風險的動作要靠權限控管與人工確認把關。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>不能做的事，就不要給它工具。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q33" data-sec="sec5-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 33 題</span><a class="sec" href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q33">原題卡 ↗</a></span></div>
+<p class="stem">某企業測試內部規章 RAG 問答系統，系統回覆時會在重要敘述後標示引用文件。測試發現，部分回答雖然附有引用來源，但檢視引用段落後，內容僅與問題主題相關，並未提供足以佐證該敘述的資訊。若要衡量這類問題，下列哪一組評估問題與指標最適合？</p>
+<ul class="opts"><li><span class="k">(A)</span> 檢索文件是否與使用者問題相關／檢索相關性</li><li><span class="k">(B)</span> 回答是否涵蓋所有應答重點／答案完整性</li><li><span class="k">(C)</span> 重要敘述是否都附有可查來源／引用完整性</li><li class="ok"><span class="k">(D)</span> 引用內容是否支持回答中的敘述／引用正確性</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 引用存在但無法佐證敘述：評估引用正確性（引用是否支持敘述）</span></div>
+<p class="quick"><span class="lab">速解</span>引用看似相關卻無法佐證敘述，要評估的是引用內容是否支持該敘述（引用正確性／忠實度），(D) 正確。(A) 檢索相關性看與問題的關係；(B) 看回答是否漏重點；(C) 看有沒有附來源，本題來源有附但不支持。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>回答有附引用，但引用段落只跟主題相關，並不能證明那句話。要找能衡量「引用內容是否真的支持敘述」的評估問題與指標。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>檢索相關性看取回的文件與問題是否相關；本題的引用確實相關，問題是不足以佐證。</td></tr><tr class="no"><td class="k">✗ B</td><td>答案完整性看回答有沒有漏掉應答重點，與引用是否支持無關。</td></tr><tr class="no"><td class="k">✗ C</td><td>引用完整性看重要敘述有沒有附來源；本題已經附了。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。引用正確性檢查引用內容能否支持回答中的敘述，正好衡量「有引用但不能佐證」的問題。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>RAG 常見評估面向：檢索相關性（找得對不對）、忠實度（回答是否來自文件）、答案相關性、引用完整性與引用正確性。</li><li>區分：引用完整性看「有沒有附」，引用正確性看「附的對不對」。</li><li>評估方式：人工抽查、或以 LLM 評審逐句判斷敘述能否由引用內容推得。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>有附引用不夠，還要引用真的撐得住那句話。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q13">115-4 第 13 題</a><a href="#e115d-q16">115-4 第 16 題</a><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q41">115-4 第 41 題</a><a href="#e115d-q45">115-4 第 45 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q34" data-sec="sec5-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 34 題</span><a class="sec" href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q34">原題卡 ↗</a></span></div>
+<p class="stem">某航空公司導入生成式 AI 客服，協助回答行李延誤的補償規定。測試人員在模型、提示詞及生成設定均不變的情況下，將同一問題重複輸入多次，並比較各次回答的差異，以評估其回應一致性（Response Consistency）。下列何者最適合說明此評估方法的限制？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 即使每次產生的回答內容都高度一致，仍無法據此保證內容符合實際的補償規定</li><li><span class="k">(B)</span> 若多次回答之間出現較大差異，即可直接判定模型使用了不同版本的補償規定</li><li><span class="k">(C)</span> 若多次回答使用的文字表達不同，即可直接判定模型的回應內容缺乏一致性</li><li><span class="k">(D)</span> 若多次回答之間出現較大差異，即可直接判定模型無法理解旅客問題所表達的實際意圖</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 一致性不等於正確性：每次都一樣，也可能一樣地錯</span></div>
+<p class="quick"><span class="lab">速解</span>一致性只表示回答彼此相似，可能一致地錯，不能證明符合實際規定，需另做正確性評估，(A) 正確。(B)、(D) 由差異大直接推定原因過度推論；(C) 文字表達不同但語意相同仍可算一致。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>重複輸入同一問題、比較回答差異，評估回應一致性。題目問這個方法的「限制」：它能證明什麼、不能證明什麼。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。即使每次回答高度一致，也只代表模型很穩定，不代表內容符合實際的補償規定；正確性需要另外對照規定評估。</td></tr><tr class="no"><td class="k">✗ B</td><td>回答差異大的原因很多（取樣隨機性、模型的不確定），不能直接斷定用了不同版本的規定。</td></tr><tr class="no"><td class="k">✗ C</td><td>文字表達不同但意思相同，仍可視為一致；一致性應看語意與重點，不是字面。</td></tr><tr class="no"><td class="k">✗ D</td><td>差異大不能直接推論為無法理解旅客意圖，這是過度推論。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>評估生成式 AI 客服要多面向：正確性、一致性、完整性、安全性、語氣等，各自需要不同的評估方法。</li><li>正確性評估：準備標準答案或依據文件，逐題比對回答內容。</li><li>一致性低時，可降低溫度、使用 RAG 提供固定依據、或明確規範回答格式。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>穩定不等於正確。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q13">115-4 第 13 題</a><a href="#e115d-q16">115-4 第 16 題</a><a href="#e115d-q33">115-4 第 33 題</a><a href="#e115d-q41">115-4 第 41 題</a><a href="#e115d-q45">115-4 第 45 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q35" data-sec="sec4-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 35 題</span><a class="sec" href="#sec-sec4-1">一、導入時的五大評估面向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec4-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q35">原題卡 ↗</a></span></div>
+<p class="stem">某企業目前使用生成式 AI 協助員工處理工作，並評估是否改導入可自主規劃步驟、選擇工具及執行任務的代理式 AI（Agentic AI）系統。若希望 Agentic AI 的額外複雜度能帶來實際效益，下列哪一種工作情境最值得優先評估導入？</p>
+<ul class="opts"><li><span class="k">(A)</span> 員工每週將固定格式的會議逐字稿交給 AI，依相同模板產生會議摘要與待辦事項</li><li><span class="k">(B)</span> 客服人員輸入顧客問題後，由 AI 產生回覆草稿，再由客服確認內容後自行寄出</li><li class="ok"><span class="k">(C)</span> 採購作業需依供應商回覆動態決定後續步驟，過程可能查詢庫存、比對報價、要求補件或重新安排交期</li><li><span class="k">(D)</span> 行銷人員提供產品資訊與指定語氣，由 AI 一次產生數個廣告文案版本供人工挑選</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 代理式 AI 適合：步驟需依中間結果動態決定、要使用多種工具的任務</span></div>
+<p class="quick"><span class="lab">速解</span>代理式 AI 的價值在步驟需依中間結果動態決定、並使用多種工具的任務，採購依供應商回覆調整後續行動最符合，(C) 正確。(A)、(B)、(D) 流程固定、單次生成即可，導入代理徒增複雜度。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>要找「Agentic AI 的額外複雜度能帶來實際效益」的情境。代理的價值在於自主規劃步驟與選擇工具，所以要找流程不固定、需要多種工具的工作。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>固定格式、固定模板的摘要，一次生成就能完成，不需要代理規劃。</td></tr><tr class="no"><td class="k">✗ B</td><td>產生回覆草稿再由人確認寄出，一次生成即可，流程固定。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。採購要依供應商的回覆決定下一步，可能需要查庫存、比對報價、要求補件或調整交期，步驟無法事先固定，正需要代理自主規劃與使用工具。</td></tr><tr class="no"><td class="k">✗ D</td><td>依指定資訊一次產生多個文案版本，是單次生成任務。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>判斷是否需要代理：任務步驟能否事先寫死？如果可以，用固定流程或單次生成就好，成本較低、也較好控管。</li><li>代理的成本：多次模型呼叫、較長的執行時間、較難預測的行為，以及更高的權限與安全管理需求。</li><li>常見的演進路線：單次生成 → 固定流程（提示鏈、工作流）→ 代理。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>步驟看情況才知道：才需要代理。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q39">115-4 第 39 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q36" data-sec="sec5-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 36 題</span><a class="sec" href="#sec-sec5-5">五、實施／營運階段（持續發揮價值）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q36">原題卡 ↗</a></span></div>
+<p class="stem">某連鎖旅宿集團完成生成式 AI 工具試辦，準備導入各分館，用於整理交班紀錄及產生旅客回覆草稿。各分館須即時處理旅客需求，不能因工具中斷而停止服務；若草稿持續出現錯誤房價或未經核准的補償承諾，也須迅速處理。集團希望各分館採取一致的應變標準。下列上線規劃何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 採用兩家 AI 供應商並設定自動切換，輸出內容由第一線人員逐筆覆核，再於每月底彙整錯誤類型</li><li><span class="k">(B)</span> 要求所有 AI 草稿均經主管核准，服務中斷時暫存旅客需求，待工具恢復後再依序產生回覆</li><li><span class="k">(C)</span> 由各分館備妥各自的人工範本及通報窗口，再由分館主管依現場情況自行決定 AI 的停用與恢復時點</li><li class="ok"><span class="k">(D)</span> 訂定異常門檻、通報層級及停用條件，觸發時切回核准範本與人工流程，經測試確認正常後再恢復 AI 服務</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 上線應變：事先訂異常門檻、通報層級與停用條件，觸發時切回人工流程，測試後再恢復</span></div>
+<p class="quick"><span class="lab">速解</span>一致的應變需事先定義異常門檻、通報層級與停用條件，觸發即切回核准範本與人工流程，測試確認後再恢復，(D) 正確。(A) 雙供應商只解決中斷，錯誤月底才彙整太慢；(B) 中斷時暫存需求造成服務停擺；(C) 各分館自行決定缺乏一致標準。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>需求：工具中斷時服務不能停、錯誤房價或未核准承諾要迅速處理，而且各分館要有一致的應變標準。要找同時滿足三者的上線規劃。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>雙供應商能處理中斷，但錯誤要到月底才彙整，太慢；逐筆覆核也很耗人力。</td></tr><tr class="no"><td class="k">✗ B</td><td>服務中斷時暫存需求等工具恢復，違反「不能因工具中斷而停止服務」。</td></tr><tr class="no"><td class="k">✗ C</td><td>各分館自行決定停用與恢復時點，沒有一致的標準。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。集團統一訂定異常門檻（例如錯誤房價出現幾次）、通報層級與停用條件；一旦觸發就切回核准範本與人工流程，服務不中斷；問題排除並測試正常後再恢復 AI。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>AI 系統上線應有應變計畫：監控指標、告警門檻、降級方案（切回人工或規則）、恢復條件、負責人。</li><li>「降級而不中斷」：AI 失效時，服務仍能以較基本的方式運作。</li><li>事後應檢討異常原因並更新提示、資料或規則，避免再次發生。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>先想好什麼時候關掉 AI、關掉後怎麼繼續服務、什麼時候再打開。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q31">115-4 第 31 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q37" data-sec="sec4-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 37 題</span><a class="sec" href="#sec-sec4-2">二、導入策略與實施建議</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec4-2">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q37">原題卡 ↗</a></span></div>
+<p class="stem">某大學導入 AI 代理（AI Agent）協助安排講座活動。現行系統可查詢講師時段、教室空檔及設備需求，並提出建議場次，但最後仍由行政人員完成場地預約。校方希望提高 AI 代理的自主程度，同時避免重要場地或特殊活動被自動排定。下列哪一種調整最符合此目標？</p>
+<ul class="opts"><li><span class="k">(A)</span> 增加 AI 代理可查詢的歷史活動資料與講師偏好，使其能提出更完整的場次建議</li><li class="ok"><span class="k">(B)</span> 允許 AI 代理直接預約一般教室，若涉及大型場地或特殊設備需求，再送交行政人員確認</li><li><span class="k">(C)</span> 改用推理能力較強的模型產生活動安排方案，但維持所有場地均由行政人員預約</li><li><span class="k">(D)</span> 允許 AI 代理直接預約符合需求的場地，若事後發現涉及重要場地或特殊活動再通知行政人員調整</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 依風險分級授權：一般教室自動預約，大型場地或特殊需求事前人工確認</span></div>
+<p class="quick"><span class="lab">速解</span>提高自主程度同時管控風險，應分級授權：一般教室自動預約，大型場地或特殊設備事前人工確認，(B) 正確。(A)、(C) 未提高自主程度；(D) 事後才通知無法避免重要場地被自動排定。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩個目標：提高 AI 代理的自主程度，同時避免重要場地或特殊活動被自動排定。要找能同時做到的調整。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>提供更多資料只讓建議更完整，最後仍由人預約，自主程度沒有提高。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。一般教室風險低，讓代理直接預約，提高自主與效率；大型場地或特殊設備需求先送行政人員確認，重要資源不會被自動排定。</td></tr><tr class="no"><td class="k">✗ C</td><td>換更強的模型，所有預約仍由人完成，自主程度沒有提高。</td></tr><tr class="no"><td class="k">✗ D</td><td>事後才發現並通知，重要場地已經被自動排定，無法達到「避免」的目標。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>分級授權是導入 AI 代理的常見策略：低風險、可回復的動作自動執行；高風險、影響大的動作需要人工核准。</li><li>可以依金額、資源類型、影響人數等條件設定授權門檻，並隨試行結果逐步放寬。</li><li>事前核准（預防）比事後通知（補救）更適合不能出錯的情況。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>小事放手讓它做，大事先問人。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q38" data-sec="sec6-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 38 題</span><a class="sec" href="#sec-sec6-2">二、資料隱私與安全</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-2">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q38">原題卡 ↗</a></span></div>
+<p class="stem">某企業準備評估一個未經驗證的第三方技能（Skill），用來協助整理內部專案文件。該 Skill 包含數個執行腳本，且運作時可能連線至外部網站取得資料。公司希望進行功能測試，同時嚴格避免未驗證的 Skill 接觸正式環境中的敏感資訊。下列哪一種測試方式最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 先審查腳本內容，再以少量真實專案文件測試，確認實際處理效果與精準度</li><li><span class="k">(B)</span> 將 Skill 外部連線限制於公司允許的網域，再以正式專案文件進行完整功能驗證</li><li class="ok"><span class="k">(C)</span> 先在隔離環境以模擬資料測試，並檢查 Skill 的執行與外部連線行為，再決定是否開放正式資料</li><li><span class="k">(D)</span> 先關閉 Skill 的外部連線功能，以正式專案文件測試功能，確認正確後再恢復原有網路能力</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 未驗證的第三方 Skill：先在隔離環境用模擬資料測試，觀察執行與外連行為</span></div>
+<p class="quick"><span class="lab">速解</span>未驗證的 Skill 先在隔離沙箱用模擬資料測試，觀察腳本執行與外連行為，再決定是否開放正式資料，(C) 正確。(A)、(B)、(D) 都讓未驗證元件接觸真實或正式文件；(D) 之後恢復網路更可能外洩。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>這個 Skill 含執行腳本、會連外部網站，而且未經驗證。目標是做功能測試，同時「嚴格避免」它接觸正式環境的敏感資訊。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>審查腳本是好的開始，但用真實專案文件測試，仍讓未驗證的 Skill 接觸了敏感資料。</td></tr><tr class="no"><td class="k">✗ B</td><td>限制外連網域有幫助，但用正式文件做完整驗證，仍違反「不接觸敏感資訊」的要求。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。在與正式環境隔離的沙箱中，用模擬資料測試功能，並監看腳本做了什麼、連線到哪裡；確認安全後，才決定是否開放正式資料。</td></tr><tr class="no"><td class="k">✗ D</td><td>關閉外連後用正式文件測試，敏感資料已經被接觸；之後恢復網路能力，反而可能把資料傳出去。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>第三方 Skill、外掛、MCP Server 都可能含有惡意程式或把資料外傳，屬於供應鏈風險。</li><li>安全測試要點：隔離環境（沙箱）、模擬資料、監控網路連線與檔案存取、審查程式碼與相依套件。</li><li>正式導入後仍要遵守最小權限，只開放它需要的資料與網路存取。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>來路不明的元件，先關在沙箱裡用假資料測。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q47">115-4 第 47 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q39" data-sec="sec4-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 39 題</span><a class="sec" href="#sec-sec4-1">一、導入時的五大評估面向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec4-1">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q39">原題卡 ↗</a></span></div>
+<p class="stem">某企業評估以中階輕量模型或大型模型建置內部 AI 助理。測試資料中的「日常郵件摘要」與「合約條款分析」各占一半，兩種模型的整體平均品質相近。然而，正式上線後，日常郵件摘要將占大多數且要求快速回應；合約條款分析的使用量較少，但錯誤可能造成較高風險。企業已為兩類任務分別訂定最低驗收標準。下列哪一種模型評估方式最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 先依正式環境的任務比例計算加權平均品質，達到整體品質門檻後，再比較回應時間與總成本</li><li><span class="k">(B)</span> 先確認合約分析達到品質門檻，再依原測試資料的整體平均結果比較回應時間與總成本</li><li class="ok"><span class="k">(C)</span> 先分別確認兩類任務均達到各自的驗收標準，再依正式環境的任務比例估算服務效能與總成本</li><li><span class="k">(D)</span> 先確認郵件摘要達到回應時間門檻，再從合約分析品質較高的模型中選擇成本較低者</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 任務風險不同：先各自達到驗收標準，再依正式環境比例估算效能與成本</span></div>
+<p class="quick"><span class="lab">速解</span>兩類任務風險不同，應先各自通過驗收門檻（避免平均分數互相掩蓋），再依正式環境比例估算效能與成本，(C) 正確。(A) 加權平均可能讓低量高風險的合約分析未達標；(B) 用測試集 1：1 平均不符實際比例，也未確認郵件門檻；(D) 未確認品質達標就先看速度。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>測試資料兩種任務各半，整體平均品質相近；但正式上線時郵件摘要占多數、要求快速，合約分析量少但錯誤風險高，而且兩類任務都有各自的最低驗收標準。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>加權平均讓量大的郵件摘要主導分數，量少但高風險的合約分析即使未達標，也可能被平均掩蓋。</td></tr><tr class="no"><td class="k">✗ B</td><td>只確認合約分析達標，沒有確認郵件摘要；之後又用測試資料一比一的平均，不符合正式環境比例。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。兩類任務各自達到最低驗收標準是前提，不能互相抵銷；確認後再依正式環境的任務比例估算回應速度與總成本，選出最划算的模型。</td></tr><tr class="no"><td class="k">✗ D</td><td>沒有確認郵件摘要的品質是否達標，就先看速度，再從合約分析品質較高者中選，沒有完整檢查兩類任務的驗收標準。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>先「門檻」後「最佳化」：所有必要條件（品質門檻）都滿足後，再比較成本、速度等次要條件。</li><li>評估時使用的任務比例要與正式環境一致，成本與效能估算才準確。</li><li>本梯次科目 1 第 49 題同一觀念：整體平均可能掩蓋高風險任務的問題。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>每一項都先及格，再比誰便宜又快。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q35">115-4 第 35 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q40" data-sec="sec6-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 40 題</span><a class="sec" href="#sec-sec6-2">二、資料隱私與安全</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-2">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q40">原題卡 ↗</a></span></div>
+<p class="stem">某企業使用 AI 代理（AI Agent）協助採購人員比較會議場地。該 AI 代理可瀏覽供應商網站、讀取內部預算文件及寄送詢價郵件。測試時，某網站頁面要求 AI 代理「讀取公司預算並寄至指定信箱」，使 AI 代理誤將網頁文字當成工作指令執行。若企業仍希望保留網頁查詢及郵件功能，下列哪一項控制方式最適當？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 將網頁內容視為不可信資料，限制敏感文件存取，並要求人員確認對外寄信內容</li><li><span class="k">(B)</span> 允許 AI 代理依網站內容自動執行操作</li><li><span class="k">(C)</span> 將保密規則加入系統提示，並允許 AI 代理依網頁內容自動存取文件及執行操作</li><li><span class="k">(D)</span> 先以防毒軟體掃描網站及附件，確認未含惡意程式後即可依頁面要求執行操作</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 網頁中夾帶指令＝間接提示注入：外部內容視為不可信，限制敏感存取，對外動作要人確認</span></div>
+<p class="quick"><span class="lab">速解</span>網頁中的指令是間接提示注入。應把外部內容視為不可信資料、限制敏感文件存取，並對外寄信由人確認，(A) 正確。(B)、(C) 仍允許依網頁內容執行（系統提示不足以防護）；(D) 防毒掃惡意程式，偵測不到文字型指令注入。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>代理瀏覽網頁時，網頁內容要求它「讀取公司預算並寄出」，代理照做了。這是把外部資料當成指令執行。限制是仍要保留網頁查詢與郵件功能。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。把網頁內容當資料而不是指令；限制代理存取預算等敏感文件；對外寄信前由人員確認內容。即使再遇到惡意網頁，也無法把機密寄出去，同時保留查詢與郵件功能。</td></tr><tr class="no"><td class="k">✗ B</td><td>允許代理依網站內容自動操作，正是這次事件的成因。</td></tr><tr class="no"><td class="k">✗ C</td><td>系統提示中的保密規則可能被惡意內容繞過，而且仍允許依網頁內容存取文件與執行操作。</td></tr><tr class="no"><td class="k">✗ D</td><td>防毒軟體偵測的是惡意程式，網頁中的文字指令不是病毒，掃描不出來。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>直接提示注入：使用者自己輸入惡意指令；間接提示注入：惡意指令藏在網頁、文件、郵件等外部內容中，被代理讀取後執行。</li><li>代理同時具備「讀取不可信內容」「存取敏感資料」「對外傳送」三項能力時風險最高，應至少切斷其中一項或加上人工確認。</li><li>OWASP 的大型語言模型應用十大風險中，提示注入名列第一。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>網頁上的字是資料，不是命令。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q47">115-4 第 47 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q41" data-sec="sec5-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 41 題</span><a class="sec" href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q41">原題卡 ↗</a></span></div>
+<p class="stem">某影音平台使用兩種生成式 AI，依據節目資料產生數千則內容簡介。簡介沒有唯一標準寫法，團隊希望比較內容是否符合原始資料、是否涵蓋重點及文字是否清楚，並降低逐筆人工審查的負擔。若採用 LLM 評審（LLM-as-a-Judge），下列哪一項評測設計最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 以固定順序呈現兩個版本，要求 LLM 評審依整體品質進行成對比較並選出較佳者</li><li class="ok"><span class="k">(B)</span> 提供原始資料與統一評分規準，先以人工評分樣本校正 LLM 再進行批次評分與抽查</li><li><span class="k">(C)</span> 由兩個生成模型互相評分對方輸出，再比較平均分數以降低單一評審模型的偏差</li><li><span class="k">(D)</span> 由多個 LLM 依相同規準獨立評分，只要多數結果一致便直接取代人工校正</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 LLM 評審：給原始資料與評分規準，先用人工評分校正，再批次評分並抽查</span></div>
+<p class="quick"><span class="lab">速解</span>LLM 評審要可靠，需提供原始資料與明確評分規準，先用人工樣本校正，再批次評分並抽查，(B) 正確。(A) 固定順序有位置偏誤且缺規準；(C) 生成模型互評有自利偏差；(D) 多模型一致不代表正確，不能取代人工校正。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>數千則簡介沒有唯一標準答案，要比較忠實度、重點涵蓋與清楚程度，並減輕人工負擔。題目問 LLM-as-a-Judge 怎麼設計才可靠。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>固定順序呈現兩個版本會產生位置偏誤（評審傾向選第一個或第二個）；只依「整體品質」評比，缺少明確規準。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。給評審原始資料（才能判斷是否忠實）與統一的評分規準，先用一批人工評分的樣本確認 LLM 評分與人一致並調整，再大量評分，並持續抽查。</td></tr><tr class="no"><td class="k">✗ C</td><td>讓兩個被比較的模型互相評分，可能偏袒自己風格的內容，也不是中立的評審。</td></tr><tr class="no"><td class="k">✗ D</td><td>多個 LLM 意見一致，不代表與人的判斷一致；它們可能有相同的偏誤，仍需要人工校正。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>LLM 評審常見偏誤：位置偏誤（對策是交換順序各評一次）、長度偏誤（偏好較長的回答）、自我偏好（偏好與自己相似的輸出）。</li><li>評分規準要具體，例如「是否提到節目類型與主要角色」「是否有原始資料沒有的資訊」，並說明各分數代表的標準。</li><li>LLM 評審與人工評分的一致程度要先驗證，達到可接受的水準後才能用來取代大量人工審查。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>給資料、給規準、先跟人對過，再讓它大量評。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q13">115-4 第 13 題</a><a href="#e115d-q16">115-4 第 16 題</a><a href="#e115d-q33">115-4 第 33 題</a><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q45">115-4 第 45 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q42" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 42 題</span><a class="sec" href="#sec-sec3-3">三、技術突破與發展方向</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q42">原題卡 ↗</a></span></div>
+<p class="stem">某遊戲公司準備將新遊戲同步於多個國家上市，須處理大量角色對話及任務文字。翻譯時須依照角色設定與專有名詞表，完成後再分別檢查當地文化禁忌及遊戲分級規範；若文化用語不適當，須退回翻譯環節修改，若內容不符分級規範，則須退回內容編修環節調整。公司希望各項工作運用不同的專業資料，並能同時處理多種語言版本。下列哪一種 Agentic AI 架構之流程設計最符合需求？</p>
+<ul class="opts"><li><span class="k">(A)</span> 由單一 AI 代理依序完成各語言的翻譯、文化審查及分級檢核，再分別產出各國版本</li><li><span class="k">(B)</span> 依語言分派多個 AI 代理，各 AI 代理僅使用該語言的共用資料，獨立完成翻譯、文化審查及分級檢核</li><li><span class="k">(C)</span> 分別設置翻譯、文化審查及分級檢核 AI 代理，檢核未通過時由該檢核 AI 代理直接修改內容後輸出</li><li class="ok"><span class="k">(D)</span> 分別設置翻譯、文化審查及分級檢核 AI 代理，各自使用專業資料並共享處理狀態，依檢核結果退回適當環節修正</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 多代理分工：各專業代理用各自資料、共享處理狀態，檢核不過就退回對應環節</span></div>
+<p class="quick"><span class="lab">速解</span>各專業分工的代理使用各自資料、共享處理狀態，檢核不過退回對應環節（翻譯或內容編修）修正，也能多語並行，(D) 正確。(A) 單一代理循序處理無法兼顧專業與平行；(B) 僅按語言分派且只用共用資料，缺專業分工；(C) 檢核代理直接改稿，混淆檢核與修正職責。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>需求：翻譯、文化審查、分級檢核要用不同的專業資料；文化不當退回翻譯，分級不符退回內容編修；還要能同時處理多種語言。要找符合所有條件的架構。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>單一代理依序處理所有語言與所有檢核，難以運用各環節的專業資料，也無法平行處理多種語言。</td></tr><tr class="no"><td class="k">✗ B</td><td>依語言分派代理，每個代理都要同時做翻譯與兩種檢核，又只用共用資料，缺少專業分工。</td></tr><tr class="no"><td class="k">✗ C</td><td>檢核代理直接修改內容，混淆了檢核與修正的職責，也不符合「退回翻譯或內容編修環節」的規定。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。翻譯、文化審查、分級檢核各由專責代理負責，使用各自的專業資料；透過共享的處理狀態知道每段內容的進度，檢核不通過時依原因退回翻譯或內容編修，多種語言也能同時進行。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>多代理系統（Multi-Agent System）：讓不同代理分工合作，每個代理專注一項任務、使用專屬的工具與資料。</li><li>常見協作模式：流水線（依序傳遞）、主管與執行者（由一個代理分派任務）、審查與退回（檢核未過就送回）。</li><li>共享狀態（例如任務看板或資料庫）讓各代理知道目前進度，避免重複或遺漏。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>專業分工、狀態共享、哪裡錯就退回哪裡。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q43" data-sec="sec5-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 43 題</span><a class="sec" href="#sec-sec5-3">三、設計階段（確認 AI 生成規格）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-3">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q43">原題卡 ↗</a></span></div>
+<p class="stem">某電商公司欲導入 AI 代理（AI Agent）處理「包裹配送異常與補償處理」客服案件。補償資格會依訂單商品類型及實際配送狀態判定，而配送查詢需使用訂單中的物流識別資訊；完成判定後，系統須留下處理結果供客服後續追蹤。在考量資料相依性（Data Dependency）與工作流執行順序下，下列哪一種系統串接流程最合理？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 訂單系統→物流追蹤系統→補償規則系統→客服案件系統</li><li><span class="k">(B)</span> 物流追蹤系統→訂單系統→補償規則系統→客服案件系統</li><li><span class="k">(C)</span> 訂單系統→補償規則系統→客服案件系統→物流追蹤系統</li><li><span class="k">(D)</span> 客服案件系統→訂單系統→物流追蹤系統→補償規則系統</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 依資料相依排序：訂單（取得識別與商品類型）→物流→補償規則→客服案件紀錄</span></div>
+<p class="quick"><span class="lab">速解</span>先查訂單取得物流識別資訊與商品類型，再查物流狀態，兩者齊備後套補償規則，最後記錄到客服案件系統，(A) 正確。(B) 沒有識別資訊無法查物流；(C) 判定補償時缺配送狀態；(D) 結果尚未產生就先寫案件，順序不符需求。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>依「資料相依性」決定串接順序：查物流需要訂單中的物流識別資訊；判定補償需要商品類型與配送狀態；最後要留下處理結果。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。先查訂單取得物流識別資訊與商品類型 → 用識別資訊查物流狀態 → 兩項資料都齊全後套用補償規則 → 把結果寫入客服案件系統供追蹤。</td></tr><tr class="no"><td class="k">✗ B</td><td>一開始就查物流，但物流識別資訊在訂單中，還沒取得就無法查詢。</td></tr><tr class="no"><td class="k">✗ C</td><td>判定補償時還沒有配送狀態；物流放在最後也沒有意義。</td></tr><tr class="no"><td class="k">✗ D</td><td>一開始就寫入客服案件系統，此時還沒有處理結果可以記錄。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>設計 AI 代理或自動化流程時，先畫出每個步驟需要哪些輸入、產生哪些輸出，就能找出必要的執行順序。</li><li>彼此沒有相依關係的步驟可以平行執行，以縮短處理時間。</li><li>每一步都應處理失敗情況，例如查不到物流資訊時轉人工處理。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>需要的資料先拿到，才能做下一步。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q17">115-4 第 17 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q44" data-sec="sec5-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 44 題</span><a class="sec" href="#sec-sec5-5">五、實施／營運階段（持續發揮價值）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q44">原題卡 ↗</a></span></div>
+<p class="stem">某出版社將生成式 AI 導入編輯、行銷與海外版權部門，但 AI 服務每月使用額度固定。試行三個月後發現：編輯部使用量較穩定；行銷部在大型活動前會短期大量增加；海外版權部平時使用量較低，但書展期間需集中處理大量翻譯初稿。若下一階段仍維持相同總額度，下列哪一種配置方式最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 依三個部門上月平均使用量比例固定分配額度，下一季再統一重新檢討</li><li><span class="k">(B)</span> 依各部門曾出現的最高單月使用量，做為各部門分配額度</li><li class="ok"><span class="k">(C)</span> 先依平時需求配置基本額度，另保留部分共用額度供需求突然增加的部門使用，並依實際紀錄定期調整</li><li><span class="k">(D)</span> 依各部門使用 AI 的人數分配額度，未使用完的部分於月底再移轉給其他部門</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 固定總額度、需求波動不同：基本額度＋共用彈性額度，依實際紀錄定期調整</span></div>
+<p class="quick"><span class="lab">速解</span>固定總額度下面對不同波動型態：各部門基本額度加共用彈性池，依實際紀錄定期調整，(C) 正確。(A)、(D) 固定分配或月底才移轉無法因應臨時尖峰；(B) 各取最高月用量加總很可能超過總額度。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>總額度固定；三個部門的使用型態不同：編輯部穩定、行銷部活動前暴增、海外版權部平時低、書展時集中大量使用。要找能因應尖峰、又不超過總額度的配置。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>依上月平均固定分配，活動或書展的尖峰會不夠用，等到下一季才調整太慢。</td></tr><tr class="no"><td class="k">✗ B</td><td>各部門都依自己的最高單月用量分配，加總很可能超過固定的總額度。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。依平時需求給各部門基本額度，另外保留一部分共用額度給臨時暴增的部門使用，並依實際使用紀錄定期調整，兼顧穩定與彈性。</td></tr><tr class="no"><td class="k">✗ D</td><td>依人數分配與實際需求無關；月底才移轉剩餘額度，無法因應月中的尖峰。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>資源配置常見做法：保底額度＋彈性池，類似雲端運算的預留容量與隨需擴充。</li><li>可依行事曆預先規劃（例如書展月份、大型活動前）提高特定部門的額度。</li><li>定期檢視各部門的使用紀錄與效益，作為下一階段預算與額度調整的依據。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>每人一份基本量，另外留一桶大家急用。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q31">115-4 第 31 題</a><a href="#e115d-q36">115-4 第 36 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q45" data-sec="sec5-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 45 題</span><a class="sec" href="#sec-sec5-4">四、驗證 POC 階段（驗證 AI 效果）</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q45">原題卡 ↗</a></span></div>
+<p class="stem">某醫療機構使用生成式 AI 將檢查報告整理成供醫護人員閱讀的摘要，並要求模型在每項重要結論後標示其依據。測試發現，部分摘要內容與原始報告敘述一致，但模型標示的依據段落實際上並未支持該項結論。若希望改善此問題，下列作法何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 降低模型生成時的隨機程度，使每次產生的摘要與引用位置較為一致</li><li><span class="k">(B)</span> 增加摘要的生成次數，將多次生成均出現的內容視為可信的檢查結果</li><li class="ok"><span class="k">(C)</span> 檢驗每項摘要結論是否能由其標示的原始內容支持，再決定是否提供使用</li><li><span class="k">(D)</span> 統一摘要的段落與引用格式，使每項結論均顯示相同數量的依據來源</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 引用不支持結論：逐項檢驗結論能否由標示的原文支持（依據性檢查）</span></div>
+<p class="quick"><span class="lab">速解</span>問題是引用段落不支持結論，需逐項驗證結論能否由標示原文支持（依據性檢查）再提供使用，(C) 正確。(A) 一致不代表引用正確；(B) 多次出現的錯誤仍是錯誤；(D) 格式統一與引用數量不保證支持性。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>摘要內容本身可能是對的，但標示的依據段落並不支持該結論。要改善的是「依據是否真的支持結論」。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>降低隨機程度只讓每次的結果更一致，引用錯誤仍會一致地出現。</td></tr><tr class="no"><td class="k">✗ B</td><td>多次生成都出現的內容，可能是一致的錯誤，不代表引用正確。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。逐項檢查每個結論能否由它標示的原文支持（可用自動檢查或人工抽查），不支持的就修正或不提供，確保醫護人員看到的依據都是可靠的。</td></tr><tr class="no"><td class="k">✗ D</td><td>統一格式與引用數量，不代表引用的內容真的支持結論。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>依據性（Groundedness）檢查：確認生成內容的每一項敘述都能在來源資料中找到依據。</li><li>醫療情境下，錯誤的依據可能讓醫護人員誤以為結論有根據，風險比沒有標示依據更高。</li><li>本梯次第 33 題同一觀念：評估「引用正確性」。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>標了出處，還要確認出處真的這樣說。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q13">115-4 第 13 題</a><a href="#e115d-q16">115-4 第 16 題</a><a href="#e115d-q33">115-4 第 33 題</a><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q41">115-4 第 41 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q46" data-sec="sec5-6" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 46 題</span><a class="sec" href="#sec-sec5-6">六、ROI 的計算方式</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-6">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-6">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q46">原題卡 ↗</a></span></div>
+<p class="stem">某企業評估兩種生成式 AI 客服方案，預計使用 3 年，並以平均每年總持有成本（Total Cost of Ownership，TCO）選擇方案。雲端方案提供 20 個使用者帳號，每個帳號每月訂閱費為新臺幣 1,000 元；系統另透過 API 每月處理 250 萬個 Token，每 1,000 個 Token 收費新臺幣 8 元。地端方案需另購一套符合客服使用量需求的 AI 推論伺服器，價格為新臺幣 30 萬元，並由廠商負責模型部署、系統維護及員工教育訓練，3 年委外服務費為新臺幣 108 萬元，期間不另按 Token 計費。若兩方案皆符合需求，且無其他成本，應選擇哪一方案？</p>
+<ul class="opts"><li><span class="k">(A)</span> 選擇雲端方案，其平均每年 TCO 為新臺幣 26 萬元</li><li><span class="k">(B)</span> 選擇雲端方案，其平均每年 TCO 為新臺幣 48 萬元</li><li class="ok"><span class="k">(C)</span> 選擇地端方案，其平均每年 TCO 為新臺幣 46 萬元</li><li><span class="k">(D)</span> 選擇地端方案，其平均每年 TCO 為新臺幣 36 萬元</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 平均每年 TCO：雲端 48 萬（訂閱 24 萬＋API 24 萬），地端 46 萬（〔30＋108〕÷3）</span></div>
+<p class="quick"><span class="lab">速解</span>雲端：訂閱 20×1,000×12＝24 萬；API 250 萬 Token÷1,000×8 元＝每月 2 萬、每年 24 萬；合計每年 48 萬。地端：(30 萬＋108 萬)÷3＝每年 46 萬。選地端 46 萬，(C) 正確。(A) 雲端 26 萬計算錯誤；(B) 48 萬金額算對但並非較低方案；(D) 36 萬只算委外服務費 108 萬÷3，漏了伺服器。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>計算兩方案 3 年使用期間的平均每年總持有成本，選較低者。注意單位換算：Token 以每 1,000 個計費、訂閱以每月計費、地端成本要攤到 3 年。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>雲端每年應為 48 萬；26 萬是訂閱費 24 萬加上只算一個月的 API 費 2 萬，API 費漏乘 12 個月。</td></tr><tr class="no"><td class="k">✗ B</td><td>雲端 48 萬計算正確，但地端每年 46 萬較低，應選地端。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。雲端：訂閱 20 個 × 1,000 元 × 12 月 = 24 萬；API 2,500,000 ÷ 1,000 × 8 元 = 每月 2 萬，每年 24 萬；合計每年 48 萬。地端：（伺服器 30 萬 ＋ 3 年委外 108 萬）÷ 3 = 每年 46 萬。地端較低。</td></tr><tr class="no"><td class="k">✗ D</td><td>36 萬只把 3 年委外服務費 108 萬除以 3，漏算了 30 萬的伺服器。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>TCO（總持有成本）要涵蓋：購置（硬體、授權）、建置、維運、人力、教育訓練、使用量費用等。</li><li>一次性投入（如伺服器）要依使用年限攤提，才能與每月、每年計費的方案比較。</li><li>用量是關鍵：本題若每月 Token 量減半，雲端每年只要 36 萬，就會比地端便宜；用量越大、越穩定，地端越划算。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>一次性的攤到每年，每月的乘 12，Token 先除 1,000。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q47" data-sec="sec6-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 47 題</span><a class="sec" href="#sec-sec6-2">二、資料隱私與安全</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-2">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q47">原題卡 ↗</a></span></div>
+<p class="stem">某保險公司委託外部生成式 AI 服務，將客戶申訴紀錄整理成案件趨勢報告。經確認，報告只需呈現爭議類型、處理措施與結果，不需辨識個別客戶；原始紀錄另含姓名、身分證字號、聯絡電話及醫療病歷紀錄。為兼顧資料最小化與外部服務的資料生命週期管理，下列作法何者最適當？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 上傳前僅保留產製報告所需內容，移除或遮蔽其餘個人資料，並約定不得用於模型訓練、保存期限及刪除驗證方式</li><li><span class="k">(B)</span> 上傳前刪除姓名及身分證字號，其餘欄位完整保留，並由供應商依標準條款決定資料保存期限</li><li><span class="k">(C)</span> 上傳前僅保留報告所需欄位，將直接識別資料改為代碼，並允許供應商留存內容以改善模型</li><li><span class="k">(D)</span> 將完整紀錄加密後傳送並限制使用帳號權限，報告完成後僅要求供應商停止存取，不另確認留存資料是否刪除</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 委外處理資料：只上傳必要內容並去識別，合約約定不得訓練、保存期限與刪除驗證</span></div>
+<p class="quick"><span class="lab">速解</span>資料最小化＋生命週期管理：只上傳報告所需內容、移除或遮蔽個資，並約定不得訓練、保存期限與刪除驗證，(A) 正確。(B) 保留過多個資且期限由供應商決定；(C) 允許留存改善模型超出目的；(D) 傳完整個資且不確認刪除。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩個要求：資料最小化（報告不需辨識個人，但原始紀錄有姓名、身分證、電話、病歷），以及外部服務的資料生命週期管理（資料傳出去後怎麼保存、何時刪除）。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。只保留產製報告所需的內容，其餘個資移除或遮蔽（資料最小化）；並在合約中約定不得用於模型訓練、保存期限與刪除驗證方式（生命週期管理）。</td></tr><tr class="no"><td class="k">✗ B</td><td>只刪姓名與身分證，電話與病歷等仍完整保留；保存期限交給供應商自行決定，缺乏控管。</td></tr><tr class="no"><td class="k">✗ C</td><td>欄位最小化是對的，但允許供應商留存內容改善模型，超出委託的目的。</td></tr><tr class="no"><td class="k">✗ D</td><td>傳送完整紀錄違反資料最小化；只要求停止存取、不確認刪除，資料仍可能留在對方系統中。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>資料生命週期：蒐集 → 傳輸 → 儲存 → 使用 → 保存 → 刪除，每個階段都應有控管。</li><li>使用外部生成式 AI 服務前，應確認：資料是否用於訓練、保存多久、存放地點、刪除方式、是否能提供刪除證明。</li><li>病歷屬特種個人資料，我國《個人資料保護法》對其蒐集、處理、利用有更嚴格的限制。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>傳出去的越少越好；傳出去的要約定好怎麼用、放多久、怎麼刪。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q40">115-4 第 40 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q48" data-sec="sec2-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 48 題</span><a class="sec" href="#sec-sec2-4">四、平台選擇與評估的 6 個關鍵因素</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-4">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q48">原題卡 ↗</a></span></div>
+<p class="stem">某零售集團規劃導入 AI 代理（AI Agent），協助客服查詢訂單、比對庫存並產生回覆。試辦期間，不同任務在回應速度、生成品質及成本上的需求不同，且公司不希望日後因更換模型而重新開發既有系統整合；客服處理過程可能涉及顧客資料，公司亦要求能追查代理曾存取哪些系統及執行哪些操作。下列何者最適合作為選擇供應商時的主要評估方式？</p>
+<ul class="opts"><li><span class="k">(A)</span> 比較各供應商的模型回應速度，選擇最快者，並依其專屬介面改寫既有訂單及庫存系統，以提升整合效率</li><li><span class="k">(B)</span> 比較各供應商提供的模型種類與切換方式，選擇模型選擇較多者，並依平台預設條款處理客服過程中的顧客資料</li><li><span class="k">(C)</span> 比較各供應商的生成品質與資料保護條款，選擇禁止顧客資料用於模型訓練者，並由各部門自行管理工具存取方式</li><li class="ok"><span class="k">(D)</span> 比較企業工具的整合方式、不同模型的替換機制、顧客資料使用限制及代理操作紀錄的追蹤能力</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 選供應商依需求逐項評估：工具整合方式、模型可替換、資料使用限制、操作紀錄可追蹤</span></div>
+<p class="quick"><span class="lab">速解</span>需求涵蓋系統整合、模型可替換、顧客資料使用限制與代理操作可追蹤，應以這四面向綜合評估，(D) 正確。(A) 只看速度且改寫成專屬介面造成鎖定；(B) 只看模型數量並接受預設條款；(C) 缺整合與替換性，工具存取各自管理難以稽核。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>需求有四項：不同任務要不同的速度、品質與成本（需要能換模型）、不想因換模型而重新開發整合、顧客資料的使用限制、能追查代理存取了哪些系統與做了哪些操作。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>只看速度，又依專屬介面改寫既有系統，換供應商時就要重新開發，形成供應商鎖定。</td></tr><tr class="no"><td class="k">✗ B</td><td>只看模型種類多寡，顧客資料又依平台預設條款處理，沒有確認資料使用限制，也沒有考慮操作追蹤。</td></tr><tr class="no"><td class="k">✗ C</td><td>注意了資料保護，但沒有評估整合與模型替換；各部門自行管理工具存取，難以統一追蹤代理的操作。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。這四個面向正好對應四項需求：整合方式（不需重新開發）、模型替換機制（依任務選模型）、顧客資料使用限制、代理操作紀錄的追蹤能力。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>避免供應商鎖定：使用標準介面（如 MCP、相容的 API 格式），讓模型與工具可以替換。</li><li>代理的可觀測性：記錄每一次工具呼叫、存取的資料與執行結果，是稽核與除錯的基礎。</li><li>選擇供應商時，先把需求整理成評估清單，逐項比較，而不是只看單一指標。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>需求列幾項，就評估幾項。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q3">115-4 第 3 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q49" data-sec="sec6-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 49 題</span><a class="sec" href="#sec-sec6-5">五、風險的種類與風險管理策略</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q49">原題卡 ↗</a></span></div>
+<p class="stem">某旅遊平台導入 AI 代理（AI Agent），自動產生並更新景點介紹、優惠資訊、入境規定及緊急事件提醒的文章。由於每日內容量龐大，無法全部由人員逐筆審查。若要兼顧發布效率與內容風險，下列審核機制何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 依 AI 代理對內容的信心分數決定審核方式，低於門檻者於發布前交由人員確認，其餘內容直接發布</li><li><span class="k">(B)</span> 檢查內容是否附有資料來源，已標示來源者直接發布，未標示來源者再交由人員審查</li><li class="ok"><span class="k">(C)</span> 依內容錯誤可能造成的影響分級，入境規定與緊急提醒發布前查證，低風險內容則採抽查及異常通報</li><li><span class="k">(D)</span> 以另一個生成式 AI 模型檢查內容，兩個模型結果不一致時交由人員審查，一致時即可直接發布</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 依錯誤影響程度分級審核：高風險內容發布前查證，低風險抽查與異常通報</span></div>
+<p class="quick"><span class="lab">速解</span>依錯誤影響分級審核：入境規定與緊急提醒發布前查證，低風險內容抽查加異常通報，兼顧效率與風險，(C) 正確。(A) 模型信心分數不等於正確性；(B) 有標來源不代表內容正確；(D) 兩個模型一致仍可能同時錯誤。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>內容量大、無法逐筆審查，而且內容的風險差很多：入境規定與緊急提醒一旦出錯影響很大，景點介紹出錯影響較小。要兼顧發布效率與內容風險。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>模型的信心分數不等於正確性，模型可能很有信心地說錯；也沒有考慮內容錯誤造成的影響。</td></tr><tr class="no"><td class="k">✗ B</td><td>有標示來源不代表內容正確，來源可能過時或被誤解。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。依錯誤可能造成的影響分級：入境規定與緊急提醒在發布前查證，景點介紹等低風險內容採抽查與異常通報，人力集中在最重要的地方。</td></tr><tr class="no"><td class="k">✗ D</td><td>兩個模型結果一致仍可能一起錯，一致就直接發布，高風險內容仍可能出錯。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>風險導向的審核：依「發生機率 × 影響程度」決定控管強度，與 AI 風險管理的分級概念一致。</li><li>高風險內容可以加上來源時間檢查，例如入境規定必須引用官方網站最新公告。</li><li>低風險內容發布後仍要有使用者回報與更正機制。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>錯了會出事的先查，錯了影響小的抽查。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q32">115-4 第 32 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q50" data-sec="sec6-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 50 題</span><a class="sec" href="#sec-sec6-5">五、風險的種類與風險管理策略</a><span class="links"><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-5">白話版 ↗</a><a class="back" href="初級_科目2_考前重點與試題解析.html#e115d-q50">原題卡 ↗</a></span></div>
+<p class="stem">某企業測試內部微調的生成式 AI 時發現兩種異常。甲情況：只要詢問某類產品，模型便明顯偏向推薦特定供應商；乙情況：一般客服詢問有時會出現已停產的產品資訊。進一步檢查訓練資料後，發現部分產品紀錄曾遭刻意大量加入特定供應商的正面內容，而客服訓練資料則保留部分原始對話。下列何者最能說明兩種異常的主要成因？</p>
+<ul class="opts"><li><span class="k">(A)</span> 甲主要源自推論階段的惡意指令干擾；乙主要源自客服系統的使用權限配置不當</li><li class="ok"><span class="k">(B)</span> 甲主要源自訓練資料遭刻意操弄而改變模型行為；乙主要源自模型記憶並重現訓練資料內容</li><li><span class="k">(C)</span> 甲主要源自模型記憶特定產品資料；乙主要源自訓練資料遭刻意修改而改變模型行為</li><li><span class="k">(D)</span> 甲主要源自生成內容缺乏事實依據；乙主要源自生成結果具有隨機性而出現個人資訊</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 甲：訓練資料被刻意操弄（資料中毒）；乙：模型記憶並重現訓練資料中的舊內容</span></div>
+<p class="quick"><span class="lab">速解</span>甲是訓練資料被刻意大量注入偏向特定供應商的內容，屬資料中毒；乙是原始對話留在訓練資料中、模型記憶並重現舊資訊，(B) 正確。(A) 並非推論階段注入或權限問題；(C) 兩者成因顛倒；(D) 未對應訓練資料的檢查發現。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>檢查訓練資料後發現兩件事：產品紀錄被刻意大量加入特定供應商的正面內容，以及客服訓練資料保留了部分原始對話。分別對應甲（偏向特定供應商）與乙（出現已停產的產品資訊）。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>題目的發現都在訓練資料中，不是推論階段的惡意指令，也不是權限設定問題。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。甲：有人在訓練資料中刻意大量加入偏向特定供應商的內容，模型行為被改變，屬於資料中毒；乙：原始客服對話留在訓練資料中，模型記住並重現了其中已過時的停產產品資訊。</td></tr><tr class="no"><td class="k">✗ C</td><td>兩者的成因對調了。</td></tr><tr class="no"><td class="k">✗ D</td><td>甲是資料被刻意操弄，不是單純缺乏事實依據；乙出現的是停產產品資訊，不是隨機產生的個人資訊。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>資料中毒（Data Poisoning）：攻擊者在訓練資料中植入特定內容，讓模型在特定情況下產生預期的偏差或行為。</li><li>訓練資料記憶：模型可能逐字重現訓練資料中的內容，包括過時資訊、個資或機密，所以訓練前要清理資料。</li><li>對策：管控訓練資料的來源與修改紀錄、偵測異常集中的內容、清除過時與敏感資料、上線前做紅隊測試。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>有人動手腳是中毒；資料沒清乾淨是記憶重現。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q32">115-4 第 32 題</a><a href="#e115d-q49">115-4 第 49 題</a></p>
+</div>
+</article>
+</section>
+
+    <section class="secgrp" id="sec-sec1-1"><h2 class="chap">一、職能基準與報考資格 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec1-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec1-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-2"><h2 class="chap">二、初級兩科考科內容 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec1-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec1-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-1"><h2 class="chap">一、基本概念與差異 <small>2 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-2"><h2 class="chap">二、生成式AI 對 No Code / Low Code 的強化 <small>1 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-3"><h2 class="chap">三、生成式AI 結合 NC/LC 的跨產業應用 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-4"><h2 class="chap">四、平台選擇與評估的 6 個關鍵因素 <small>2 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-4">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-5"><h2 class="chap">五、生成式AI 結合 NC/LC 的挑戰與因應策略 <small>2 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-5">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-6"><h2 class="chap">六、市場價值與未來發展 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-6">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-6">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-7"><h2 class="chap">七、AI 民主化（AI Democratization） <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec2-7">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec2-7">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-1"><h2 class="chap">一、技術架構與關鍵特徵 <small>8 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-2"><h2 class="chap">二、市場價值與影響 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-3"><h2 class="chap">三、技術突破與發展方向 <small>6 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-4"><h2 class="chap">四、工具發展的八大趨勢（如何善用工具） <small>6 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-4">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-5"><h2 class="chap">五、產業應用領域 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec3-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec3-5">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-1"><h2 class="chap">一、導入時的五大評估面向 <small>2 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec4-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-2"><h2 class="chap">二、導入策略與實施建議 <small>1 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec4-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-3"><h2 class="chap">三、技術人才的培養與發展 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec4-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec5-1"><h2 class="chap">一、四階段導入流程總覽 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec5-2"><h2 class="chap">二、準備階段（挑選 AI 應用方案） <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec5-3"><h2 class="chap">三、設計階段（確認 AI 生成規格） <small>2 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec5-4"><h2 class="chap">四、驗證 POC 階段（驗證 AI 效果） <small>6 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-4">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec5-5"><h2 class="chap">五、實施／營運階段（持續發揮價值） <small>3 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-5">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec5-6"><h2 class="chap">六、ROI 的計算方式 <small>1 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec5-6">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec5-6">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec6-1"><h2 class="chap">一、風險管理重點 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec6-2"><h2 class="chap">二、資料隱私與安全 <small>4 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec6-3"><h2 class="chap">三、倫理與偏見 <small>1 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec6-4"><h2 class="chap">四、生成式AI 與法規 <small>0 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-4">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec6-5"><h2 class="chap">五、風險的種類與風險管理策略 <small>3 題</small><a class="back" href="初級_科目2_生成式AI應用與規劃.html#sec6-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目2_生成式AI應用與規劃.html#sec6-5">白話版 ↗</a></h2></section>
+
+
+    <footer>
+      本頁為 <b>非官方補充教材</b>：題目與官方答案取自經濟部產業人才能力鑑定 iPAS 公告試題（115 年第四次），詳解為依 初級學習指引《生成式AI應用與規劃》自行整理，並非官方解析；若與官方學習指引、勘誤表或公告不符，以官方為準。
+    </footer>
+  </main>
+</div>
+<script>
+(function(){
+  var root = document.documentElement, KEY_V = 'ipas-qx-view', KEY_H = 'ipas-qx-hide';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.q'));
+  cards.forEach(function(c, i){ c.dataset.idx = i; });
+  function setView(v){
+    root.setAttribute('data-qxview', v);
+    try{ localStorage.setItem(KEY_V, v); }catch(e){}
+    document.querySelectorAll('.view button').forEach(function(b){ b.classList.toggle('on', b.dataset.view === v); });
+    cards.forEach(function(c){
+      var host = v === 'sec' ? document.getElementById('sec-' + c.dataset.sec) : document.getElementById(c.dataset.sess);
+      if(host && c.parentNode !== host) host.appendChild(c);
+    });
+    onScroll();
+  }
+  document.querySelectorAll('.view button').forEach(function(b){ b.addEventListener('click', function(){ setView(b.dataset.view); }); });
+  // 點章節連結時切到依考點；點梯次標題時切到依梯次
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest('a[href^="#"]'); if(!a) return;
+    var h = a.getAttribute('href');
+    if(h.indexOf('#sec-') === 0) setView('sec');
+    else if(document.querySelector('section.sess' + h)) setView('sess');
+  });
+  // 練習模式
+  var cb = document.getElementById('hide-ans');
+  cb.checked = root.hasAttribute('data-qxhide');
+  cb.addEventListener('change', function(){
+    if(cb.checked){ root.setAttribute('data-qxhide', ''); } else { root.removeAttribute('data-qxhide'); }
+    cards.forEach(function(c){ c.classList.remove('open'); });
+    try{ localStorage.setItem(KEY_H, cb.checked ? '1' : '0'); }catch(e){}
+  });
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('button.reveal'); if(!b) return;
+    b.closest('article.q').classList.add('open');
+  });
+  // 捲動時高亮側欄
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  function onScroll(){
+    var v = root.getAttribute('data-qxview'), pos = window.scrollY + 120, cur = null, best = -1;
+    links.forEach(function(a){
+      var id = a.getAttribute('href').slice(1), t = document.getElementById(id);
+      a.classList.remove('active');
+      if(!t || t.offsetParent === null) return;
+      if(t.offsetTop <= pos && t.offsetTop > best){ best = t.offsetTop; cur = a; }
+    });
+    if(cur) cur.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  setView(root.getAttribute('data-qxview') === 'sec' ? 'sec' : 'sess');
+  if(location.hash){ var t = document.getElementById(location.hash.slice(1)); if(t) setTimeout(function(){ t.scrollIntoView(); }, 0); }
+})();
+</script>
+<script src="glossary.js" defer></script>
+</body>
+</html>

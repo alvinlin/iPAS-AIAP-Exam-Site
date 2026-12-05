@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初級 科目 1（考古題詳解）— iPAS AI 應用規劃師 非官方補充教材</title>
+<style>
+:root{--accent:#be123c;--accent-soft:#ffe4e6;--ink:#1f2933;--muted:#647084;--line:#e2e8f0;--bg:#f7f9fb;--ok:#15803d;--ok-soft:#dcfce7;--no:#b91c1c;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.78;}
+.wrap{display:grid;grid-template-columns:280px 1fr;max-width:1400px;margin:0 auto;background:#fff;}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:24px 18px;background:#fbfdfe;border-right:1px solid var(--line);font-size:14px;}
+nav.toc h2{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:0 0 12px;}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 8px;border-radius:6px;}
+nav.toc a:hover{background:var(--accent-soft);color:var(--accent);}
+nav.toc a.sub{padding-left:14px;font-size:13px;color:var(--muted);}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600;}
+nav.toc a.sess{font-weight:700;margin-top:10px;}
+nav.toc .cnt{display:inline-block;min-width:18px;text-align:center;font-size:11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;padding:0 5px;line-height:17px;}
+nav.toc .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:4px 0 6px;}
+nav.toc .grid a{padding:0;text-align:center;font-size:12px;line-height:22px;border:1px solid var(--line);border-radius:4px;color:var(--muted);}
+nav.toc .grid a.active,nav.toc .grid a:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.view{display:flex;gap:4px;margin:10px 0 6px;border:1px solid var(--line);border-radius:8px;padding:3px;}
+.view button{flex:1;font:inherit;font-size:13px;border:0;background:transparent;color:var(--muted);border-radius:6px;padding:4px 0;cursor:pointer;}
+.view button.on{background:var(--accent);color:#fff;font-weight:600;}
+html[data-qxview="sec"] #toc-sess,html[data-qxview="sess"] #toc-sec{display:none;}
+html[data-qxview="sec"] section.sess,html[data-qxview="sess"] section.secgrp{display:none;}
+main{padding:40px 52px;max-width:980px;min-width:0;}
+header.page{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:28px;}
+header.page .level{display:inline-block;background:var(--accent);color:#fff;font-size:13px;padding:3px 12px;border-radius:999px;}
+header.page h1{margin:12px 0 4px;font-size:28px;}
+header.page .sub{color:var(--muted);margin:0;}
+header.page .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+header.page .tags span{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);}
+h2.chap{margin:46px 0 14px;padding:11px 16px;background:var(--accent);color:#fff;border-radius:8px;font-size:20px;scroll-margin-top:16px;}
+h2.chap small{font-size:13px;font-weight:400;margin-left:8px;opacity:.9;}
+h2.chap a.back{color:#fff;border-color:rgba(255,255,255,.5);margin-top:4px;}
+h2.chap a.back:hover{background:rgba(255,255,255,.15);color:#fff;}
+h4{margin:0;font-size:17px;}
+p{margin:10px 0;}
+ul,ol{margin:8px 0;padding-left:24px;}
+li{margin:4px 0;}
+code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-size:90%;}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;}
+a.back{float:right;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:8px;white-space:nowrap;}
+a.back:hover{color:var(--accent);border-color:var(--accent);}
+.howto{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0 6px;font-size:14px;}
+.howto div{border:1px solid var(--line);border-radius:8px;padding:8px 12px;}
+.practice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:10px 14px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:14.5px;}
+.practice label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--accent);cursor:pointer;}
+.practice input{width:18px;height:18px;accent-color:var(--accent);}
+.practice span{color:var(--muted);}
+/* 出題熱區表 */
+table.hot{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+table.hot th,table.hot td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;}
+table.hot th{color:var(--accent);font-size:13px;}
+table.hot td:first-child,table.hot th:first-child{text-align:left;}
+table.hot td:first-child a:not(.back){color:var(--ink);text-decoration:none;font-weight:600;}
+table.hot td:first-child a:not(.back):hover{color:var(--accent);}
+table.hot td.bar{width:26%;padding-left:4px;} table.hot td.bar i{display:block;height:10px;border-radius:999px;background:var(--accent);opacity:.75;min-width:3px;}
+table.hot a.back{float:none;margin-left:6px;font-size:11px;padding:0 8px;}
+/* 題卡 */
+article.q{border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:18px 0 26px;background:#fff;scroll-margin-top:16px;overflow-wrap:anywhere;}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;font-size:13px;}
+.qhead .num{font-weight:700;letter-spacing:.03em;color:#fff;background:var(--accent);padding:2px 10px;border-radius:999px;white-space:nowrap;}
+.qhead a.sec{color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;text-decoration:none;font-weight:600;}
+.qhead .links{margin-left:auto;display:flex;gap:6px;} .qhead .links a.back{float:none;margin:0;}
+article.q .stem{font-weight:600;margin:0 0 10px;font-size:15.5px;}
+article.q .opts{list-style:none;padding:0;margin:0 0 10px;}
+article.q .opts li{padding:4px 10px;border-radius:6px;} article.q .opts li .k{font-weight:700;color:var(--muted);margin-right:2px;}
+article.q .opts li.ok{background:var(--ok-soft);color:var(--ok);font-weight:600;} article.q .opts li.ok .k{color:var(--ok);}
+.fig{margin:0 0 12px;overflow-x:auto;} details.ctx{overflow-x:auto;border:1px dashed var(--accent);border-radius:10px;padding:8px 14px;margin:0 0 12px;background:var(--accent-soft);font-size:14.5px;}
+details.ctx summary{cursor:pointer;font-weight:700;color:var(--accent);} details.ctx p{margin:6px 0;}
+.fig pre,details.ctx pre{background:#f4f6f9;border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:13px;line-height:1.55;margin:8px 0;font-family:Consolas,"Cascadia Mono",Menlo,"Courier New",monospace;white-space:pre;}
+.fig img,details.ctx img{max-width:100%;height:auto;display:block;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px;}
+.fig table,details.ctx table{width:auto;max-width:100%;display:block;overflow-x:auto;margin:8px 0;font-size:14px;border-collapse:collapse;} .fig td,.fig th,details.ctx td,details.ctx th{border:1px solid var(--line);padding:3px 10px;}
+.fig .figlab,details.ctx .figlab{font-weight:700;color:var(--accent);margin:10px 0 2px;font-size:14px;}
+.fig .figlist,details.ctx .figlist{margin:6px 0;padding-left:22px;font-size:14.5px;}
+.fig .formula,details.ctx .formula{font-family:"Cambria Math","Segoe UI",serif;font-size:17px;background:#f4f5fb;border:1px dashed #c7cbe8;border-radius:6px;padding:8px 14px;margin:8px 0;}
+button.reveal{display:none;font:inherit;font-size:14px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;margin:4px 0 6px;}
+html[data-qxhide] article.q:not(.open) button.reveal{display:inline-block;}
+html[data-qxhide] article.q:not(.open) .sol{display:none;}
+html[data-qxhide] article.q:not(.open) .opts li.ok{background:transparent;color:inherit;font-weight:400;} html[data-qxhide] article.q:not(.open) .opts li.ok .k{color:var(--muted);}
+.ansline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;}
+.ansline .ans{display:inline-block;background:var(--ok);color:#fff;font-weight:700;border-radius:6px;padding:2px 12px;font-size:14px;}
+.ansline .key{font-weight:700;color:var(--accent);}
+p.quick{background:var(--accent-soft);border-radius:8px;padding:8px 14px;margin:6px 0 10px;font-size:14.5px;} p.quick .lab{font-weight:700;color:var(--accent);margin-right:6px;}
+.ask,.oa,.more,.memo{border-radius:10px;padding:10px 16px;margin:10px 0;border:1px solid;}
+.ask .tag,.oa .tag,.more .tag,.memo .tag{display:block;font-weight:700;font-size:13px;margin-bottom:2px;}
+.ask{background:#fffbeb;border-color:#fde68a;} .ask .tag{color:#b45309;} .ask p{margin:2px 0;}
+.oa{background:#f8fafc;border-color:#cbd5e1;} .oa .tag{color:#334155;}
+.oa table{border-collapse:collapse;width:100%;margin:4px 0 0;font-size:14.5px;}
+.oa td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;} .oa tr:first-child td{border-top:0;}
+.oa td.k{white-space:nowrap;font-weight:700;width:52px;} .oa tr.ok td.k{color:var(--ok);} .oa tr.no td.k{color:var(--no);}
+.oa tr.ok td{background:var(--ok-soft);}
+.more{background:#f0f7ff;border-color:#bfdbfe;} .more .tag{color:#1d4ed8;} .more ul{margin:4px 0;}
+.memo{background:#fdf4ff;border-color:#f0abfc;} .memo .tag{color:#a21caf;} .memo p{margin:2px 0;}
+p.rel{font-size:13.5px;color:var(--muted);margin:8px 0 2px;} p.rel .lab{margin-right:6px;}
+p.rel a{display:inline-block;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 10px;margin:2px 4px 2px 0;}
+p.rel a:hover{border-color:var(--accent);}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}main{padding:20px 16px}article.q{padding:14px 12px 10px}.qhead .links{margin-left:0;width:100%}table.hot{font-size:12.5px}table.hot td.bar{display:none}table.hot th.bar{display:none}}
+/* 深色 */
+[data-theme="dark"]{--ok:#4ade80;--ok-soft:#14301f;--no:#f87171;}
+[data-theme="dark"] .ask{background:#2a2410;border-color:#6b5a1f;} [data-theme="dark"] .ask .tag{color:#f5b74e;}
+[data-theme="dark"] .oa{background:#0f1522;border-color:#2b3447;} [data-theme="dark"] .oa .tag{color:#a3b1c6;}
+[data-theme="dark"] .oa tr:nth-child(even) td{background:transparent;} [data-theme="dark"] .oa tr.ok td{background:var(--ok-soft);}
+[data-theme="dark"] .more{background:#13223a;border-color:#2c4a77;} [data-theme="dark"] .more .tag{color:#8ab4ff;}
+[data-theme="dark"] .memo{background:#2a1630;border-color:#6b2f78;} [data-theme="dark"] .memo .tag{color:#f0a6ff;}
+[data-theme="dark"] .fig pre,[data-theme="dark"] details.ctx pre{background:#0f1522;border-color:#2b3447;}
+[data-theme="dark"] .fig img,[data-theme="dark"] details.ctx img{border-color:#2b3447;}
+[data-theme="dark"] .fig .formula,[data-theme="dark"] details.ctx .formula{background:#1a2133;border-color:#3b4766;}
+[data-theme="dark"] .ansline .ans{background:#166534;}
+[data-theme="dark"] table.hot tr:nth-child(even) td{background:transparent;}
+[data-theme="dark"] .qhead a.sec,[data-theme="dark"] .ansline .key,[data-theme="dark"] p.quick .lab,[data-theme="dark"] details.ctx summary,[data-theme="dark"] .practice label,[data-theme="dark"] .fig .figlab,[data-theme="dark"] details.ctx .figlab,[data-theme="dark"] p.rel a,[data-theme="dark"] table.hot td:first-child a:not(.back):hover{color:var(--accent-bright);}
+[data-theme="dark"] .qhead .num,[data-theme="dark"] .view button.on,[data-theme="dark"] nav.toc .grid a.active,[data-theme="dark"] nav.toc .grid a:hover,[data-theme="dark"] button.reveal{background:var(--accent);color:#fff;}
+</style>
+<script src="theme.js"></script>
+<script>(function(){try{var v=localStorage.getItem('ipas-qx-view');if(location.hash.indexOf('#sec-')===0)v='sec';document.documentElement.setAttribute('data-qxview',v==='sec'?'sec':'sess');if(localStorage.getItem('ipas-qx-hide')==='1')document.documentElement.setAttribute('data-qxhide','');}catch(e){document.documentElement.setAttribute('data-qxview','sess');}})();</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc">
+    <h2>題目導覽</h2>
+    <a href="index.html">← 回教材首頁</a>
+    <a href="初級_科目1_人工智慧基礎概論.html">↗ 對照完整教材</a>
+    <a href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html">↗ 白話加強版</a>
+    <a href="初級_科目1_考前重點與試題解析.html">↗ 考前重點與試題解析</a>
+    
+    <a href="#guide">使用說明與出題熱區</a>
+    <div class="view"><button type="button" data-view="sess">依梯次</button><button type="button" data-view="sec">依考點</button></div>
+    <div id="toc-sess"><a class="sess" href="#e115d">115 年第四次</a><div class="grid"><a href="#e115d-q1" title="第 1 題" data-sec="sec1-1">1</a><a href="#e115d-q2" title="第 2 題" data-sec="sec3-2">2</a><a href="#e115d-q3" title="第 3 題" data-sec="sec1-8">3</a><a href="#e115d-q4" title="第 4 題" data-sec="sec1-8">4</a><a href="#e115d-q5" title="第 5 題" data-sec="sec1-4">5</a><a href="#e115d-q6" title="第 6 題" data-sec="sec1-8">6</a><a href="#e115d-q7" title="第 7 題" data-sec="sec1-4">7</a><a href="#e115d-q8" title="第 8 題" data-sec="sec1-4">8</a><a href="#e115d-q9" title="第 9 題" data-sec="sec1-4">9</a><a href="#e115d-q10" title="第 10 題" data-sec="sec1-4">10</a><a href="#e115d-q11" title="第 11 題" data-sec="sec1-4">11</a><a href="#e115d-q12" title="第 12 題" data-sec="sec3-3">12</a><a href="#e115d-q13" title="第 13 題" data-sec="sec2-3">13</a><a href="#e115d-q14" title="第 14 題" data-sec="sec1-4">14</a><a href="#e115d-q15" title="第 15 題" data-sec="sec2-5">15</a><a href="#e115d-q16" title="第 16 題" data-sec="sec2-5">16</a><a href="#e115d-q17" title="第 17 題" data-sec="sec2-5">17</a><a href="#e115d-q18" title="第 18 題" data-sec="sec3-2">18</a><a href="#e115d-q19" title="第 19 題" data-sec="sec3-3">19</a><a href="#e115d-q20" title="第 20 題" data-sec="sec3-2">20</a><a href="#e115d-q21" title="第 21 題" data-sec="sec3-3">21</a><a href="#e115d-q22" title="第 22 題" data-sec="sec3-2">22</a><a href="#e115d-q23" title="第 23 題" data-sec="sec3-3">23</a><a href="#e115d-q24" title="第 24 題" data-sec="sec3-3">24</a><a href="#e115d-q25" title="第 25 題" data-sec="sec3-2">25</a><a href="#e115d-q26" title="第 26 題" data-sec="sec4-2">26</a><a href="#e115d-q27" title="第 27 題" data-sec="sec4-2">27</a><a href="#e115d-q28" title="第 28 題" data-sec="sec3-3">28</a><a href="#e115d-q29" title="第 29 題" data-sec="sec1-6">29</a><a href="#e115d-q30" title="第 30 題" data-sec="sec1-8">30</a><a href="#e115d-q31" title="第 31 題" data-sec="sec1-8">31</a><a href="#e115d-q32" title="第 32 題" data-sec="sec1-8">32</a><a href="#e115d-q33" title="第 33 題" data-sec="sec1-3">33</a><a href="#e115d-q34" title="第 34 題" data-sec="sec4-3">34</a><a href="#e115d-q35" title="第 35 題" data-sec="sec4-3">35</a><a href="#e115d-q36" title="第 36 題" data-sec="sec4-3">36</a><a href="#e115d-q37" title="第 37 題" data-sec="sec1-7">37</a><a href="#e115d-q38" title="第 38 題" data-sec="sec4-3">38</a><a href="#e115d-q39" title="第 39 題" data-sec="sec4-3">39</a><a href="#e115d-q40" title="第 40 題" data-sec="sec4-3">40</a><a href="#e115d-q41" title="第 41 題" data-sec="sec4-5">41</a><a href="#e115d-q42" title="第 42 題" data-sec="sec3-3">42</a><a href="#e115d-q43" title="第 43 題" data-sec="sec4-3">43</a><a href="#e115d-q44" title="第 44 題" data-sec="sec4-3">44</a><a href="#e115d-q45" title="第 45 題" data-sec="sec1-7">45</a><a href="#e115d-q46" title="第 46 題" data-sec="sec1-7">46</a><a href="#e115d-q47" title="第 47 題" data-sec="sec4-5">47</a><a href="#e115d-q48" title="第 48 題" data-sec="sec4-5">48</a><a href="#e115d-q49" title="第 49 題" data-sec="sec3-3">49</a><a href="#e115d-q50" title="第 50 題" data-sec="sec3-3">50</a></div></div>
+    <div id="toc-sec"><a class="sub" href="#sec-sec1-1">AI 的定義與分類 <span class="cnt">1</span></a><a class="sub" href="#sec-sec1-2">AI 應用領域 <span class="cnt">0</span></a><a class="sub" href="#sec-sec1-3">AI 技術架構 <span class="cnt">1</span></a><a class="sub" href="#sec-sec1-4">資料處理與分析（技術底層） <span class="cnt">7</span></a><a class="sub" href="#sec-sec1-5">演算法：搜尋、排序與常見演算法 <span class="cnt">0</span></a><a class="sub" href="#sec-sec1-6">機器學習與深度學習概觀 <span class="cnt">1</span></a><a class="sub" href="#sec-sec1-7">生成式 AI 的訓練流程 <span class="cnt">3</span></a><a class="sub" href="#sec-sec1-8">AI 治理概念 <span class="cnt">6</span></a><a class="sub" href="#sec-sec2-1">統計測量數 <span class="cnt">0</span></a><a class="sub" href="#sec-sec2-2">機率模型與統計方法分類 <span class="cnt">0</span></a><a class="sub" href="#sec-sec2-3">假設檢定（Hypothesis Testing） <span class="cnt">1</span></a><a class="sub" href="#sec-sec2-4">探索性資料分析（EDA）與驗證性資料分析（CDA） <span class="cnt">0</span></a><a class="sub" href="#sec-sec2-5">資料隱私與安全 <span class="cnt">3</span></a><a class="sub" href="#sec-sec3-1">機器學習基本原理 <span class="cnt">0</span></a><a class="sub" href="#sec-sec3-2">三大學習類型（常見機器學習模型） <span class="cnt">5</span></a><a class="sub" href="#sec-sec3-3">機器學習的實現流程 <span class="cnt">9</span></a><a class="sub" href="#sec-sec4-1">基本原理與關鍵差異 <span class="cnt">0</span></a><a class="sub" href="#sec-sec4-2">鑑別式 AI 的原理與常見模型 <span class="cnt">2</span></a><a class="sub" href="#sec-sec4-3">生成式 AI 的原理與常見模型 <span class="cnt">8</span></a><a class="sub" href="#sec-sec4-4">鑑別式 AI 與生成式 AI 的技術差異 <span class="cnt">0</span></a><a class="sub" href="#sec-sec4-5">鑑別式 AI 與生成式 AI 的整合應用 <span class="cnt">3</span></a></div>
+  </nav>
+  <main>
+    <header class="page">
+      <span class="level">初級 · 科目 1 · 考古題詳解</span>
+      <h1>人工智慧基礎概論</h1>
+      <p class="sub">非官方補充教材 · 歷屆公告試題逐題詳解：考點歸屬、題意拆解、逐選項分析、觀念延伸</p>
+      <div class="tags"><span>共 50 題 · 1 個梯次</span><span>115 年第四次</span><span>官方答案取自 iPAS 公告試題</span></div>
+    </header>
+
+    <section id="guide">
+      <h2 class="chap">使用說明與出題熱區</h2>
+      <p>本科考題幾乎都是情境題：先描述一家企業的資料或系統，再問該用哪種資料處理、學習方式、評估方法或治理原則。最常見的陷阱是選項都「有道理」，但只有一個對應到題目指定的目的或限制（例如「透明度」「直接明文要求」「維持欄位原意」），所以先圈出題幹的關鍵條件，再把每個選項對應到所屬的概念名稱。本頁把 115 年第四次 50 題逐題拆開：標出考點對應完整教材的哪一節、說明題目在問什麼、逐一分析四個選項為何對或錯，再補充觀念延伸與解題口訣。</p>
+      <div class="howto">
+        <div><b style="color:var(--accent)">🏷️ 考點歸屬</b><br>每題對應完整教材的一節，可一鍵跳回教材或白話版</div>
+        <div><b style="color:#b45309">🧭 題目在問什麼</b><br>抓題幹關鍵字、辨認題型，先想清楚再看選項</div>
+        <div><b style="color:#334155">🔍 逐選項分析</b><br>四個選項逐一說明為何對、為何錯，錯誤選項通常就是下次的考點</div>
+        <div><b style="color:#1d4ed8">📚 觀念延伸</b><br>把題目背後的觀念、公式與易混淆對照補齊</div>
+        <div><b style="color:#a21caf">💡 解題技巧</b><br>口訣、判斷順序與陷阱提醒</div>
+        <div><b style="color:var(--accent)">🔗 同考點題目</b><br>同一節的其他考題，順手一起練</div>
+      </div>
+      <div class="practice">
+        <label><input type="checkbox" id="hide-ans">練習模式：先遮住答案與詳解</label>
+        <span>勾選後每題先只看題目，按「顯示答案與詳解」再對答案；設定會記住。側欄可切換「依梯次」或「依考點」閱讀。</span>
+      </div>
+      <h4 style="margin-top:18px">出題熱區（各節題數）</h4>
+      <p style="font-size:14px;color:var(--muted);margin:4px 0 6px">依本頁考點歸屬統計；題數多的節是複習優先順序，點章節名稱可切到「依考點」檢視。</p>
+      <table class="hot"><thead><tr><th>考點（完整教材章節）</th><th>115-4</th><th>合計</th><th class="bar"></th></tr></thead><tbody><tr><td><a href="#sec-sec1-1">AI 的定義與分類</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-1">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:11%"></i></td></tr><tr><td><a href="#sec-sec1-2">AI 應用領域</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-2">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec1-3">AI 技術架構</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-3">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:11%"></i></td></tr><tr><td><a href="#sec-sec1-4">資料處理與分析（技術底層）</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">教材 ↗</a></td><td>7</td><td><b>7</b></td><td class="bar"><i style="width:78%"></i></td></tr><tr><td><a href="#sec-sec1-5">演算法：搜尋、排序與常見演算法</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-5">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec1-6">機器學習與深度學習概觀</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-6">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:11%"></i></td></tr><tr><td><a href="#sec-sec1-7">生成式 AI 的訓練流程</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-7">教材 ↗</a></td><td>3</td><td><b>3</b></td><td class="bar"><i style="width:33%"></i></td></tr><tr><td><a href="#sec-sec1-8">AI 治理概念</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">教材 ↗</a></td><td>6</td><td><b>6</b></td><td class="bar"><i style="width:67%"></i></td></tr><tr><td><a href="#sec-sec2-1">統計測量數</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-1">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec2-2">機率模型與統計方法分類</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-2">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec2-3">假設檢定（Hypothesis Testing）</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-3">教材 ↗</a></td><td>1</td><td><b>1</b></td><td class="bar"><i style="width:11%"></i></td></tr><tr><td><a href="#sec-sec2-4">探索性資料分析（EDA）與驗證性資料分析（CDA）</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-4">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec2-5">資料隱私與安全</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-5">教材 ↗</a></td><td>3</td><td><b>3</b></td><td class="bar"><i style="width:33%"></i></td></tr><tr><td><a href="#sec-sec3-1">機器學習基本原理</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-1">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec3-2">三大學習類型（常見機器學習模型）</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-2">教材 ↗</a></td><td>5</td><td><b>5</b></td><td class="bar"><i style="width:56%"></i></td></tr><tr><td><a href="#sec-sec3-3">機器學習的實現流程</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">教材 ↗</a></td><td>9</td><td><b>9</b></td><td class="bar"><i style="width:100%"></i></td></tr><tr><td><a href="#sec-sec4-1">基本原理與關鍵差異</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-1">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec4-2">鑑別式 AI 的原理與常見模型</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-2">教材 ↗</a></td><td>2</td><td><b>2</b></td><td class="bar"><i style="width:22%"></i></td></tr><tr><td><a href="#sec-sec4-3">生成式 AI 的原理與常見模型</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">教材 ↗</a></td><td>8</td><td><b>8</b></td><td class="bar"><i style="width:89%"></i></td></tr><tr><td><a href="#sec-sec4-4">鑑別式 AI 與生成式 AI 的技術差異</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-4">教材 ↗</a></td><td>–</td><td><b>0</b></td><td class="bar"><i style="width:0%"></i></td></tr><tr><td><a href="#sec-sec4-5">鑑別式 AI 與生成式 AI 的整合應用</a> <a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-5">教材 ↗</a></td><td>3</td><td><b>3</b></td><td class="bar"><i style="width:33%"></i></td></tr></tbody></table>
+    </section>
+
+    <section class="sess" id="e115d"><h2 class="chap">115 年第四次 初級 科目 1 人工智慧基礎概論（50 題）</h2>
+<article class="q" id="e115d-q1" data-sec="sec1-1" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 1 題</span><a class="sec" href="#sec-sec1-1">AI 的定義與分類</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-1">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q1">原題卡 ↗</a></span></div>
+<p class="stem">某銀行的交易風險系統先利用歷史資料建立模型，判斷每筆交易的異常風險，再依「高風險地區」及「短時間多次交易」等人工設定規則調整風險等級。依系統採用的方法判斷，下列何者最適切？</p>
+<ul class="opts"><li><span class="k">(A)</span> 僅屬規則式 AI（Rule-based AI），因為最終結果須經人工規則調整</li><li><span class="k">(B)</span> 僅屬資料驅動 AI（Data-driven AI），因為初始風險由模型進行判斷</li><li><span class="k">(C)</span> 屬於生成式 AI（Generative AI），根據交易資料產生新的風險等級</li><li class="ok"><span class="k">(D)</span> 屬於混合式 AI（Hybrid AI），結合資料學習與人工設定規則</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 模型打分＋人工規則調整＝混合式 AI</span></div>
+<p class="quick"><span class="lab">速解</span>系統先用歷史資料建模（資料驅動），再以人工設定的規則調整風險等級（規則式），兩種方法併用即混合式 AI，(D) 正確。(A)、(B) 都只看到流程中的一段：最後有規則調整不代表沒有模型，初始分數來自模型也不代表沒有規則；(C) 本題是判定風險等級的判別任務，沒有生成新內容。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>系統有兩段：先用歷史資料建模判斷風險（資料驅動），再用人工設定的規則調整等級（規則式）。題目問整體屬於哪一類，關鍵是「兩者都有」。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>最後有規則調整，不代表前面沒有模型；只看到流程的後半段。</td></tr><tr class="no"><td class="k">✗ B</td><td>初始風險由模型判斷，不代表沒有規則；只看到流程的前半段。</td></tr><tr class="no"><td class="k">✗ C</td><td>本題是判斷交易屬於哪個風險等級（判別任務），沒有產生新的文字、影像等內容，不是生成式 AI。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。從資料學習的模型負責找出複雜模式，人工規則補上明確的業務知識（高風險地區、短時間多次交易），兩者結合就是混合式 AI。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>規則式 AI（符號式、專家系統）：由人寫下「如果…就…」規則，透明、易稽核，但難以涵蓋複雜情況。</li><li>資料驅動 AI（機器學習）：從資料中學出規律，能處理複雜模式，但需要大量資料，判斷依據較不直觀。</li><li>金融風控、醫療輔助診斷常用混合式設計：模型給分數，規則處理法規要求與明確的例外情況。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>模型＋規則＝混合；只看一段就會選錯。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q2" data-sec="sec3-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 2 題</span><a class="sec" href="#sec-sec3-2">三大學習類型（常見機器學習模型）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-2">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q2">原題卡 ↗</a></span></div>
+<p class="stem">某保險公司規劃在理賠流程導入四項 AI 應用功能：甲依車損影像判定案件應歸入輕微、中度或重大損害；乙根據已結案案件預測新案件可能發生的修復費用；丙在未預先設定案件類型的情況下，依案件特徵找出具有相似性的案件集合；丁根據案件內容自動產出理賠摘要。下列各功能與主要 AI 任務類型的配對，何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 甲為分群（Clustering）、乙為分類（Classification）、丙為迴歸（Regression）、丁為生成（Generation）</li><li class="ok"><span class="k">(B)</span> 甲為分類（Classification）、乙為迴歸（Regression）、丙為分群（Clustering）、丁為生成（Generation）</li><li><span class="k">(C)</span> 甲為迴歸（Regression）、乙為分群（Clustering）、丙為生成（Generation）、丁為分類（Classification）</li><li><span class="k">(D)</span> 甲為分類（Classification）、乙為生成（Generation）、丙為迴歸（Regression）、丁為分群（Clustering）</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 看輸出型態：既定類別＝分類、連續數值＝迴歸、無預設類別找相似＝分群、產出內容＝生成</span></div>
+<p class="quick"><span class="lab">速解</span>依輸出型態判斷：甲輸出既定的損害等級（分類）；乙預測連續的修復費用（迴歸）；丙在沒有預設類型下找相似案件（分群）；丁自動產出摘要（生成），(B) 正確。其餘選項把分類、迴歸、分群的對應弄錯。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>四項功能各自輸出什麼：甲是輕微／中度／重大三個既定等級，乙是修復費用金額，丙是沒有預設類型的相似案件集合，丁是一段摘要文字。依輸出型態對應任務類型即可。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>甲有既定的損害等級，是分類不是分群；乙預測金額是迴歸；丙沒有預設類別是分群。三項都配錯。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。甲輸出既定類別（分類）、乙輸出連續金額（迴歸）、丙在沒有標籤下找相似群體（分群）、丁產出新的摘要文字（生成）。</td></tr><tr class="no"><td class="k">✗ C</td><td>甲是既定等級，不是連續數值；乙預測費用不是分群；丙、丁也配錯。</td></tr><tr class="no"><td class="k">✗ D</td><td>乙預測的是金額數字（迴歸），不是產生新內容；丙、丁也配錯。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>分類與迴歸都是監督式學習，需要有答案的歷史資料；分群是非監督式學習，不需要標籤。</li><li>同一個問題可以換任務類型：把「修復費用」切成高、中、低三級，就從迴歸變成分類，但會失去精確金額。</li><li>生成任務的輸出是新的內容（文字、影像、程式碼），常由大型語言模型等生成式 AI 完成。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>有既定答案選項→分類；要一個數字→迴歸；沒答案找相似→分群；要寫東西→生成。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q3" data-sec="sec1-8" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 3 題</span><a class="sec" href="#sec-sec1-8">AI 治理概念</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-8">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q3">原題卡 ↗</a></span></div>
+<p class="stem">某保險公司導入 AI 系統協助理賠案件分流，並規劃相關治理措施。為使受系統影響的保戶能適當理解 AI 在理賠流程中所扮演的角色，下列何種做法最符合 AI 治理中的「透明度」原則？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 告知保戶 AI 參與分流的方式、使用目的及系統適用限制</li><li><span class="k">(B)</span> 控管保戶資料的使用範圍、存取權限及資料保存期間</li><li><span class="k">(C)</span> 定期檢視不同保戶群體的分流結果是否存在不合理差異</li><li><span class="k">(D)</span> 建立系統異常處理程序，並由專責人員追蹤改善</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 透明度＝讓受影響者知道 AI 有參與、怎麼參與、用途與限制</span></div>
+<p class="quick"><span class="lab">速解</span>透明度原則要讓受影響者知道 AI 是否參與、如何參與、用途與限制，(A) 正確。(B) 屬隱私保護與資料治理；(C) 屬公平性檢視；(D) 屬安全性與問責機制，這三項都有必要，但不是「讓保戶理解 AI 角色」的作法。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>題目指定的目的是「讓保戶理解 AI 在理賠流程中的角色」。四個選項都是好的治理措施，但分屬不同原則，要挑出屬於透明度的那一項。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。告知 AI 參與分流的方式、使用目的與適用限制，讓保戶知道自己的案件如何被處理，正是透明度原則。</td></tr><tr class="no"><td class="k">✗ B</td><td>控管資料使用範圍、存取權限與保存期間，屬於隱私保護與資料治理原則。</td></tr><tr class="no"><td class="k">✗ C</td><td>檢視不同群體的分流結果有無不合理差異，屬於公平性原則。</td></tr><tr class="no"><td class="k">✗ D</td><td>建立異常處理程序與專責追蹤，屬於安全性與問責原則。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>AI 倫理常見五大原則：透明性、公平性、隱私性、安全性、問責性；《人工智慧基本法》第 4 條另列出「透明與可解釋」等七大原則。</li><li>透明度（讓人知道 AI 在做什麼）與可解釋性（說明某個結果為何產生）相關但不同：前者偏揭露，後者偏說明判斷依據。</li><li>解題技巧：先找題目指定的目的（「讓保戶理解」），再把每個選項對應到所屬原則。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>「讓人知道」是透明；「保護資料」是隱私；「各群體一樣」是公平；「出事有人管」是問責。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q4">115-4 第 4 題</a><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q31">115-4 第 31 題</a><a href="#e115d-q32">115-4 第 32 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q4" data-sec="sec1-8" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 4 題</span><a class="sec" href="#sec-sec1-8">AI 治理概念</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-8">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q4">原題卡 ↗</a></span></div>
+<p class="stem">某 AI 產品經中央目的事業主管機關會商數位發展部評估其應用具較高風險。依現行《人工智慧基本法》的直接明文要求，該產品提供者應採取下列哪一項措施？</p>
+<ul class="opts"><li><span class="k">(A)</span> 應於提供使用前完成第三方風險評估，並定期辦理重新驗證</li><li><span class="k">(B)</span> 應於產品上市前取得目的事業主管機關許可，並定期申請展延</li><li><span class="k">(C)</span> 應於提供使用前向主管機關登錄，並揭露模型主要技術資訊</li><li class="ok"><span class="k">(D)</span> 應依其風險程度，明確標示相關注意事項或警語</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 《人工智慧基本法》§5：高風險應用應明確標示注意事項或警語</span></div>
+<p class="quick"><span class="lab">速解</span>《人工智慧基本法》第 5 條對經認定的高風險 AI 應用，直接明文要求應依風險程度明確標示相關注意事項或警語，(D) 正確。(A) 第三方評估與定期重新驗證、(B) 上市前許可與展延、(C) 事前登錄與揭露模型技術資訊，都不是該法直接明定的提供者義務；題目問的是「直接明文要求」，不要自行延伸成他國的事前審查制度。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>題目限定「現行《人工智慧基本法》的直接明文要求」，問被認定為高風險的 AI 產品，提供者該做什麼。要分辨法條原文的義務，與他國制度或一般治理建議。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>第三方風險評估與定期重新驗證不是本法直接明定的提供者義務，屬於延伸想像。</td></tr><tr class="no"><td class="k">✗ B</td><td>上市前取得許可並定期展延是事前許可制，本法沒有這樣的明文規定。</td></tr><tr class="no"><td class="k">✗ C</td><td>事前向主管機關登錄並揭露模型技術資訊，也不是本法直接明定的義務。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。本法第 5 條規定，經中央目的事業主管機關會商數位發展部認定為高風險的應用，應明確標示相關注意事項或警語。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>《人工智慧基本法》2025 年 12 月 23 日三讀、2026 年 1 月 14 日公布施行，全文 20 條，中央主管機關為國家科學及技術委員會。</li><li>本法是「基本法」，以原則與政府推動事項為主，細部的風險分類與規範由各主管機關另行訂定；不要把歐盟 AI 法（AI Act）的事前合規評估、登錄制度套進來。</li><li>第 4 條七大原則：永續發展與福祉、人類自主、隱私保護與資料治理、資安與安全、透明與可解釋、公平與不歧視、問責。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>題目說「直接明文」，就只選法條寫了的：高風險→標示注意事項或警語。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q3">115-4 第 3 題</a><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q31">115-4 第 31 題</a><a href="#e115d-q32">115-4 第 32 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q5" data-sec="sec1-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 5 題</span><a class="sec" href="#sec-sec1-4">資料處理與分析（技術底層）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q5">原題卡 ↗</a></span></div>
+<p class="stem">某電商以近期購物紀錄訓練商品推薦模型。訓練資料中，折扣商品交易占全部交易的 80%，但該類商品在全年一般交易中僅占約 30%。模型完成後，電商未調整訓練資料或模型，即將其用於全年商品推薦。下列何種結果最能反映上述資料特性對模型造成的影響？</p>
+<ul class="opts"><li><span class="k">(A)</span> 新會員歷史互動資料不足，使模型難以掌握其個別消費偏好</li><li class="ok"><span class="k">(B)</span> 模型偏重折扣商品的消費模式，使平日推薦與實際需求有落差</li><li><span class="k">(C)</span> 高互動商品持續取得較多曝光，使低互動商品較難進入推薦結果</li><li><span class="k">(D)</span> 模型反覆推薦特徵相近商品，使推薦結果涵蓋的商品類型較有限</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 訓練資料比例與實際使用情境不一致（抽樣偏差）：模型偏向訓練資料的型態</span></div>
+<p class="quick"><span class="lab">速解</span>訓練資料中折扣交易占 80%，全年實際僅約 30%，屬訓練資料分布與使用情境不一致（抽樣偏差），模型會偏重折扣期間的消費型態，平日推薦與實際需求脫節，(B) 正確。(A) 是冷啟動問題；(C) 是熱門度偏差（曝光回饋）；(D) 是推薦多樣性不足，三者都不是由本題描述的資料比例直接造成。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>訓練資料中折扣商品占 80%，全年實際只占約 30%，而且沒有調整就拿去做全年推薦。題目問「這個資料特性」直接造成的影響，所以要找和「比例失真」有關的結果。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>新會員資料不足是冷啟動問題，與訓練資料中折扣商品比例過高無關。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。模型從資料學到的是「大多數交易都是折扣商品」的消費型態，用在平日時，推薦會偏重折扣商品，與實際需求有落差。</td></tr><tr class="no"><td class="k">✗ C</td><td>高互動商品持續得到更多曝光，是熱門度偏差（推薦結果影響下一輪資料的回饋循環），不是本題描述的成因。</td></tr><tr class="no"><td class="k">✗ D</td><td>推薦結果過於相似是多樣性不足的問題，也不是由折扣比例直接造成。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>抽樣偏差：用來訓練的資料不能代表實際要預測的母體，例如只用促銷季資料預測全年、只用都市資料預測全國。</li><li>對策：蒐集涵蓋各時期的資料、依實際比例重新抽樣或加權，或為不同情境（促銷期／平日）分別建模。</li><li>資料蒐集階段的原則：資料要具代表性，和模型將被使用的情境一致。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>訓練資料長怎樣，模型就以為世界長怎樣。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q14">115-4 第 14 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q6" data-sec="sec1-8" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 6 題</span><a class="sec" href="#sec-sec1-8">AI 治理概念</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-8">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q6">原題卡 ↗</a></span></div>
+<p class="stem">某物流中心採用下列兩套 AI 系統：甲系統提出無人搬運車的新行駛路線後，須經管理員確認始得執行。乙系統可自行調整行駛路線，管理員平時監看其運作，必要時得介入停止。依決策執行過程中人類介入的時點與方式判斷，甲、乙系統分別最符合下列何種監督方式？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 甲為人在迴圈內（Human-in-the-loop）；乙為人在迴圈上（Human-on-the-loop）</li><li><span class="k">(B)</span> 甲為人在迴圈內（Human-in-the-loop）；乙為人在迴圈內（Human-in-the-loop）</li><li><span class="k">(C)</span> 甲為人在迴圈內（Human-in-the-loop）；乙為 AI 自動迴圈外（AI-Auto-loop）</li><li><span class="k">(D)</span> 甲為人類指揮（Human-in-command）；乙為人在迴圈外（Human-out-of-the-loop）</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 事前逐案核准＝人在迴圈內；自主執行、人監看可介入＝人在迴圈上</span></div>
+<p class="quick"><span class="lab">速解</span>甲系統每次新路線都要管理員確認後才執行，人在決策過程之中（Human-in-the-loop）；乙系統自行執行、人員監看並可介入停止，人在迴圈之上（Human-on-the-loop），(A) 正確。(B) 忽略乙不需事前核准；(C)「AI-Auto-loop」並非標準監督模式；(D) 甲的描述是逐案確認而非 Human-in-command 的整體指揮層次，乙有人監看也不是 out-of-the-loop。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>依「人類介入的時點與方式」判斷：甲是每條新路線都要管理員確認後才能執行（事前介入），乙是系統自己執行、管理員在旁監看必要時停止（事中監督）。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。甲每次決策都要人核准才執行，人在決策流程之中（Human-in-the-loop）；乙自主執行，人在旁監督並可隨時介入（Human-on-the-loop）。</td></tr><tr class="no"><td class="k">✗ B</td><td>乙不需要管理員事前核准，人不在每次決策的流程裡，不是 in-the-loop。</td></tr><tr class="no"><td class="k">✗ C</td><td>「AI-Auto-loop」不是常見的人類監督模式名稱；而且乙有管理員監看。</td></tr><tr class="no"><td class="k">✗ D</td><td>Human-in-command 指人類在整體層次決定是否、何時、如何使用 AI，不是逐案確認；乙有人監看並可介入，也不是 out-of-the-loop。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>三種監督模式：in-the-loop（每次決策都要人確認）、on-the-loop（AI 自行執行，人監督並可介入）、out-of-the-loop（完全自動，沒有人即時介入）。</li><li>風險越高、錯誤越難挽回的決策，越應採用 in-the-loop；大量且低風險的作業可用 on-the-loop 兼顧效率。</li><li>歐盟可信賴 AI 倫理準則把「人類能動性與監督」列為要求之一，並提到 in-the-loop、on-the-loop、in-command 三種方式。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>先問人再做＝in；做了人在看＝on；沒人管＝out。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q3">115-4 第 3 題</a><a href="#e115d-q4">115-4 第 4 題</a><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q31">115-4 第 31 題</a><a href="#e115d-q32">115-4 第 32 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q7" data-sec="sec1-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 7 題</span><a class="sec" href="#sec-sec1-4">資料處理與分析（技術底層）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q7">原題卡 ↗</a></span></div>
+<p class="stem">某工廠整合不同設備的運轉資料，後續系統需直接依「設備編號、量測時間、感測器類型」篩選資料，並計算各類感測器的平均值與異常次數。若希望匯入後不需再解析欄位內容，即可進行上述查詢與統計，下列哪一種資料設計最符合需求？</p>
+<ul class="opts"><li><span class="k">(A)</span> 每筆資料固定記錄設備編號與時間，各感測器的量測結果則以「類型：數值」格式集中存於同一文字欄位</li><li class="ok"><span class="k">(B)</span> 每筆資料固定記錄設備編號、時間、感測器類型與量測值，不同設備皆使用相同欄位定義</li><li><span class="k">(C)</span> 每筆資料固定記錄設備編號、時間及完整 JSON 內容，由各設備自行決定其中的感測器名稱與資料層級</li><li><span class="k">(D)</span> 每筆紀錄保存設備編號與時間，實際量測結果則以不同設備產生的紀錄檔附件保存</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 要直接篩選與統計：每個屬性各自一欄、固定欄位定義的結構化資料</span></div>
+<p class="quick"><span class="lab">速解</span>需求是匯入後直接依三個欄位篩選並計算統計，最適合一列一筆量測的固定欄位（長格式）設計：設備編號、時間、感測器類型、量測值各自成欄，(B) 正確。(A) 把「類型：數值」塞在同一文字欄需再解析；(C) 各設備自訂 JSON 結構，需解析且欄位不一致；(D) 結果放附件更無法直接查詢。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>需求是匯入後「不需再解析欄位內容」，就能依設備編號、量測時間、感測器類型篩選並計算平均值與異常次數。要挑出這三個條件與量測值都各自成欄、所有設備格式一致的設計。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>「類型：數值」擠在同一個文字欄位，要篩選感測器類型或計算平均時，得先把文字拆開解析。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。設備編號、時間、感測器類型、量測值各自是固定欄位，一列就是一筆量測；可直接用條件篩選與分組統計，例如用 SQL 的 WHERE 與 GROUP BY。</td></tr><tr class="no"><td class="k">✗ C</td><td>各設備自訂 JSON 結構屬於半結構化資料，欄位名稱與層級不一致，使用前要先解析與對齊。</td></tr><tr class="no"><td class="k">✗ D</td><td>量測結果放在附件檔中，系統無法直接查詢，屬於非結構化的保存方式。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>結構化資料：固定欄位、適合表格與資料庫；半結構化資料：JSON、XML，有標籤但結構可變；非結構化資料：文字、影像、聲音、附件檔。</li><li>本題的設計又稱「長格式」：每列一筆觀測（設備、時間、類型、數值），新增感測器類型時不必改動欄位，最便於篩選與統計。</li><li>資料整合的關鍵是統一欄位定義（資料字典），不同來源才能合併分析。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>要直接查、直接算，就一個屬性一欄，大家格式一樣。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q5">115-4 第 5 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q14">115-4 第 14 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q8" data-sec="sec1-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 8 題</span><a class="sec" href="#sec-sec1-4">資料處理與分析（技術底層）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q8">原題卡 ↗</a></span></div>
+<p class="stem">某物流公司分析配送資料，其中「路線代碼」以 101、102 等數字作為識別代號，「服務評分」採 1 至 5 顆星的等級，「包裹重量」則以公斤記錄。若將資料區分為名目類別資料（Nominal Categorical Data）、順序類別資料（Ordinal Categorical Data）及數值資料（Numerical Data），下列對各欄位資料性質的判斷，何者最適當？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 路線代碼：名目類別；服務評分：順序類別；包裹重量：數值資料</li><li><span class="k">(B)</span> 路線代碼：名目類別；服務評分：數值資料；包裹重量：順序類別</li><li><span class="k">(C)</span> 路線代碼：順序類別；服務評分：名目類別；包裹重量：數值資料</li><li><span class="k">(D)</span> 路線代碼：數值資料；服務評分：順序類別；包裹重量：名目類別</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 數字代碼是名目、星等是順序、重量是數值</span></div>
+<p class="quick"><span class="lab">速解</span>路線代碼雖是數字，但只用來識別、沒有大小與距離意義，屬名目類別；1～5 星有順序但級距不保證相等，屬順序類別；公斤重量可做算術運算，屬數值資料，(A) 正確。(B)、(C)、(D) 都把「看起來是數字」或「有順序」誤判了資料尺度。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>判斷三個欄位的資料尺度。陷阱是「長得像數字」不代表是數值資料：要看數字的大小、差距能不能做運算。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。路線代碼 101、102 只是識別用的名稱，沒有大小意義（名目）；1～5 星有高低順序，但星與星之間的差距不一定相等（順序）；公斤可以加減比較（數值）。</td></tr><tr class="no"><td class="k">✗ B</td><td>星等雖然是數字，但只代表等級順序，不宜當成數值直接計算；重量可做運算，是數值資料而不是順序類別。</td></tr><tr class="no"><td class="k">✗ C</td><td>路線代碼 102 並沒有比 101「大」或「後面」，只是名稱不同，屬名目而非順序。</td></tr><tr class="no"><td class="k">✗ D</td><td>路線代碼不能做加減（101＋102 沒有意義），不是數值資料；重量是數值資料不是名目類別。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>四種量尺：名目（只能分類，例如血型、郵遞區號）、順序（可排序，例如滿意度、學歷）、區間（差距有意義、沒有絕對零點，例如攝氏溫度）、比率（有絕對零點，例如重量、收入）。</li><li>前處理時，名目資料常用獨熱編碼；順序資料可用保留順序的整數編碼；數值資料可做縮放。</li><li>把郵遞區號、員工編號、路線代碼直接當數值輸入模型，模型會誤以為代碼大小有意義。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>能加減的才是數值；能排序的是順序；只能叫名字的是名目。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q5">115-4 第 5 題</a><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q14">115-4 第 14 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q9" data-sec="sec1-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 9 題</span><a class="sec" href="#sec-sec1-4">資料處理與分析（技術底層）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q9">原題卡 ↗</a></span></div>
+<p class="stem">某電商平台建立購買預測模型，其中「商品類別代碼」約有 8,000 種取值，且多數類別只出現在少量交易紀錄中。若直接將此欄位完整轉換為獨熱編碼（One-hot Encoding），最需要注意下列哪一項問題？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 產生大量稀疏欄位，導致資料維度過高，且稀少類別難以形成穩定的預測規律</li><li><span class="k">(B)</span> 使模型誤將類別代碼視為連續數值，進而將代碼相近的商品判定為較為相似</li><li><span class="k">(C)</span> 改變不同類別的出現比例，自動賦予稀少商品類別較高的訓練權重</li><li><span class="k">(D)</span> 將未出現的類別自動視為缺失值，使後續資料補值取代原有的類別資訊</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 高基數類別做獨熱編碼：維度爆炸、極度稀疏、稀少類別學不到穩定規律</span></div>
+<p class="quick"><span class="lab">速解</span>8,000 種取值做獨熱編碼會產生 8,000 個幾乎全為 0 的欄位，維度過高且稀少類別樣本太少，難以學到穩定規律，(A) 正確（可改用目標編碼、嵌入或合併稀有類別）。(B) 是直接把代碼當數值（標籤編碼誤用）才會發生，獨熱編碼正是避免此問題；(C) 編碼不會改變類別比例或權重；(D) 未見類別通常成為全 0 向量或需另設類別，不會自動變缺失值補值。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>商品類別代碼有約 8,000 種，而且多數類別只出現幾次。題目問「直接完整做獨熱編碼」最需要注意的問題，要了解獨熱編碼的運作：每一種取值變成一個 0／1 欄位。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。8,000 種取值會變成 8,000 個欄位，每筆資料只有一個欄位是 1，其餘全是 0（極度稀疏）；維度大增，稀少類別的樣本又太少，模型難以學到可靠的規律。</td></tr><tr class="no"><td class="k">✗ B</td><td>把代碼當成連續數值（代碼相近就以為相似）是直接用數字代碼或標籤編碼的問題；獨熱編碼正是為了避免這個誤解。</td></tr><tr class="no"><td class="k">✗ C</td><td>編碼只是改變表示方式，不會改變各類別的出現比例，也不會自動調整訓練權重。</td></tr><tr class="no"><td class="k">✗ D</td><td>訓練時沒出現過的類別，常見的處理是編成全 0 或歸入「其他」，不會自動變成缺失值再被補值。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>高基數類別的常見處理：把稀少類別合併為「其他」、頻率編碼、目標編碼（要防資料洩漏）、在深度學習中使用嵌入（Embedding）。</li><li>維度災難：特徵維度越高，資料在空間中越稀疏，需要的樣本量越多，也越容易過擬合。</li><li>類別數量少（例如 3～10 種）時，獨熱編碼通常是簡單且合適的做法。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>類別太多別硬做獨熱：欄位爆炸又學不到東西。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q5">115-4 第 5 題</a><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q14">115-4 第 14 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q10" data-sec="sec1-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 10 題</span><a class="sec" href="#sec-sec1-4">資料處理與分析（技術底層）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q10">原題卡 ↗</a></span></div>
+<p class="stem">某工廠建立設備故障預測模型。資料科學團隊在清理設備溫度資料時，發現少數資料讀值明顯高於正常範圍。團隊進一步比對系統紀錄、維修紀錄及其他感測器數據後，下列哪一種情況最適合將此類極端值保留作為模型訓練資料？</p>
+<ul class="opts"><li><span class="k">(A)</span> 該極端值源於感測器傳輸封包遺失所產生的隨機雜訊，保留後可增加訓練資料的多樣性</li><li class="ok"><span class="k">(B)</span> 該極端值經多重資料交叉比對，確認為設備發生故障前的真實早期特徵訊號</li><li><span class="k">(C)</span> 該極端值能拉高整體樣本的平均數，有助於提升模型對正常樣本的預測信心與穩定度</li><li><span class="k">(D)</span> 為了維持原始資料的完整性，離群值在資料預處理階段皆不應被調整或刪除</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 離群值要不要留，看它是不是真實現象；確認為故障前兆就要保留</span></div>
+<p class="quick"><span class="lab">速解</span>離群值該不該保留，取決於它是否反映真實現象。經系統紀錄、維修紀錄與其他感測器交叉比對確認為故障前兆，正是故障預測最珍貴的訊號，(B) 正確。(A) 傳輸雜訊應清除或修正；(C) 以拉高平均數為由保留沒有分析根據；(D)「一律不得調整」過於絕對。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>團隊已比對系統紀錄、維修紀錄與其他感測器。題目問哪種情況「最適合保留」極端值。判斷原則：錯誤造成的要清除或修正，真實發生的、尤其是與預測目標有關的要保留。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>封包遺失造成的隨機雜訊是錯誤資料，保留只會干擾模型；「增加多樣性」不是保留錯誤資料的理由。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。經多方交叉比對確認是故障前的真實訊號，對故障預測模型而言正是最有價值的資訊；刪掉它，模型就學不到故障前兆。</td></tr><tr class="no"><td class="k">✗ C</td><td>為了拉高平均數而保留資料沒有分析根據；極端值也不會讓模型對正常樣本更有信心。</td></tr><tr class="no"><td class="k">✗ D</td><td>「一律不得調整」太絕對；感測器錯誤、輸入錯誤造成的離群值應該處理。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>偵測離群值：箱形圖（超過 Q3＋1.5×IQR 或低於 Q1−1.5×IQR）、Z 分數（絕對值大於 3）、視覺化檢查。</li><li>處理方式：刪除、修正、以合理值取代（截尾）、轉換（如對數轉換）、保留並使用對離群值較穩健的模型。</li><li>異常偵測、詐欺偵測、故障預測等任務中，「離群」往往就是要找的目標。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>先問為什麼離群：是錯誤就處理，是真相就保留。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q5">115-4 第 5 題</a><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q11">115-4 第 11 題</a><a href="#e115d-q14">115-4 第 14 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q11" data-sec="sec1-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 11 題</span><a class="sec" href="#sec-sec1-4">資料處理與分析（技術底層）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q11">原題卡 ↗</a></span></div>
+<p class="stem">資料分析依目的可分為敘述性（Descriptive）、診斷性（Diagnostic）、預測性（Predictive)）與指示性（Prescriptive)）四個層次。某零售企業近期完成下列四項工作：(1)建立模型推估下一季各門市的來客數；(2)統計上季各門市的營收與客單價；(3)在既定行銷預算下，以最佳化演算法建議各門市的促銷資源配置；(4)交叉比對營收下滑門市與競品開幕、天氣及促銷檔期之間的關聯。上述四項工作與分析層次的對應，何者正確？</p>
+<ul class="opts"><li><span class="k">(A)</span> (1)指示性、(2)敘述性、(3)預測性、(4)診斷性</li><li><span class="k">(B)</span> (1)預測性、(2)敘述性、(3)診斷性、(4)指示性</li><li><span class="k">(C)</span> (1)預測性、(2)診斷性、(3)敘述性、(4)指示性</li><li class="ok"><span class="k">(D)</span> (1)預測性、(2)敘述性、(3)指示性、(4)診斷性</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 敘述性＝發生什麼、診斷性＝為何發生、預測性＝將發生什麼、指示性＝該怎麼做</span></div>
+<p class="quick"><span class="lab">速解</span>敘述性回答「發生什麼」：(2) 統計營收與客單價；診斷性回答「為何發生」：(4) 比對下滑與競品、天氣、促銷的關聯；預測性回答「將發生什麼」：(1) 推估來客數；指示性回答「該怎麼做」：(3) 最佳化建議資源配置。依 (1)～(4) 順序為預測、敘述、指示、診斷，(D) 正確。其餘選項把診斷與指示性混淆。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>把四項工作對應到四個分析層次：(1) 推估下一季來客數、(2) 統計上季營收、(3) 在預算下用最佳化建議資源配置、(4) 比對營收下滑與競品、天氣、促銷的關聯。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>(1) 推估未來是預測性，不是指示性；(3) 用最佳化給建議是指示性，不是預測性。</td></tr><tr class="no"><td class="k">✗ B</td><td>(3) 給出行動建議是指示性，不是診斷性；(4) 找原因是診斷性，不是指示性。</td></tr><tr class="no"><td class="k">✗ C</td><td>(2) 單純統計過去數字是敘述性，(3)、(4) 也配錯。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。(1) 推估未來＝預測性；(2) 統計過去＝敘述性；(3) 在限制下建議怎麼做＝指示性；(4) 找營收下滑的原因＝診斷性。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>四層次由淺到深：敘述性（What happened）→ 診斷性（Why）→ 預測性（What will happen）→ 指示性（What should we do），價值與難度逐層提高。</li><li>常見工具：敘述性用報表與儀表板；診斷性用下鑽分析、相關分析；預測性用迴歸、時間序列、機器學習；指示性用最佳化、模擬。</li><li>關鍵字：「統計、彙整」→敘述；「原因、比對關聯」→診斷；「推估、預測」→預測；「建議、最佳化、配置」→指示。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>過去發生什麼、為什麼、未來會怎樣、該怎麼做。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q5">115-4 第 5 題</a><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q14">115-4 第 14 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q12" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 12 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q12">原題卡 ↗</a></span></div>
+<p class="stem">某製造廠建立設備故障預測模型，蒐集數百個感測器欄位。初步分析發現，使用全部欄位會增加運算負擔，且未能改善預測表現。團隊希望降低模型複雜度，同時維持所保留欄位的原有意義。下列哪項做法最符合特徵選擇（Feature Selection）？</p>
+<ul class="opts"><li><span class="k">(A)</span> 將多個欄位組合成少數新變數，取代原始感測欄位</li><li><span class="k">(B)</span> 將連續感測數值分成高、中、低三類，轉為類別欄位</li><li class="ok"><span class="k">(C)</span> 選出與故障預測較有關的欄位，移除無關或資訊相似的欄位</li><li><span class="k">(D)</span> 將各感測數值調整到相同尺度，保留全部原始欄位</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 特徵選擇＝從原有欄位挑子集，保留欄位原意</span></div>
+<p class="quick"><span class="lab">速解</span>特徵選擇是從原有欄位中挑出有用的子集合、剔除無關或高度重複者，保留欄位原意，(C) 正確。(A) 組合成新變數屬特徵萃取（如 PCA），原意不再直接；(B) 是離散化；(D) 是尺度縮放，欄位數並未減少。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>目標是降低複雜度，「同時維持所保留欄位的原有意義」。要分辨特徵選擇（挑出部分原欄位）與特徵萃取（組合出新變數）等其他前處理。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>把多個欄位組合成少數新變數是特徵萃取（例如 PCA），新變數是原欄位的混合，不再保有單一感測器的原意。</td></tr><tr class="no"><td class="k">✗ B</td><td>把連續值分成高、中、低是離散化（分箱），欄位數沒有減少。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。挑出與故障較有關的欄位、移除無關或高度重複的欄位，剩下的仍是原本的感測器欄位，意義不變。</td></tr><tr class="no"><td class="k">✗ D</td><td>把數值調整到相同尺度是標準化或正規化，所有欄位都還在，複雜度沒有降低。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>特徵選擇的三類方法：過濾法（依相關係數、卡方檢定等統計量篩選）、包裝法（反覆用模型表現挑組合，如遞迴特徵消除）、嵌入法（訓練中自動選擇，如 Lasso、決策樹重要度）。</li><li>特徵選擇的好處：降低運算負擔、減少過擬合、模型更容易解釋。</li><li>特徵萃取（PCA 等）通常能保留更多資訊，但新特徵難以解釋。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>選擇＝挑原欄位；萃取＝做新欄位。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q13" data-sec="sec2-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 13 題</span><a class="sec" href="#sec-sec2-3">假設檢定（Hypothesis Testing）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q13">原題卡 ↗</a></span></div>
+<p class="stem">某電商團隊未事先設定特定研究假設，透過自動化特徵轉換檢驗顧客資料中 100 項特徵與購買金額的關係，並以一般顯著水準分別進行判定，未針對大量同時檢驗進行適當調整。結果竟然發現「會員編號末碼」與「購買金額」具有統計上的顯著關聯。下列何者最適合描述此分析的主要風險？</p>
+<ul class="opts"><li><span class="k">(A)</span> 過擬合（Overfitting）：模型過度學習樣本特徵而降低樣本外預測能力</li><li><span class="k">(B)</span> 資料洩漏（Data Leakage）：分析納入預測時點之後才可取得的資料內容</li><li class="ok"><span class="k">(C)</span> 資料捕撈（Data Dredging）：大量檢驗提高偶然發現顯著關聯的可能性</li><li><span class="k">(D)</span> 選擇偏誤（Selection Bias）：樣本取得機制造成分析資料與目標母體不同</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 沒有假設、大量檢定又不校正：偶然顯著（資料捕撈）</span></div>
+<p class="quick"><span class="lab">速解</span>對 100 項特徵逐一以一般顯著水準檢定且未做多重比較校正，即使完全無關，也預期約有數項偶然顯著（如會員編號末碼），這就是資料捕撈（Data Dredging／p-hacking），(C) 正確。(A) 過擬合是模型層面的樣本外表現問題；(B) 資料洩漏是用到預測時點之後的資訊；(D) 選擇偏誤源自取樣機制，題目都未描述。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>三個線索：事先沒有研究假設、對 100 項特徵逐一檢定、沒有做多重比較校正。結果「會員編號末碼」這種顯然無關的特徵也顯著，說明是偶然。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>過擬合是模型過度學習訓練樣本、樣本外表現變差，本題描述的是統計檢定的問題，還沒有談到模型預測。</td></tr><tr class="no"><td class="k">✗ B</td><td>資料洩漏是用了預測當下還拿不到的資訊；會員編號末碼並不是未來資訊。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。以 α = 0.05 檢定 100 個完全無關的特徵，平均約會有 5 個「顯著」。大量檢定再挑出顯著結果，就是資料捕撈（Data Dredging，又稱 p-hacking）。</td></tr><tr class="no"><td class="k">✗ D</td><td>選擇偏誤來自樣本取得方式與母體不同，題目沒有描述抽樣的問題。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>顯著水準 α 就是犯型一錯誤（偽陽性）的機率；檢定次數越多，至少出現一次偽陽性的機率越高：1 − 0.95¹⁰⁰ ≈ 99.4%。</li><li>多重比較校正：Bonferroni（α 除以檢定次數，例如 0.05/100 = 0.0005）、控制偽發現率（FDR）的 Benjamini-Hochberg 方法。</li><li>探索性分析找到的關聯應視為假設，再用新資料以驗證性分析確認。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>檢定做越多，一定會撞到「顯著」；先有假設再檢定。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q14" data-sec="sec1-4" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 14 題</span><a class="sec" href="#sec-sec1-4">資料處理與分析（技術底層）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q14">原題卡 ↗</a></span></div>
+<p class="stem">某資料團隊建立信用風險模型時，發現「年收入」欄位的多數觀測值集中於較低數值區域，少數觀測值則遠高於其他資料。由於該欄位數值皆大於 0，團隊決定進行對數轉換（Log Transformation）。下列何者最能說明此項處理對該欄位資料特性的主要影響？</p>
+<ul class="opts"><li><span class="k">(A)</span> 將數值限制於固定範圍，使不同變數具有一致的數值尺度</li><li><span class="k">(B)</span> 將連續數值劃分為若干區間，使模型改以區間類別進行分析</li><li><span class="k">(C)</span> 將數值轉換為標準分數，使轉換後資料的平均數趨近於零</li><li class="ok"><span class="k">(D)</span> 壓縮較高數值間的絕對差距，使分布右側長尾現象得到緩和</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 對數轉換壓縮大值、緩和右偏長尾</span></div>
+<p class="quick"><span class="lab">速解</span>對數轉換會把大數值壓縮得比小數值多，縮小高值間的絕對差距，緩和右偏長尾，(D) 正確。(A) 固定範圍是 Min-Max 正規化；(B) 分區間是離散化（分箱）；(C) 轉為平均 0 的標準分數是 Z-score 標準化。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>年收入多數集中在低數值、少數極高，是典型右偏分布；數值都大於 0，所以可以取對數。題目問對數轉換對資料特性的主要影響，並要分辨其他常見轉換。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>把數值限制在固定範圍（例如 0～1）是 Min-Max 正規化。</td></tr><tr class="no"><td class="k">✗ B</td><td>把連續數值切成區間是離散化（分箱）。</td></tr><tr class="no"><td class="k">✗ C</td><td>轉換成平均 0、標準差 1 的標準分數是 Z 分數標準化。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。對數會把大數壓縮得比小數多：log₁₀ 下，10 萬與 100 萬原本差 90 萬，取對數後只差 1；右側長尾被拉近，分布更接近對稱。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>對數只能用於正數；資料有 0 時常用 log(x+1)。</li><li>右偏資料的平均數會被極大值拉高，中位數較能代表一般水準；對數轉換後兩者會較接近。</li><li>收入、房價、網站流量、交易金額等常見右偏資料，都常用對數轉換。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>Min-Max 固定範圍、Z 分數平均歸零、分箱變類別、對數壓長尾。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q5">115-4 第 5 題</a><a href="#e115d-q7">115-4 第 7 題</a><a href="#e115d-q8">115-4 第 8 題</a><a href="#e115d-q9">115-4 第 9 題</a><a href="#e115d-q10">115-4 第 10 題</a><a href="#e115d-q11">115-4 第 11 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q15" data-sec="sec2-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 15 題</span><a class="sec" href="#sec-sec2-5">資料隱私與安全</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-5">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q15">原題卡 ↗</a></span></div>
+<p class="stem">某科技公司準備向合作夥伴提供用戶使用時長的統計報表。公司發現，即使不直接提供個別用戶資料，合作夥伴仍可能透過多次、相近條件的統計查詢，比較結果差異而推估特定用戶資訊。公司希望降低此類推估風險，同時維持統計結果的整體可用性。下列何種技術最適合用於此情境？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 差分隱私（Differential Privacy）</li><li><span class="k">(B)</span> 資料遮罩（Data Masking）</li><li><span class="k">(C)</span> k-匿名化（k-Anonymity）</li><li><span class="k">(D)</span> 存取權限控管（Access Control）</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 多次相近查詢反推個人（差分攻擊）：差分隱私</span></div>
+<p class="quick"><span class="lab">速解</span>問題是透過多次相近查詢比較差異來反推個人（差分攻擊）。差分隱私在查詢結果加入經校準的雜訊，使任一人是否在資料中幾乎不影響輸出，同時保留整體統計可用性，(A) 正確。(B) 資料遮罩只隱藏欄位值；(C) k-匿名化針對釋出資料表的重識別，仍可能被組合查詢突破；(D) 存取控管限制誰能查，但合作夥伴本來就有查詢權。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>風險來自合作夥伴「透過多次、相近條件的統計查詢，比較結果差異」推估個人，而且還要保留統計結果的整體可用性。要找針對「查詢結果」設計的保護技術。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。差分隱私在查詢結果加入經過校準的雜訊，讓任何一個人在不在資料中，結果幾乎沒有差別，比較兩次查詢的差異也無法反推個人；整體統計仍大致準確。</td></tr><tr class="no"><td class="k">✗ B</td><td>資料遮罩是把欄位值隱藏或替換（例如電話只顯示末三碼），本題本來就沒提供個別資料，問題在統計結果的差異。</td></tr><tr class="no"><td class="k">✗ C</td><td>k-匿名化讓釋出的每筆資料至少與 k−1 筆無法區分，針對的是發布資料表；面對反覆的統計查詢，仍可能被組合比對突破。</td></tr><tr class="no"><td class="k">✗ D</td><td>存取控管決定誰能查詢，但合作夥伴本來就被允許查詢，無法阻止他利用查詢結果推估。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>差分攻擊範例：查詢「全部用戶平均使用時長」與「除了某人之外的平均」，兩者相減就能算出某人的數值。</li><li>差分隱私以隱私預算 ε 衡量保護程度：ε 越小雜訊越大，隱私越好，但統計準確度越低。</li><li>Apple、Google 與美國人口普查局都採用差分隱私發布統計資料。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>怕人從統計結果的差異反推：差分隱私加雜訊。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q16">115-4 第 16 題</a><a href="#e115d-q17">115-4 第 17 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q16" data-sec="sec2-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 16 題</span><a class="sec" href="#sec-sec2-5">資料隱私與安全</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-5">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q16">原題卡 ↗</a></span></div>
+<p class="stem">某企業依資料治理規範，含個資的客服紀錄不得離開內網，或直接用於訓練。團隊已將姓名及會員編號改為代碼，但對話文字仍可能包含電話、地址等資訊，且代碼對照表存放於同一專案空間。正式訓練前，下列何種處理方式最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 直接使用代碼化紀錄在內網訓練，因直接識別欄位已完成替換</li><li><span class="k">(B)</span> 加密代碼對照表後在內網訓練，對話文字維持原始內容</li><li class="ok"><span class="k">(C)</span> 檢查並遮罩對話中的識別資訊，分離控管對照表後在內網訓練</li><li><span class="k">(D)</span> 將代碼化紀錄傳至外部雲端訓練，並限制廠商下載資料</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 假名化不夠：內文個資要遮罩、對照表要分離控管、資料不出內網</span></div>
+<p class="quick"><span class="lab">速解</span>規範要求個資客服紀錄不得離開內網或直接用於訓練。姓名與編號代碼化仍不足：對話內文可能含電話、地址，且對照表同放一處可輕易還原。應遮罩內文識別資訊、對照表分開控管，並留在內網訓練，(C) 正確。(A)、(B) 未處理內文個資（B 也未分離控管對照表）；(D) 傳出外部雲端直接違反規範。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>已做的處理有兩個漏洞：對話文字裡仍可能有電話、地址，以及代碼對照表放在同一專案空間（可輕易還原身分）。規範還要求資料不得離開內網。答案要同時補上這兩個漏洞並遵守規範。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>只替換姓名與會員編號，對話內文的電話、地址沒處理，對照表也能還原，個資仍在訓練資料中。</td></tr><tr class="no"><td class="k">✗ B</td><td>加密對照表是好的，但對話內文的個資沒有遮罩，訓練資料仍含個資。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。遮罩內文中的電話、地址等識別資訊，把對照表分開存放並限制權限，再在內網訓練，兩個漏洞都處理了，也符合規範。</td></tr><tr class="no"><td class="k">✗ D</td><td>傳到外部雲端直接違反「不得離開內網」的規範，限制下載也無法補救。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>假名化（以代碼取代姓名）：有對照表就能還原，仍屬個人資料；匿名化：無法再識別特定個人。</li><li>非結構化文字（客服對話、病歷描述）常夾帶個資，需要用命名實體辨識或規則（正規表示式）偵測後遮罩。</li><li>對照表與資料分開保管、由不同人員管理，是降低重新識別風險的基本做法。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>換掉名字不等於去識別：內文也要掃，鑰匙要分開放。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q15">115-4 第 15 題</a><a href="#e115d-q17">115-4 第 17 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q17" data-sec="sec2-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 17 題</span><a class="sec" href="#sec-sec2-5">資料隱私與安全</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-5">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q17">原題卡 ↗</a></span></div>
+<p class="stem">某農業科技公司蒐集農民姓名、聯絡方式、農場精確座標、作物影像及害蟲標籤。害蟲辨識模型只需使用影像、害蟲標籤及鄉鎮層級的區域資訊；姓名與聯絡方式則由客服部門依原定服務目的使用。下列哪一項資料處理規劃最能兼顧業務需求並降低個人識別風險？</p>
+<ul class="opts"><li><span class="k">(A)</span> 將全部資料加密後，仍由模型訓練人員解密並共同使用</li><li><span class="k">(B)</span> 只將姓名替換為編號，並在訓練資料中保留聯絡方式與精確座標</li><li class="ok"><span class="k">(C)</span> 分開管理客服與訓練資料，訓練資料移除姓名、聯絡方式並將座標轉為鄉鎮層級</li><li><span class="k">(D)</span> 刪除所有農民及農場相關資料，只保留未分類的作物影像</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 目的限制＋資料最小化：訓練只拿需要的資料，精度降到夠用就好</span></div>
+<p class="quick"><span class="lab">速解</span>依目的限制與資料最小化：客服資料與訓練資料分開管理，訓練端移除姓名、聯絡方式，精確座標降為模型所需的鄉鎮層級，(C) 正確。(A) 訓練人員仍可接觸全部個資；(B) 保留聯絡方式與精確座標仍可識別；(D) 刪光資料使模型與客服業務都無法運作。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>模型只需要影像、害蟲標籤與鄉鎮層級的區域資訊；姓名、聯絡方式是客服依原本目的使用的。要兼顧兩邊的業務需求，又降低識別風險。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>加密只能防外人，訓練人員解密後仍可接觸所有個資，不符合資料最小化。</td></tr><tr class="no"><td class="k">✗ B</td><td>只替換姓名，聯絡方式與精確座標仍能識別到特定農民與農場。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。客服與訓練資料分開管理（目的限制）；訓練資料移除姓名、聯絡方式，座標降到模型所需的鄉鎮層級（資料最小化、降低精度），兩邊業務都不受影響。</td></tr><tr class="no"><td class="k">✗ D</td><td>全部刪除會讓模型失去區域資訊，客服業務也無法運作，過度處理。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>資料最小化：只蒐集、使用達成目的所必需的資料；目的限制：資料只用於原本告知的目的。</li><li>泛化（降低精度）是常見的去識別技巧：精確座標→鄉鎮、出生日期→出生年、完整地址→縣市。</li><li>我國《個人資料保護法》與歐盟 GDPR 都要求個資的蒐集、處理、利用不得逾越特定目的的必要範圍。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>誰用什麼就給什麼；模型要鄉鎮就不給座標。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q15">115-4 第 15 題</a><a href="#e115d-q16">115-4 第 16 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q18" data-sec="sec3-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 18 題</span><a class="sec" href="#sec-sec3-2">三大學習類型（常見機器學習模型）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-2">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q18">原題卡 ↗</a></span></div>
+<p class="stem">某電子製造商準備建立產品影像瑕疵檢測模型。現有資料包含大量產品影像，其中部分影像已由品管人員標示為「正常、刮傷、裂痕、缺角」，其餘影像尚未標記。若公司希望模型最終能直接判斷新影像所屬的既定瑕疵類別，且目前已有足夠數量的正確標記資料可供訓練，下列哪一種作法最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 先將所有影像依視覺相似度自動分群，再由模型自行決定各群代表的瑕疵類別</li><li class="ok"><span class="k">(B)</span> 使用已標記影像學習影像特徵與既定類別的關係，再預測新影像所屬類別</li><li><span class="k">(C)</span> 讓模型依每次檢測結果取得獎勵或懲罰，再逐步調整分類策略</li><li><span class="k">(D)</span> 將未標記影像作為主要訓練資料，僅利用少量標記資料協助模型建立分類邊界</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 有足夠標記、要預測既定類別：監督式學習</span></div>
+<p class="quick"><span class="lab">速解</span>目標是判斷新影像屬於哪個「既定」瑕疵類別，且標記資料已足夠，直接用監督式學習即可，(B) 正確。(A) 分群無法保證各群對應到既定類別；(C) 強化學習用於序列決策；(D) 半監督適用於標記不足的情況，本題標記數量足夠，不需以未標記資料為主。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩個條件：要判斷新影像屬於哪個「既定」瑕疵類別，以及「已有足夠數量的正確標記資料」。依這兩點選擇學習方式。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>分群依相似度自動分組，分出來的群不保證對應「正常、刮傷、裂痕、缺角」這些既定類別。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。用已標記影像學習「影像特徵→瑕疵類別」的對應關係，再預測新影像的類別，是監督式學習的分類任務。</td></tr><tr class="no"><td class="k">✗ C</td><td>依獎勵或懲罰逐步調整策略是強化學習，適用於序列決策，不是靜態的影像分類。</td></tr><tr class="no"><td class="k">✗ D</td><td>以未標記資料為主、少量標記資料為輔是半監督式學習，適用於標記不足的情況；本題標記資料已經足夠。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>監督式學習需要「輸入＋正確答案」的資料，輸出可以是類別（分類）或數值（迴歸）。</li><li>半監督式學習：標記成本高、標記資料少，但未標記資料很多時使用，例如先用少量標記訓練，再替未標記資料加上偽標籤。</li><li>瑕疵檢測若連瑕疵樣本都很少，也可改用只學「正常」樣子的異常偵測方法。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>有答案、要分既定類別：監督式。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q2">115-4 第 2 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q19" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 19 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q19">原題卡 ↗</a></span></div>
+<p class="stem">某零售商開發商品退貨預測模型。模型甲的訓練準確率（Accuracy）為 96%、驗證準確率為 78%；模型乙分別為 89%與 87%。若希望選擇泛化（Generalization）能力較佳的模型，且保留測試集（Test Set）供最後評估，下列做法何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 選擇模型甲，並依測試集結果持續調整超參數（Hyperparameter）</li><li class="ok"><span class="k">(B)</span> 選擇模型乙，並以測試集進行一次最終效能評估</li><li><span class="k">(C)</span> 選擇模型甲，並將驗證資料加入訓練以提高準確率</li><li><span class="k">(D)</span> 選擇模型乙，並以訓練集結果作為最終效能依據</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 訓練與驗證落差小＝泛化好；測試集只在最後用一次</span></div>
+<p class="quick"><span class="lab">速解</span>甲訓練 96%、驗證 78%，落差大是過擬合；乙 89% 與 87% 接近，泛化較佳。測試集只在最後使用一次做無偏評估，(B) 正確。(A) 反覆用測試集調參會讓測試結果失去客觀性；(C) 仍選了過擬合的甲；(D) 訓練集結果不能代表泛化能力。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩個問題：哪個模型泛化較好（比較訓練與驗證準確率的落差），以及測試集該怎麼用（題目要求保留到最後評估）。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>模型甲訓練 96%、驗證 78%，落差 18 個百分點，是過擬合；而且依測試集反覆調參，測試集就被用來選模型，最後的分數會過度樂觀。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。模型乙訓練 89%、驗證 87%，落差小、驗證表現也較好，泛化較佳；測試集保留到最後只評估一次，結果才客觀。</td></tr><tr class="no"><td class="k">✗ C</td><td>仍選了過擬合的甲；把驗證資料加入訓練只會讓訓練準確率更高，無法判斷泛化。</td></tr><tr class="no"><td class="k">✗ D</td><td>選乙正確，但訓練集的表現不能代表模型面對新資料的能力。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>資料三分：訓練集（學參數）、驗證集（調超參數、選模型）、測試集（最後評估，不參與任何調整）。</li><li>過擬合：訓練表現好、驗證表現差；欠擬合：兩者都差。</li><li>資料量少時可用 K 折交叉驗證取代單一驗證集，讓評估更穩定。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>看落差判斷泛化；測試集只看一次。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q20" data-sec="sec3-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 20 題</span><a class="sec" href="#sec-sec3-2">三大學習類型（常見機器學習模型）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-2">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q20">原題卡 ↗</a></span></div>
+<p class="stem">某物流公司希望預測每件包裹實際需要的配送時間，以安排車輛與人力。團隊將歷史配送時間分成「30 分鐘內、30～60 分鐘、60 分鐘以上」三類後訓練分類模型。測試結果顯示類別預測準確率良好，但管理者仍無法直接估算各訂單預計需要多少分鐘。若希望模型輸出更符合原始業務需求，下列調整何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 保留三類目標，但以 1、2、3 取代原本的類別名稱，使模型輸出可直接進行數值運算</li><li class="ok"><span class="k">(B)</span> 以實際配送分鐘數作為目標值，改以迴歸方式預測每筆訂單所需的配送時間</li><li><span class="k">(C)</span> 增加配送時間的分類區間數量，使模型能以更多類別近似實際配送時間</li><li><span class="k">(D)</span> 移除配送時間標籤，改由模型依訂單特徵形成群組，再以群組編號代表配送時間</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 業務要的是連續數值（幾分鐘）：目標用實際分鐘數、改用迴歸</span></div>
+<p class="quick"><span class="lab">速解</span>業務要的是「每件包裹需要幾分鐘」的連續數值，目標應直接用實際分鐘數、以迴歸建模，(B) 正確。(A) 把類別改成 1、2、3 不會增加資訊，數值也沒有分鐘意義；(C) 區間再細仍是分類，且樣本被分散；(D) 丟掉標籤改分群更偏離需求。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>模型分類準確率不錯，但管理者要的是「每件需要幾分鐘」。問題出在任務設計：把連續的配送時間切成三類，失去了精確的數值資訊。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>把類別名稱改成 1、2、3，模型輸出仍是三個類別之一，數字沒有「分鐘」的意義，也無法得到每筆訂單的時間。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。直接以實際配送分鐘數為目標值，用迴歸模型預測，輸出就是每筆訂單需要的分鐘數，能直接用來安排車輛與人力。</td></tr><tr class="no"><td class="k">✗ C</td><td>分更多區間仍然是分類，只能得到一個時間範圍，而且每個類別的樣本變少，更難學好。</td></tr><tr class="no"><td class="k">✗ D</td><td>移除標籤改做分群，群組編號與配送時間沒有直接關係，更偏離需求。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>定義問題時要先確認「業務需要的輸出是什麼」：類別（分類）、數值（迴歸）、排序、還是一段內容。</li><li>迴歸模型常用評估指標：MAE（平均絕對誤差，例如平均誤差 8 分鐘）、RMSE、MAPE。</li><li>也可以同時提供數值預測與區間（例如 45 分鐘，可能介於 35～55 分鐘），方便排程時保留緩衝。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>要數字就做迴歸，別把數字切成類別。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q2">115-4 第 2 題</a><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q22">115-4 第 22 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q21" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 21 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q21">原題卡 ↗</a></span></div>
+<p class="stem">某公司使用深度學習模型辨識產品瑕疵。訓練模型時，團隊選用框架內建的 Adam（Adaptive Moment Estimation）最佳化器（Optimizer）。從模型訓練的基本概念來看，主要考量為何？</p>
+<ul class="opts"><li><span class="k">(A)</span> 協助瑕疵影像資料自動完成資料標記，減少人工分類</li><li><span class="k">(B)</span> 協助瑕疵辨識模型自動選定網路架構，減少模型設計</li><li><span class="k">(C)</span> 協助瑕疵辨識系統自動完成模型部署，減少環境設定</li><li class="ok"><span class="k">(D)</span> 協助瑕疵辨識模型調整參數更新幅度，減少反覆設定</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 最佳化器負責更新參數；Adam 自動調整各參數的更新幅度</span></div>
+<p class="quick"><span class="lab">速解</span>Adam 是最佳化器，依梯度的一階與二階動量，自適應調整各參數的更新幅度，降低手動調整學習率的負擔，(D) 正確。(A) 資料標記、(B) 架構搜尋（NAS）、(C) 模型部署都不是最佳化器的工作。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>題目問選用 Adam 最佳化器的主要考量。要知道最佳化器在訓練中的角色：依梯度決定參數該怎麼更新、更新多少。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>資料標記是人工或標記工具的工作，最佳化器不會幫資料加標籤。</td></tr><tr class="no"><td class="k">✗ B</td><td>自動選擇網路架構是神經架構搜尋（NAS）的工作，不是最佳化器。</td></tr><tr class="no"><td class="k">✗ C</td><td>模型部署屬於上線維運（MLOps）的範圍，與訓練中使用的最佳化器無關。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。Adam 結合動量與自適應學習率，依過去梯度的統計自動調整每個參數的更新幅度，收斂通常較快，也減少反覆手動調整學習率的工作。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>常見最佳化器：SGD（隨機梯度下降）、Momentum（加入慣性）、RMSprop（依梯度大小調整步伐）、Adam（Momentum＋RMSprop）。</li><li>學習率太大，損失會震盪或發散；太小則收斂很慢。Adam 預設學習率常用 0.001。</li><li>訓練一輪的流程：前向傳播算預測→計算損失→反向傳播算梯度→最佳化器更新參數。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>最佳化器＝決定參數怎麼走、走多大步。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q22" data-sec="sec3-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 22 題</span><a class="sec" href="#sec-sec3-2">三大學習類型（常見機器學習模型）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-2">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q22">原題卡 ↗</a></span></div>
+<p class="stem">某零售業者規劃兩項會員分析：甲利用歷史會員資料及其實際次月消費金額，預測其他會員下個月的消費金額；乙依會員的購物頻率、消費金額及商品偏好，找出行為相近的會員群體，且未預先設定群體類別。下列何種學習方式與任務方法的組合最適合？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 甲採監督式學習（Supervised Learning），並以迴歸（Regression）預測消費金額；乙採非監督式學習（Unsupervised Learning），並以分群（Clustering）找出相似群體</li><li><span class="k">(B)</span> 甲採監督式學習（Supervised Learning），並以分類（Classification）預測消費金額；乙採非監督式學習（Unsupervised Learning），並以分群（Clustering）找出相似群體</li><li><span class="k">(C)</span> 甲採非監督式學習（Unsupervised Learning），並以分群（Clustering）預測消費金額；乙採監督式學習（Supervised Learning），並以迴歸（Regression）找出相似群體</li><li><span class="k">(D)</span> 甲採監督式學習（Supervised Learning），並以迴歸（Regression）預測消費金額；乙採監督式學習（Supervised Learning），並以分類（Classification）找出相似群體</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 有標籤預測金額＝監督式迴歸；無預設類別找相似＝非監督式分群</span></div>
+<p class="quick"><span class="lab">速解</span>甲有歷史「實際次月消費金額」作標籤、預測連續值，是監督式迴歸；乙沒有預設群體類別、找相似會員，是非監督式分群，(A) 正確。(B) 金額是連續值不宜用分類；(C) 兩者對應顛倒；(D) 乙沒有標籤，無法做監督式分類。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>兩項任務分別判斷：學習方式（有沒有標籤）與任務方法（輸出是數值、類別還是群組）。甲有歷史會員的「實際次月消費金額」，乙「未預先設定群體類別」。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。甲有實際金額作為答案（監督式），要預測的是連續金額（迴歸）；乙沒有標籤（非監督式），依行為相似度找群體（分群）。</td></tr><tr class="no"><td class="k">✗ B</td><td>消費金額是連續數值，用迴歸而不是分類。</td></tr><tr class="no"><td class="k">✗ C</td><td>兩項任務的學習方式與方法都配反了。</td></tr><tr class="no"><td class="k">✗ D</td><td>乙沒有預先設定的類別，沒有標籤，無法做監督式分類。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>判斷口訣：先看「有沒有答案」決定監督／非監督，再看「輸出是什麼」決定分類／迴歸／分群。</li><li>分群常用 K-means，結果可用於會員分眾行銷，例如高頻高額、低頻高額、新客等群體。</li><li>分群後可再由業務人員為各群命名，並據以設計不同的行銷方案。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>有答案預測數字＝監督迴歸；沒答案找同類＝非監督分群。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q2">115-4 第 2 題</a><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q25">115-4 第 25 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q23" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 23 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q23">原題卡 ↗</a></span></div>
+<p class="stem">某零售商利用歷史銷售、促銷活動及通路資料建立商品需求預測模型。近期新增外送服務後，部分商品的購買時段與通路占比明顯改變；但實體門市仍占相當比例，原有購買模式也持續存在。公司每月都會取得新的銷售資料，且累積歷史資料量遠多於近期資料。若希望更新模型以適應目前的需求型態，下列作法何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 以近期銷售資料更新模型，並使用歷史資料檢查更新後的整體預測表現</li><li><span class="k">(B)</span> 合併全部歷史與近期資料，維持原有資料比例重新訓練並檢查預測表現</li><li class="ok"><span class="k">(C)</span> 混合近期資料與代表性歷史樣本更新模型，並檢查不同型態表現</li><li><span class="k">(D)</span> 保留原有模型不重新訓練，依近期平均銷量調整各商品的需求預測結果</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 新舊型態並存、歷史資料遠多於新資料：混合近期資料與代表性歷史樣本，分型態檢查</span></div>
+<p class="quick"><span class="lab">速解</span>新通路型態出現、舊型態仍存在，且歷史資料遠多於近期資料：混合近期資料與具代表性的歷史樣本，避免新型態被稀釋或舊型態被遺忘，並分型態檢查表現，(C) 正確。(A) 只用近期資料更新容易遺忘舊模式，僅看整體表現也看不出分群問題；(B) 維持原比例會讓新型態被大量歷史資料淹沒；(D) 以近期平均手動調整，並未讓模型學到新關係。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>情況是：出現新的購買型態（外送），但舊型態（實體門市）仍然存在；歷史資料量遠多於近期資料。更新模型要同時學會新型態、不忘記舊型態，並確認兩者都表現良好。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>只用近期資料更新，模型可能遺忘仍然存在的門市購買模式；只看整體表現也看不出某種型態變差。</td></tr><tr class="no"><td class="k">✗ B</td><td>維持原比例合併重訓，近期資料在大量歷史資料中占比很小，新型態會被淹沒。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。混合近期資料與具代表性的歷史樣本，新舊型態都有足夠比重；分別檢查不同型態（例如外送與門市）的表現，確認沒有一方被犧牲。</td></tr><tr class="no"><td class="k">✗ D</td><td>依近期平均銷量手動調整結果，模型本身沒有學到新通路帶來的時段與通路占比變化。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>資料分布隨時間改變稱為資料漂移；模型上線後要持續監控並定期更新。</li><li>常見的更新策略：定期以滑動視窗資料重訓、近期資料加權、保留代表性的歷史樣本避免遺忘。</li><li>評估時依重要子群（通路、地區、商品類別）分開檢查，才能發現整體平均掩蓋的問題。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>新的要學、舊的別忘、分開檢查。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q24" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 24 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q24">原題卡 ↗</a></span></div>
+<p class="stem">某工廠的影像分類模型用於辨識刮傷、裂痕、凹陷及正常產品。團隊發現整體準確率未明顯下降，但仍想確認模型經常將哪些產品類別彼此混淆。此時檢視混淆矩陣（Confusion Matrix）最能獲得下列何種資訊？</p>
+<ul class="opts"><li><span class="k">(A)</span> 各項影像特徵對模型判斷結果的重要程度</li><li><span class="k">(B)</span> 不同分類門檻下真正率（True Positive Rat, TPR）與偽陽性率（False Positive Rate, FPR）的變化</li><li><span class="k">(C)</span> 各產品影像經降維後在平面上的分布情形</li><li class="ok"><span class="k">(D)</span> 各實際類別分別被模型判定為哪些類別</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 混淆矩陣：每個實際類別被預測成哪些類別</span></div>
+<p class="quick"><span class="lab">速解</span>混淆矩陣以實際類別對預測類別列出筆數，可直接看出哪些類別常被誤判成哪一類，(D) 正確。(A) 是特徵重要度；(B) 不同門檻下 TPR 與 FPR 變化是 ROC 曲線；(C) 是降維視覺化（如 t-SNE、PCA 圖）。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>團隊想知道「哪些類別彼此混淆」。題目問混淆矩陣能提供的資訊，並分辨其他常見的評估或分析工具。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>特徵重要程度要用特徵重要度、SHAP 等方法分析，混淆矩陣只看預測結果。</td></tr><tr class="no"><td class="k">✗ B</td><td>不同門檻下 TPR 與 FPR 的變化是 ROC 曲線呈現的資訊；混淆矩陣是在單一門檻下的結果。</td></tr><tr class="no"><td class="k">✗ C</td><td>降維後的平面分布是 PCA、t-SNE 等視覺化方法。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。混淆矩陣的列是實際類別、欄是預測類別，非對角線的格子就是誤判，例如「實際為裂痕、預測為刮傷」有幾筆，一眼就能看出哪些類別容易混淆。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>二元分類的混淆矩陣有 TP、FP、FN、TN 四格，可算出準確率、精確率、召回率與 F1。</li><li>整體準確率可能掩蓋特定類別的問題，例如凹陷樣本很少，即使全部判錯，整體準確率也只下降一點。</li><li>多類別時可對每個類別分別計算精確率與召回率，再取平均（macro 或 weighted）。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>想知道「誰被認成誰」：看混淆矩陣的非對角線。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q25" data-sec="sec3-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 25 題</span><a class="sec" href="#sec-sec3-2">三大學習類型（常見機器學習模型）</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-2">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q25">原題卡 ↗</a></span></div>
+<p class="stem">某溫室農場導入 AI 控制系統，每 30 分鐘依感測資料選擇是否調整溫度、濕度與光照。農場無法為每種環境狀態預先提供正確操作，但系統會依作物生長表現與能源消耗計算分數，並以長期累積分數作為調整控制策略的依據。下列哪一種學習方式最適合？</p>
+<ul class="opts"><li><span class="k">(A)</span> 監督式學習（Supervised Learning）</li><li><span class="k">(B)</span> 非監督式學習（Unsupervised Learning）</li><li><span class="k">(C)</span> 半監督式學習（Semi-supervised Learning）</li><li class="ok"><span class="k">(D)</span> 強化學習（Reinforcement Learning）</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 沒有標準答案、只有行動後的分數、追求長期累積：強化學習</span></div>
+<p class="quick"><span class="lab">速解</span>沒有每個狀態的正確答案，只能依行動後的回饋分數、追求長期累積報酬來調整策略，是典型強化學習，(D) 正確。(A) 需要標準答案標籤；(B) 找資料結構，沒有回饋決策；(C) 仍以部分標籤做預測，並非序列決策。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>線索：系統每 30 分鐘選擇動作（調溫度、濕度、光照），沒有每個狀態的正確操作，只有依作物生長與能源消耗計算的分數，並以「長期累積分數」調整策略。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>監督式學習需要每個輸入的正確答案；題目明說無法預先提供每種狀態的正確操作。</td></tr><tr class="no"><td class="k">✗ B</td><td>非監督式學習是找資料本身的結構（例如分群），沒有行動與回饋分數。</td></tr><tr class="no"><td class="k">✗ C</td><td>半監督式學習仍是以部分標記資料做預測，不處理連續的決策與回饋。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。代理人（控制系統）觀察狀態（感測資料）、採取行動（調整環境）、取得獎勵（生長表現與能源消耗的分數），以最大化長期累積獎勵學習策略，就是強化學習。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>強化學習的要素：代理人（Agent）、環境（Environment）、狀態（State）、行動（Action）、獎勵（Reward）、策略（Policy）。</li><li>探索與利用的取捨：嘗試新的動作（探索）以找到更好的策略，或採用目前最好的動作（利用）。</li><li>常見應用：機器人控制、遊戲 AI（AlphaGo）、能源與空調控制、推薦系統、大型語言模型的 RLHF。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>沒答案、只有分數、要長期最好：強化學習。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q2">115-4 第 2 題</a><a href="#e115d-q18">115-4 第 18 題</a><a href="#e115d-q20">115-4 第 20 題</a><a href="#e115d-q22">115-4 第 22 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q26" data-sec="sec4-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 26 題</span><a class="sec" href="#sec-sec4-2">鑑別式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-2">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q26">原題卡 ↗</a></span></div>
+<p class="stem">某銀行運用歷史授信資料訓練模型，目標是依申請人的財務特徵，判斷貸款申請結果為「核准」或「拒絕」。依各演算法通常適用的預測任務，下列何者最不適合用於此模型？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 線性迴歸（Linear Regression）</li><li><span class="k">(B)</span> 羅吉斯迴歸（Logistic Regression）</li><li><span class="k">(C)</span> 決策樹（Decision Tree）</li><li><span class="k">(D)</span> 隨機森林（Random Forest）</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 二元分類（核准／拒絕）最不適合線性迴歸</span></div>
+<p class="quick"><span class="lab">速解</span>目標是「核准／拒絕」的二元分類。線性迴歸輸出無界連續值，不適合直接做分類，(A) 最不適合。(B) 羅吉斯迴歸名稱有「迴歸」但用於分類；(C) 決策樹與 (D) 隨機森林都常用於分類任務。注意本題問「最不適合」。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>目標是判斷「核准」或「拒絕」，屬於二元分類。題目問「最不適合」的演算法，要找專門預測連續數值的那一個；注意名稱有「迴歸」不一定是迴歸任務。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。線性迴歸輸出的是沒有上下限的連續數值（可能小於 0 或大於 1），不是設計來做分類，直接用於核准／拒絕判斷並不合適。</td></tr><tr class="no"><td class="k">✗ B</td><td>羅吉斯迴歸名稱有「迴歸」，但它以 Sigmoid 函數把輸出轉成 0～1 的機率，是常用的二元分類模型，信用評分常用。</td></tr><tr class="no"><td class="k">✗ C</td><td>決策樹可以做分類，也能清楚列出判斷規則，適合需要解釋的授信情境。</td></tr><tr class="no"><td class="k">✗ D</td><td>隨機森林由多棵決策樹投票，是常用且穩定的分類模型。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>羅吉斯迴歸：先算線性組合，再經 Sigmoid 轉為機率，例如機率大於 0.5 判為違約；係數可解釋為各特徵對勝算的影響。</li><li>決策樹、隨機森林、SVM、KNN、神經網路都同時有分類與迴歸的版本。</li><li>注意題目問「最不適合」，要選出不合適的那一個。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>羅吉斯迴歸是分類；線性迴歸才是預測數值。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q27">115-4 第 27 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q27" data-sec="sec4-2" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 27 題</span><a class="sec" href="#sec-sec4-2">鑑別式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-2">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q27">原題卡 ↗</a></span></div>
+<p class="stem">某銀行根據申請人的年收入、負債比及還款紀錄，使用支援向量機（Support Vector Machine, SVM）判斷貸款違約風險。採用最大間隔（Maximum Margin）設計，主要希望達到下列何種效果？</p>
+<ul class="opts"><li><span class="k">(A)</span> 找出對貸款違約結果影響最大的申請條件</li><li><span class="k">(B)</span> 平衡違約與未違約案件的資料筆數</li><li class="ok"><span class="k">(C)</span> 降低申請條件略有變動就改變判斷結果的情形</li><li><span class="k">(D)</span> 分別為不同貸款產品建立多套判斷規則</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 SVM 最大間隔：邊界離兩類都最遠，輸入小幅變動不易改判，泛化較穩定</span></div>
+<p class="quick"><span class="lab">速解</span>SVM 的最大間隔是找一條與兩類最近樣本距離最大的決策邊界，保留緩衝空間，使輸入小幅變動時不易跨越邊界，泛化較穩定，(C) 正確。(A) 是特徵重要度分析；(B) 類別不平衡需靠重抽樣或權重處理；(D) 與最大間隔無關。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>題目問 SVM 採用「最大間隔」設計的主要目的。要理解間隔：決策邊界與兩類最近樣本之間的距離，距離越大，緩衝空間越大。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>找出影響最大的申請條件是特徵重要度分析，不是最大間隔的目的。</td></tr><tr class="no"><td class="k">✗ B</td><td>平衡兩類資料筆數是處理類別不平衡的方法（重抽樣、類別權重），與最大間隔無關。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。邊界與兩類樣本保持最大距離，申請人的條件稍有變動時不容易跨過邊界而改變判斷，對新資料的泛化也較好。</td></tr><tr class="no"><td class="k">✗ D</td><td>最大間隔是在找一條最佳的分界線，不是替不同產品建立多套規則。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>支持向量：距離決策邊界最近、決定邊界位置的那些樣本；其他樣本移動不影響邊界。</li><li>軟間隔（參數 C）允許部分樣本落在間隔內或分錯，以換取更寬的間隔、避免過擬合。</li><li>核技巧（Kernel Trick）：把資料映射到高維空間，讓非線性可分的資料也能用 SVM 分開，常用 RBF 核。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>間隔越寬，越不怕小變動。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q26">115-4 第 26 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q28" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 28 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q28">原題卡 ↗</a></span></div>
+<p class="stem">某物流公司以決策樹預測貨物延遲風險。模型在訓練資料上的預測表現良好，但在其他配送路線的驗證資料上表現明顯下降。檢視模型後發現，部分末端節點僅包含少數配送紀錄。若希望降低模型對訓練資料中特定規則的依賴，下列何種調整最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 提高決策樹允許建立的最大深度，以保留更多局部配送模式</li><li class="ok"><span class="k">(B)</span> 移除改善幅度有限的末端分支，以降低決策樹的模型複雜度</li><li><span class="k">(C)</span> 降低葉節點所需的最少樣本數，使少數配送紀錄能獨立形成節點</li><li><span class="k">(D)</span> 增加可供模型選擇的配送特徵，使決策樹建立更多候選分割條件</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 葉節點樣本很少、訓練好驗證差：決策樹過擬合，用剪枝降低複雜度</span></div>
+<p class="quick"><span class="lab">速解</span>葉節點樣本很少、訓練好但驗證差，是決策樹過擬合。剪掉改善有限的末端分支（剪枝）可降低複雜度，(B) 正確。(A) 加深、(C) 降低葉節點最少樣本數都讓樹更複雜；(D) 增加特徵提供更多切分機會，也可能加重過擬合。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>線索：訓練表現好、其他路線的驗證資料表現明顯下降，而且部分葉節點只有少數紀錄。這表示樹長得太細，記住了訓練資料中的特例。要找降低模型複雜度的做法。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>提高最大深度會讓樹長得更深、更細，過擬合更嚴重。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。剪枝移除改善幅度有限的末端分支，樹變得較簡單，不再依賴少數紀錄形成的特定規則，泛化較好。</td></tr><tr class="no"><td class="k">✗ C</td><td>降低葉節點最少樣本數，會讓更少的紀錄就能自成一個節點，樹更複雜。</td></tr><tr class="no"><td class="k">✗ D</td><td>增加候選特徵提供更多切分機會，也可能讓樹找到更多只適用於訓練資料的規則。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>決策樹控制複雜度的參數：最大深度（max_depth）、葉節點最少樣本數（min_samples_leaf）、分裂所需最少樣本數（min_samples_split）。</li><li>預剪枝：在建樹時就設限制，提早停止分裂；後剪枝：先長完整棵樹，再剪掉對驗證表現沒幫助的分支。</li><li>集成多棵樹（隨機森林）也能有效降低單棵決策樹的過擬合。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>樹太細就剪：深度降、葉子變大。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q29" data-sec="sec1-6" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 29 題</span><a class="sec" href="#sec-sec1-6">機器學習與深度學習概觀</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-6">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-6">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q29">原題卡 ↗</a></span></div>
+<p class="stem">某客服中心規劃運用不同的機器學習或深度學習模型來處理通話與文字資料。下列關於模型與應用方式的搭配，何者最適合？</p>
+<ul class="opts"><li><span class="k">(A)</span> 使用 K 平均分群（K-means Clustering）預測已設定類別的客訴原因</li><li><span class="k">(B)</span> 使用線性迴歸（Linear Regression）判斷通話內容所屬的客訴類別</li><li class="ok"><span class="k">(C)</span> 使用長短期記憶網路（Long Short-Term Memory, LSTM）分析連續語音內容</li><li><span class="k">(D)</span> 使用決策樹（Decision Tree）根據通話內容自動產生完整客服答覆</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 語音是序列資料：LSTM 擅長處理時間順序與長短期依賴</span></div>
+<p class="quick"><span class="lab">速解</span>語音是有時間順序的序列資料，LSTM 擅長處理序列中的長短期依賴，(C) 正確。(A) K-means 是非監督分群，不能預測既定類別；(B) 線性迴歸用於連續值預測；(D) 決策樹做分類或迴歸，無法生成完整答覆。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>四個選項都是「模型＋應用」的搭配，逐一判斷模型的用途是否與應用相符。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>K-means 是非監督式分群，沒有用到已設定的類別，不能「預測」客訴原因屬於哪一類。</td></tr><tr class="no"><td class="k">✗ B</td><td>線性迴歸預測連續數值，判斷所屬類別是分類任務。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。語音是依時間先後排列的序列資料，LSTM 透過記憶單元與門控機制保留前後文的資訊，適合分析連續語音。</td></tr><tr class="no"><td class="k">✗ D</td><td>決策樹做分類或迴歸，輸出類別或數值，無法自動產生一段完整的客服答覆；生成文字要用生成式語言模型。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>RNN 處理序列，但長序列會有梯度消失；LSTM 以輸入門、遺忘門、輸出門控制資訊的保留與遺忘，能記住較長的前後關係。</li><li>目前語音辨識與自然語言處理多改用 Transformer 架構，可平行處理整段序列。</li><li>模型與資料型態的對應：影像→CNN；序列（語音、文字、時間序列）→RNN／LSTM／Transformer；表格→樹模型。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>有時間順序的資料：想到 RNN、LSTM、Transformer。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q30" data-sec="sec1-8" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 30 題</span><a class="sec" href="#sec-sec1-8">AI 治理概念</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-8">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q30">原題卡 ↗</a></span></div>
+<p class="stem">某金融機構使用複雜的信用風險模型，並以 Local Interpretable Model-Agnostic Explanations（LIME）說明單一申請案件被判定為高風險的原因。下列何者最符合 LIME 產生此項解釋的方式？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 在該案件附近建立較簡單且可解釋的模型，以近似原模型的局部判斷</li><li><span class="k">(B)</span> 以較簡單且可解釋的模型，完整取代原模型對所有案件的判斷</li><li><span class="k">(C)</span> 直接讀取原模型內建的規則，呈現模型原本使用的固定決策流程</li><li><span class="k">(D)</span> 彙整全部案件的預測結果，找出各項特徵對整體模型的平均影響</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 LIME：在單一案例附近擾動，擬合簡單代理模型做局部解釋</span></div>
+<p class="quick"><span class="lab">速解</span>LIME 的做法是在目標樣本附近擾動產生鄰近樣本，擬合一個簡單可解釋的代理模型來近似原模型在局部的行為，(A) 正確。(B) 它不取代原模型；(C) 黑箱模型沒有可直接讀取的固定規則，LIME 也與模型內部結構無關；(D) 彙整全部案件屬全域解釋。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>題目問 LIME 產生「單一申請案件」解釋的方式。名稱已有提示：Local（局部）、Model-Agnostic（不限模型種類）。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。LIME 在該案件附近產生許多稍加變動的樣本，取得原模型對它們的預測，再擬合一個簡單的模型（例如線性模型），用它說明哪些特徵讓這個案件被判為高風險。</td></tr><tr class="no"><td class="k">✗ B</td><td>LIME 只在單一案件附近近似原模型，不取代原模型，也不負責所有案件的判斷。</td></tr><tr class="no"><td class="k">✗ C</td><td>LIME 不需要讀取模型內部結構，只看輸入與輸出，所以能用於任何模型；複雜模型也沒有可以直接讀出的固定規則。</td></tr><tr class="no"><td class="k">✗ D</td><td>彙整全部案件、找出特徵的平均影響是全域解釋，例如全域特徵重要度或部分依賴圖。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>局部解釋（說明單一預測）：LIME、SHAP 值；全域解釋（說明模型整體行為）：特徵重要度、部分依賴圖（PDP）。</li><li>SHAP 以賽局理論的 Shapley 值分配每個特徵的貢獻，各特徵貢獻加總等於該筆預測與平均預測的差。</li><li>金融授信常需要向申請人說明拒絕理由，局部解釋方法特別有用。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>LIME：只看這一件，在附近找簡單模型代言。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q3">115-4 第 3 題</a><a href="#e115d-q4">115-4 第 4 題</a><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q31">115-4 第 31 題</a><a href="#e115d-q32">115-4 第 32 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q31" data-sec="sec1-8" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 31 題</span><a class="sec" href="#sec-sec1-8">AI 治理概念</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-8">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q31">原題卡 ↗</a></span></div>
+<p class="stem">某製造商使用影像分類模型檢視電路板外觀，並以顯著性圖（Saliency Map）呈現模型判定瑕疵時所關注的位置。測試人員將同一張影像分別進行亮度微調與格式壓縮，模型的分類結果均未改變，但顯著性圖標示的區域明顯不同。此測試結果最適合用來說明下列哪一項問題？</p>
+<ul class="opts"><li><span class="k">(A)</span> 產生顯著性圖前必須另外標註影像中的瑕疵位置</li><li class="ok"><span class="k">(B)</span> 顯著性圖的解釋結果可能受到影像變化影響而不夠穩定</li><li><span class="k">(C)</span> 顯著性圖標示的區域可能與模型實際使用的判斷依據存在差異</li><li><span class="k">(D)</span> 顯著性圖只能呈現整體資料，無法解釋單一影像的預測</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 分類結果不變、顯著性圖卻大幅改變：解釋不穩定</span></div>
+<p class="quick"><span class="lab">速解</span>亮度微調或壓縮後分類結果不變、顯著圖卻大幅改變，說明解釋本身對輸入擾動不穩健，(B) 正確。(A) 顯著圖不需事先標註瑕疵位置；(C) 解釋忠實度是另一個可能問題，但本測試觀察到的是「同一判斷下解釋不穩定」，B 最直接；(D) 顯著圖正是用來解釋單一影像。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>測試做法是對同一張影像做微小變動（亮度微調、格式壓縮），分類結果都沒變，但顯著性圖標示的區域明顯不同。這個測試直接檢驗的是「解釋本身穩不穩定」。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>顯著性圖是依模型的梯度或啟動值計算，不需要事先標註瑕疵位置。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。輸入只有微小變化、模型判斷也一樣，解釋卻大不相同，代表顯著性圖對輸入擾動很敏感，用它說明判斷依據時要小心。</td></tr><tr class="no"><td class="k">✗ C</td><td>解釋是否忠實反映模型真正的依據（忠實度）是另一個問題；本測試只顯示「同一判斷、解釋卻不一致」，最直接說明的是穩定性。</td></tr><tr class="no"><td class="k">✗ D</td><td>顯著性圖正是用來解釋單一影像的預測，標出這張影像中影響判斷的區域。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>顯著性圖（Saliency Map）以顏色標示影像中各像素對預測的影響程度，常見方法有梯度顯著性圖、Grad-CAM。</li><li>評估解釋方法的面向：忠實度（是否反映模型真正的依據）、穩定性（輸入小變化時解釋是否一致）、易理解性。</li><li>實務上可多做幾次擾動並把解釋取平均（如 SmoothGrad），讓結果更穩定。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>結果沒變、解釋亂變：解釋不穩定。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q3">115-4 第 3 題</a><a href="#e115d-q4">115-4 第 4 題</a><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q32">115-4 第 32 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q32" data-sec="sec1-8" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 32 題</span><a class="sec" href="#sec-sec1-8">AI 治理概念</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-8">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q32">原題卡 ↗</a></span></div>
+<p class="stem">某保險公司利用機器學習模型預測客戶續保機率，並以部分依賴圖（Partial Dependence Plot, PDP）分析客戶年齡與模型預測結果之間的關係。下列何者通常無法直接由部分依賴圖呈現？</p>
+<ul class="opts"><li><span class="k">(A)</span> 年齡與平均預測結果之間的整體變化趨勢</li><li><span class="k">(B)</span> 年齡與平均預測結果之間的非線性關係</li><li class="ok"><span class="k">(C)</span> 不同客戶在年齡變化下的個別預測反應</li><li><span class="k">(D)</span> 年齡變化時模型平均預測結果的變動幅度</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 PDP 呈現平均效果；個別客戶的反應差異要用 ICE 曲線</span></div>
+<p class="quick"><span class="lab">速解</span>PDP 把其他特徵邊際化後取平均，呈現某特徵對「平均預測」的影響，個別客戶的反應差異會被平均掉，需用 ICE 曲線，(C) 正確（題目問無法直接呈現者）。(A)、(B)、(D) 的趨勢、非線性與變動幅度都能從 PDP 曲線看出。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>題目問部分依賴圖「通常無法直接呈現」什麼。要知道 PDP 怎麼畫：把每位客戶的年齡改成某個值，計算所有客戶預測值的平均，畫成一條曲線。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>PDP 曲線的走勢就是年齡與平均預測的整體變化趨勢。</td></tr><tr class="no"><td class="k">✗ B</td><td>PDP 曲線不必是直線，可以呈現先升後降等非線性關係。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。PDP 把所有客戶取平均，個別客戶的反應差異會被平均掉；例如年輕客戶與年長客戶的反應方向相反時，平均後可能看起來是一條平線。要看個別反應需用 ICE（個別條件期望）曲線。</td></tr><tr class="no"><td class="k">✗ D</td><td>曲線的高低差就是年齡變化時平均預測的變動幅度。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>ICE 曲線：每位客戶各畫一條線，PDP 就是所有 ICE 曲線的平均。</li><li>PDP 假設該特徵與其他特徵獨立；特徵高度相關時，可能出現不合理的組合（例如 20 歲但年資 30 年）。</li><li>本題問「無法直接呈現」者，要選 PDP 做不到的那一項。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>PDP 看平均；個人差異看 ICE。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q3">115-4 第 3 題</a><a href="#e115d-q4">115-4 第 4 題</a><a href="#e115d-q6">115-4 第 6 題</a><a href="#e115d-q30">115-4 第 30 題</a><a href="#e115d-q31">115-4 第 31 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q33" data-sec="sec1-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 33 題</span><a class="sec" href="#sec-sec1-3">AI 技術架構</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q33">原題卡 ↗</a></span></div>
+<p class="stem">某公司希望將既有生成式 AI 模型部署於門市設備。測試發現，原模型的回應品質符合需求，但設備記憶體不足，且推論速度未達即時服務要求。公司希望盡量保留原模型能力，同時降低部署所需資源。下列作法何者最適當？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 降低模型參數的表示精度，再測試輸出品質與推論效能是否符合需求</li><li><span class="k">(B)</span> 增加模型訓練資料與訓練次數，再重新部署完整模型至門市設備</li><li><span class="k">(C)</span> 延長模型可接收的輸入內容長度，使單次推論能取得更多背景資訊</li><li><span class="k">(D)</span> 提高模型生成時的隨機程度，使不同請求能產生更多樣化的回答</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 品質夠但資源不足：量化（降低參數精度）縮小模型、加快推論</span></div>
+<p class="quick"><span class="lab">速解</span>回應品質已足夠、問題在記憶體與推論速度，可用量化（降低參數表示精度，如 FP16 → INT8）縮小模型，再驗證品質與效能，(A) 正確。(B) 再訓練不會讓模型變小；(C) 加長上下文增加記憶體與運算；(D) 提高隨機性只影響輸出多樣性。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>現況：回應品質已符合需求，問題是設備記憶體不足、推論太慢；目標是盡量保留原模型能力、降低部署資源。要找能讓模型變小變快的做法。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。把參數從 32 或 16 位元浮點數降為 8 位元或 4 位元整數（量化），記憶體用量大幅減少、推論加快；精度可能略降，所以要再測試輸出品質與推論效能。</td></tr><tr class="no"><td class="k">✗ B</td><td>增加訓練資料與次數不會讓模型變小，完整模型仍放不進門市設備。</td></tr><tr class="no"><td class="k">✗ C</td><td>延長輸入長度會增加記憶體與運算量，與目標相反。</td></tr><tr class="no"><td class="k">✗ D</td><td>提高隨機程度（溫度）只影響回答的多樣性，不影響資源需求。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>模型壓縮三大方法：量化（降低數值精度）、剪枝（移除不重要的權重或神經元）、知識蒸餾（用大模型教出小模型）。</li><li>記憶體粗估：70 億參數的模型，FP16 約需 14GB，INT8 約 7GB，INT4 約 3.5GB。</li><li>在終端設備執行 AI 稱為邊緣 AI（Edge AI），好處是低延遲、資料不必上傳、網路中斷也能使用。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>模型太大跑不動：先量化，再驗證品質。</p></div>
+</div>
+</article>
+<article class="q" id="e115d-q34" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 34 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q34">原題卡 ↗</a></span></div>
+<p class="stem">某金融機構需運用大型語言模型分析長度遠超過上下文視窗（Context Window）的多年年報，評估採用遞迴語言模型（Recursive Language Models, RLM）推論策略。下列何者最能說明其處理長篇內容的方式？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 將長篇內容存放於模型外部，由模型撰寫程式檢視並切分所需片段，將子任務依序處理，最後整合結果</li><li><span class="k">(B)</span> 將長篇內容建立向量索引，依語意相似度檢索相關段落，再由模型直接產生最終答案</li><li><span class="k">(C)</span> 調整模型的注意力機制與位置編碼，擴大模型單次推論可直接讀取的上下文視窗</li><li><span class="k">(D)</span> 使用長篇內容重新訓練模型，將文件知識寫入模型參數後，再由模型回答相關問題</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 遞迴語言模型（RLM）：長內容放在模型外部，模型寫程式檢視切分、遞迴處理子任務再整合</span></div>
+<p class="quick"><span class="lab">速解</span>遞迴語言模型（RLM）把超長內容放在模型外部的環境中，讓模型以程式檢視、切分需要的片段，遞迴呼叫自身處理子任務再彙整，(A) 正確。(B) 是 RAG 檢索流程；(C) 是擴大上下文視窗的架構改良；(D) 是微調把知識寫進權重。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>題目問 RLM 推論策略處理超長內容的方式。四個選項是四種常見的長文處理思路，要分辨各自的名稱。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。RLM 不把整份內容直接塞進上下文，而是放在外部環境（例如程式執行環境中的變數），由模型撰寫程式檢視、切分需要的片段，再遞迴呼叫模型處理各個子任務，最後整合結果。</td></tr><tr class="no"><td class="k">✗ B</td><td>建立向量索引、依語意相似度檢索段落再生成答案，是檢索增強生成（RAG）。</td></tr><tr class="no"><td class="k">✗ C</td><td>修改注意力機制與位置編碼來擴大上下文視窗，是模型架構層面的改良，不是 RLM 的推論策略。</td></tr><tr class="no"><td class="k">✗ D</td><td>用文件重新訓練、把知識寫進參數，是微調或持續預訓練。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>長文件處理的幾種方式：擴大上下文視窗、RAG 只取相關段落、分段摘要再彙整（Map-Reduce）、RLM 讓模型自己決定怎麼拆解與遞迴處理。</li><li>即使上下文視窗夠大，內容太長時模型仍可能忽略中段資訊或表現下降，因此需要切分與分段處理。</li><li>本梯次第 38 題的上下文腐化，也是長上下文帶來的問題。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>RLM：內容放外面，模型自己寫程式拆、自己叫自己處理。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q35">115-4 第 35 題</a><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q39">115-4 第 39 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q43">115-4 第 43 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q35" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 35 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q35">原題卡 ↗</a></span></div>
+<p class="stem">某企業財務部使用大型語言模型撰寫分析報告，產生的文字雖然流暢，卻偶爾算錯簡單的利息金額。從大型語言模型的生成原理判斷，最主要的原因為何？</p>
+<ul class="opts"><li><span class="k">(A)</span> 模型生成時具有取樣機制，因此數值計算的正確性主要取決於取樣溫度設定</li><li><span class="k">(B)</span> 模型能處理的上下文長度有限，因此數值計算的正確性主要受輸入長度限制</li><li class="ok"><span class="k">(C)</span> 模型依語境預測後續 Token，生成過程不保證依確定性運算規則執行計算</li><li><span class="k">(D)</span> 模型透過注意力機制建立 Token 關聯，因此數值計算的正確性主要取決於注意力分布</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 LLM 依語境預測下一個 Token，不保證依算術規則計算</span></div>
+<p class="quick"><span class="lab">速解</span>LLM 本質是依上下文預測下一個 Token 的機率模型，不是執行確定性算術的計算器，流暢不等於算對，(C) 正確（精確計算宜交給工具呼叫）。(A) 即使溫度為 0 仍可能算錯；(B) 簡單利息計算與輸入長度無關；(D) 注意力分布不是算術錯誤的根本原因。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>文字流暢但會算錯簡單的利息。題目問「從生成原理」看最主要的原因，要回到 LLM 如何產生文字：依前文預測最可能的下一個 Token。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>取樣機制會影響輸出的變化，但即使溫度設為 0（每次選最高機率的 Token），模型仍可能算錯。</td></tr><tr class="no"><td class="k">✗ B</td><td>簡單的利息計算只需要很短的輸入，與上下文長度限制無關。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。LLM 是依語境預測後續 Token 的機率模型，看起來像在計算，其實是在產生「像答案的文字」，過程不保證遵循確定性的運算規則。</td></tr><tr class="no"><td class="k">✗ D</td><td>注意力機制決定模型參考哪些前文，但算錯的根本原因是生成方式本身不是確定性的計算。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>數字常被切成不規則的 Token（例如 12345 可能切成「123」「45」），也增加模型做算術的難度。</li><li>對策：讓模型呼叫計算工具或執行程式碼（工具呼叫）、要求逐步列出算式，並由系統驗算。</li><li>同理，日期計算、單位換算、精確查表等需要確定性結果的工作，都不宜只靠 LLM 生成。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>LLM 是在「寫答案」，不是在「算答案」；要算就叫計算機。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q39">115-4 第 39 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q43">115-4 第 43 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q36" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 36 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q36">原題卡 ↗</a></span></div>
+<p class="stem">某企業規劃運用 AI 即時產生虛擬角色影像，將推論速度列為重要考量，同時也評估訓練穩定性與生成多樣性。比較 AI 影像生成領域中傳統生成對抗網路（GAN）與傳統擴散模型（Diffusion Model）的基本特性，下列何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> GAN 通常需在推論時反覆去除雜訊，雖然生成步驟較多，但較不容易發生模式崩潰（Mode Collapse）</li><li class="ok"><span class="k">(B)</span> GAN 通常以生成器（Generator）一次前向運算產生影像，推論較快，但對抗式訓練（Adversarial Training）可能不穩定並出現模式崩潰（Mode Collapse）</li><li><span class="k">(C)</span> 擴散模型通常以生成器（Generator）一次完成影像，並由鑑別器（Discriminator）判斷結果，因此推論速度較快且多樣性高</li><li><span class="k">(D)</span> 擴散模型透過反覆去除雜訊產生影像，而其訓練必須依賴生成器（Generator）與鑑別器（Discriminator）的動態對抗</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 GAN 一次前向生成、推論快，但訓練不穩、易模式崩潰；擴散模型多步去噪、較慢但多樣性好</span></div>
+<p class="quick"><span class="lab">速解</span>GAN 由生成器一次前向運算出圖、推論快，但對抗訓練容易不穩定並出現模式崩潰；擴散模型靠多步去噪，品質與多樣性好但較慢，(B) 正確。(A)、(C) 把兩者特性對調；(D) 擴散模型訓練不需要鑑別器對抗。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>比較傳統 GAN 與擴散模型的特性：推論速度、訓練穩定性、生成多樣性。逐一檢查選項有沒有把兩者的特性對調。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>「推論時反覆去除雜訊」是擴散模型的特性；GAN 反而容易發生模式崩潰。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。GAN 的生成器一次前向運算就能產生影像，適合即時應用；但生成器與鑑別器的對抗訓練不易平衡，可能不穩定，並出現只會生成少數幾種樣子的模式崩潰。</td></tr><tr class="no"><td class="k">✗ C</td><td>生成器加鑑別器是 GAN 的架構；擴散模型需要多步去噪，推論較慢。</td></tr><tr class="no"><td class="k">✗ D</td><td>擴散模型確實靠反覆去噪產生影像，但訓練是學習預測雜訊，不需要生成器與鑑別器對抗。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>模式崩潰（Mode Collapse）：生成器發現某幾種輸出容易騙過鑑別器，就只產生那幾種，輸出缺乏多樣性。</li><li>擴散模型：訓練時逐步把影像加噪成雜訊，學習反向去噪；生成時從雜訊開始一步步還原。Stable Diffusion、DALL·E 都屬此類。</li><li>加快擴散模型的方法：減少取樣步數的取樣器、在潛在空間運算（Latent Diffusion）、蒸餾成少步模型。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>GAN 快但難訓練；擴散慢但穩又多樣。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q35">115-4 第 35 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q39">115-4 第 39 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q43">115-4 第 43 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q37" data-sec="sec1-7" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 37 題</span><a class="sec" href="#sec-sec1-7">生成式 AI 的訓練流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-7">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-7">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q37">原題卡 ↗</a></span></div>
+<p class="stem">某內容平台定期將生成式 AI 產生的文章加入下一輪模型的訓練資料，但未篩選合成內容，導致真實資料占比隨訓練輪次逐步降低。經過多輪重新訓練後，最可能出現下列何種情形？</p>
+<ul class="opts"><li class="ok"><span class="k">(A)</span> 模型逐漸偏向常見或均值內容，較少見的特徵與輸出多樣性降低</li><li><span class="k">(B)</span> 模型逐漸縮短回應內容，每次生成所需時間持續下降</li><li><span class="k">(C)</span> 模型逐漸減少資料需求，使後續訓練所需樣本數降低</li><li><span class="k">(D)</span> 模型逐漸強化創新能力，使產生內容與原始資料差異擴大</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 A</span><span class="key">🎯 反覆用未篩選的生成內容訓練：少見特徵流失、輸出趨向平均（模型崩潰）</span></div>
+<p class="quick"><span class="lab">速解</span>模型反覆以未篩選的自身生成內容訓練，分布尾端的少見特徵逐代流失，輸出趨向均值、多樣性下降（模型崩潰），(A) 正確。(B)、(C)、(D) 都不是此現象的結果，尤其合成資料回灌並不會讓模型更有創新力。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>生成文章不經篩選回灌訓練資料，真實資料占比逐輪下降。題目問多輪之後最可能的結果。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="ok"><td class="k">✓ A</td><td>正確。模型生成的內容偏向高機率的常見樣式，少見的內容較少出現；一再用這些內容訓練，分布的尾端逐代流失，輸出越來越平均、單調，稱為模型崩潰（Model Collapse）。</td></tr><tr class="no"><td class="k">✗ B</td><td>回應長度與生成時間取決於設定與任務，不是合成資料回灌的典型結果。</td></tr><tr class="no"><td class="k">✗ C</td><td>合成資料回灌不會減少模型所需的資料量。</td></tr><tr class="no"><td class="k">✗ D</td><td>模型只是在重複學習自己的輸出，不會產生新的創意；與真實資料的偏差擴大，代表品質下降而不是創新。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>對策：保留並持續加入真實資料、標記與篩選合成內容、控制合成資料比例、檢查輸出多樣性。</li><li>網路上 AI 生成內容越來越多，蒐集訓練資料時區分人類創作與 AI 生成內容變得更重要。</li><li>注意區分：模型崩潰（Model Collapse，訓練資料層面）與 GAN 的模式崩潰（Mode Collapse，生成器只產生少數樣式）。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>一直吃自己做的菜，口味越來越單一。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q45">115-4 第 45 題</a><a href="#e115d-q46">115-4 第 46 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q38" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 38 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q38">原題卡 ↗</a></span></div>
+<p class="stem">某行銷公司在同一段大型語言模型對話中反覆修改活動企劃，期間多次更換目標客群、主題與文案限制。隨著舊版及新版要求持續累積，模型後續產出的企劃開始混用不同版本的設定，且遵循最新要求的能力下降。上述情形最適合以何種概念說明？</p>
+<ul class="opts"><li><span class="k">(A)</span> 知識截止（Knowledge Cutoff），模型缺少訓練完成後的新資訊</li><li><span class="k">(B)</span> 模型崩潰（Model Collapse），模型反覆使用合成資料進行訓練</li><li class="ok"><span class="k">(C)</span> 上下文腐化（Context Rot），累積的過時或衝突資訊干擾當前任務</li><li><span class="k">(D)</span> 災難性遺忘（Catastrophic Forgetting），模型學習新任務後失去舊知識</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 同一對話累積過時或衝突的指示：上下文腐化（Context Rot）</span></div>
+<p class="quick"><span class="lab">速解</span>同一對話中累積大量過時或互相衝突的要求，使模型難以抓住最新指示，稱為上下文腐化（Context Rot），(C) 正確。(A) 知識截止指缺少訓練後的新資訊；(B) 模型崩潰是訓練資料層面的問題；(D) 災難性遺忘發生在模型再訓練時，本題權重並未改變。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>同一段對話中多次更換客群、主題與限制，舊版與新版要求不斷累積，模型開始混用設定、跟不上最新要求。模型參數沒有改變，問題出在輸入的上下文。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>知識截止是模型不知道訓練資料截止日之後的事，本題的資訊都在對話中提供了。</td></tr><tr class="no"><td class="k">✗ B</td><td>模型崩潰是反覆用合成資料訓練造成的，本題沒有重新訓練模型。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。上下文中堆積大量過時或互相衝突的資訊，模型難以分辨哪個是最新有效的要求，表現逐漸下降。</td></tr><tr class="no"><td class="k">✗ D</td><td>災難性遺忘發生在模型以新資料再訓練後失去舊能力；本題只是在對話中使用，權重沒有改變。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>對策：需求大幅變動時開新對話，並整理一份目前有效的完整需求；或在對話中明確宣告「以下設定取代先前所有設定」。</li><li>上下文工程（Context Engineering）：主動管理放進上下文的內容，只保留目前任務需要且正確的資訊。</li><li>長上下文的其他問題：中段資訊容易被忽略（Lost in the Middle）、成本與延遲增加。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>對話越改越亂：開新對話，給一份乾淨的最新版需求。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q35">115-4 第 35 題</a><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q39">115-4 第 39 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q43">115-4 第 43 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q39" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 39 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q39">原題卡 ↗</a></span></div>
+<p class="stem">某醫療研究機構使用生成式 AI 整理文獻摘要，系統列出作者、篇名、期刊名稱及數位物件識別碼（DOI）。審查人員查詢期刊與學術資料庫後，均找不到該篇文獻，且 DOI 也無法對應任何資料，但引用格式看似完整。上述情形最符合下列何種問題？</p>
+<ul class="opts"><li><span class="k">(A)</span> 引用支持不足，來源存在但內容無法充分支持回答中的主張</li><li class="ok"><span class="k">(B)</span> 引用幻覺，模型產生形式完整但實際不存在或無法驗證的文獻來源</li><li><span class="k">(C)</span> 引用涵蓋不足，部分需要佐證的回答內容未提供任何參考來源</li><li><span class="k">(D)</span> 文字流暢度不足，回答中的語句結構不自然且不易理解</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 格式完整但查無此文、DOI 無效：引用幻覺</span></div>
+<p class="quick"><span class="lab">速解</span>文獻格式完整但資料庫查無此文、DOI 也無法解析，是模型捏造來源的引用幻覺，(B) 正確。(A) 來源存在但不支持主張，本題來源根本不存在；(C) 是缺少引用；(D) 與語句流暢度無關。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>線索：作者、篇名、期刊、DOI 一應俱全，但資料庫查不到，DOI 也對應不到任何資料。關鍵是「來源根本不存在」。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>引用支持不足的前提是來源存在，只是內容不足以支持主張；本題的來源並不存在。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。模型依照常見的引用格式生成看似合理的作者、篇名與 DOI，但這篇文獻並不存在，是捏造來源的引用幻覺。</td></tr><tr class="no"><td class="k">✗ C</td><td>引用涵蓋不足是需要佐證的內容沒有附來源；本題有附來源，只是來源是假的。</td></tr><tr class="no"><td class="k">✗ D</td><td>題目沒有提到語句不自然，問題在於來源的真實性。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>幻覺（Hallucination）：模型產生流暢、看似合理，但與事實不符或沒有根據的內容；引用文獻、法條、數據特別容易出現。</li><li>對策：用 RAG 連接真實資料庫並只引用檢索到的文件、自動驗證 DOI 與文獻是否存在、重要內容由人工查核。</li><li>醫療、法律、學術等領域使用生成式 AI 時，所有引用都應回到原始來源確認。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>格式再完整，查不到就是幻覺。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q35">115-4 第 35 題</a><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q43">115-4 第 43 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q40" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 40 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q40">原題卡 ↗</a></span></div>
+<p class="stem">某設計公司希望建置 AI 影像生成系統，先將既有產品影像轉換為較精簡的特徵表示，學習這些特徵的機率分布，再從中取樣，以生成新的產品設計。下列何種 AI 模型最符合此需求？</p>
+<ul class="opts"><li><span class="k">(A)</span> 卷積神經網路（CNN）</li><li><span class="k">(B)</span> 生成對抗網路（GAN）</li><li><span class="k">(C)</span> 擴散模型（Diffusion Model）</li><li class="ok"><span class="k">(D)</span> 變分自動編碼器（VAE）</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 壓縮成潛在表示→學機率分布→取樣解碼生成：VAE</span></div>
+<p class="quick"><span class="lab">速解</span>VAE 以編碼器把資料壓成潛在空間的機率分布，再從分布取樣、經解碼器生成新樣本，正符合「精簡特徵→學分布→取樣生成」，(D) 正確。(A) CNN 主要用於特徵擷取與辨識；(B) GAN 靠對抗訓練，不以明確學習特徵機率分布為核心；(C) 擴散模型靠逐步加噪與去噪。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>需求有三步：把影像轉成精簡的特徵表示、學習這些特徵的機率分布、再從分布取樣生成新設計。要找架構正好是這三步的模型。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>CNN 主要用於擷取影像特徵、做分類或偵測，本身不是用來學分布並取樣生成的模型。</td></tr><tr class="no"><td class="k">✗ B</td><td>GAN 靠生成器與鑑別器對抗學習生成影像，沒有先把影像編碼成精簡表示、再明確學習其機率分布的步驟。</td></tr><tr class="no"><td class="k">✗ C</td><td>擴散模型靠逐步加噪與去噪生成影像，不是「編碼成精簡特徵再學分布」的架構。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。VAE 的編碼器把影像壓縮到潛在空間，並把每張影像表示為一個機率分布（平均值與變異數）；生成時從潛在空間取樣，由解碼器還原成新影像。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>自動編碼器（AE）只學壓縮與還原；VAE 讓潛在空間成為連續、有規律的機率分布，才能取樣產生新樣本。</li><li>在潛在空間中把兩個點內插，可以得到兩種設計之間平滑過渡的新設計。</li><li>Stable Diffusion 也用 VAE 把影像壓縮到潛在空間，再在潛在空間中做擴散，以降低運算量。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>編碼→分布→取樣→解碼：VAE。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q35">115-4 第 35 題</a><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q39">115-4 第 39 題</a><a href="#e115d-q43">115-4 第 43 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q41" data-sec="sec4-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 41 題</span><a class="sec" href="#sec-sec4-5">鑑別式 AI 與生成式 AI 的整合應用</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-5">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q41">原題卡 ↗</a></span></div>
+<p class="stem">金融機構建置內部法規查詢系統，採用檢索增強生成（RAG）架構，先從法規資料庫檢索相關文件，再由大語言模型依文件內容產生回答。團隊將生成內容的隨機性調低後，發現回答雖較為一致，但偶爾仍引用文件中不存在的條文。從大語言模型的生成原理判斷，造成此現象最主要的原因為何？</p>
+<ul class="opts"><li><span class="k">(A)</span> 降低隨機性會讓模型優先產生較短的回答，因此部分條文可能被省略或改寫</li><li><span class="k">(B)</span> 降低隨機性會使模型在檢索階段只抓取排序最前面的單一文件，導致其他相關法規條文遭到忽略</li><li class="ok"><span class="k">(C)</span> 降低隨機性只會讓模型偏向選擇預測機率較高的詞元，不能保證內容與來源文件一致</li><li><span class="k">(D)</span> 降低隨機性會讓模型沿用首次產生的回答，因此其中的錯誤可能持續出現</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 調低溫度只讓輸出更穩定，不保證忠於來源文件</span></div>
+<p class="quick"><span class="lab">速解</span>降低溫度只是讓模型更傾向選高機率詞元、輸出更穩定，機率高不代表忠於來源文件，仍可能產生幻覺，(C) 正確。(A) 溫度不直接決定回答長短；(B) 生成溫度不影響檢索階段抓幾份文件；(D) 模型不會因低溫而沿用首次回答。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>溫度調低後回答較一致，但仍會引用文件中不存在的條文。題目問從生成原理看最主要的原因：溫度到底控制了什麼。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>溫度控制的是選擇 Token 的隨機程度，不直接決定回答長短。</td></tr><tr class="no"><td class="k">✗ B</td><td>溫度是生成階段的參數，不影響檢索階段取回幾份文件。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。低溫度讓模型更傾向選擇機率最高的詞元，輸出更穩定；但「機率高」不等於「內容正確」或「出自文件」，模型仍可能產生文件中沒有的條文。</td></tr><tr class="no"><td class="k">✗ D</td><td>每次請求是獨立生成的，模型不會因為低溫度就沿用首次的回答。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>溫度越低，輸出越集中、可重現；越高則越多樣、越有創意。事實型問答常用低溫度，但它不能消除幻覺。</li><li>降低 RAG 幻覺的做法：要求只依檢索到的內容回答、找不到就說不知道、逐句附引用並驗證引用是否支持敘述。</li><li>本梯次科目 2 第 28 題也考：溫度影響輸出一致性，但不能保證內容正確。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>溫度管穩定，不管正確。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q47">115-4 第 47 題</a><a href="#e115d-q48">115-4 第 48 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q42" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 42 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q42">原題卡 ↗</a></span></div>
+<p class="stem">某連鎖餐飲公司利用過去兩年的每日銷售、促銷活動、天氣及節日資料建立模型，預測未來一週各門市的商品需求。團隊希望在模型上線前，評估其預測未來資料的能力，下列資料切分方式何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 將兩年資料隨機打散後分成訓練集與測試集，使各季節資料平均分布於兩組</li><li><span class="k">(B)</span> 先以全部資料訓練模型，再抽取部分日期資料計算預測誤差作為測試結果</li><li class="ok"><span class="k">(C)</span> 以某一日期為界，使用該日期以前資料訓練，再以之後資料評估模型表現</li><li><span class="k">(D)</span> 依不同門市分為訓練集與測試集，使部分門市訓練、其餘門市進行模型評估</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 預測未來的時間序列：依時間切分，前段訓練、後段評估</span></div>
+<p class="quick"><span class="lab">速解</span>預測未來需求屬時間序列問題，應以某日期切開：用之前資料訓練、之後資料評估，模擬實際上線情境，(C) 正確。(A) 隨機打散讓模型看到未來資訊（時間洩漏）；(B) 用全部資料訓練再抽測試，測試資料早已看過；(D) 依門市切分評估的是跨門市泛化，不是對未來的預測能力。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>要評估模型「預測未來資料的能力」。關鍵是評估方式要模擬實際上線：只能用過去的資料預測未來。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>隨機打散讓訓練集中出現測試期間之後的資料，等於讓模型偷看未來（時間洩漏），評估結果會過度樂觀。</td></tr><tr class="no"><td class="k">✗ B</td><td>用全部資料訓練後再抽部分日期評估，測試資料早已被模型看過，無法反映真實能力。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。以某個日期為界，之前的資料訓練、之後的資料評估，就像上線後用歷史資料預測下週需求，評估最貼近實際。</td></tr><tr class="no"><td class="k">✗ D</td><td>依門市切分評估的是模型能否套用到沒看過的門市，不是預測未來的能力，而且訓練資料仍涵蓋所有時期。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>時間序列的滾動驗證：多次往後移動切分點（例如用 1～12 月預測 13 月、用 1～13 月預測 14 月），評估更穩定。</li><li>特徵也要注意時間洩漏：例如用「當週實際天氣」做預測，上線時只能取得天氣預報。</li><li>本梯次科目 1 第 19 題：測試集只在最後使用一次。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>預測未來就照時間切，別讓模型偷看答案。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q49">115-4 第 49 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q43" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 43 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q43">原題卡 ↗</a></span></div>
+<p class="stem">某企業法務部門使用標準 Transformer 架構的大型語言模型摘要合約。在相同模型及運算環境下，長篇合約比短篇合約需要更多處理時間與運算資源。從 Transformer 處理長篇輸入的特性來看，主要原因為何？</p>
+<ul class="opts"><li><span class="k">(A)</span> 輸入愈長，模型的參數數量會自動增加，因此需要更多運算</li><li class="ok"><span class="k">(B)</span> 輸入愈長，自注意力機制需計算的 Token 間關聯數量會大幅增加</li><li><span class="k">(C)</span> 輸入愈長，模型需從訓練資料中搜尋更多相關內容，因此處理時間增加</li><li><span class="k">(D)</span> 輸入愈長，模型會同步增加摘要篇幅，使輸出 Token 數量增加</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 自注意力要計算 Token 兩兩之間的關聯，運算量約與長度平方成正比</span></div>
+<p class="quick"><span class="lab">速解</span>自注意力要計算 Token 兩兩之間的關聯，運算量約隨序列長度平方成長，長合約自然更耗時耗資源，(B) 正確。(A) 參數量固定，不隨輸入增加；(C) 推論時不會回頭搜尋訓練資料；(D) 摘要長度不一定隨輸入同步增加，也非主因。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>相同模型與環境下，長合約比短合約更耗時耗資源。題目問 Transformer 處理長輸入的特性，要知道自注意力怎麼運算。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>模型的參數數量在訓練完成後就固定，不會因為輸入變長而增加。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。自注意力中每個 Token 都要和所有 Token 計算關聯分數，n 個 Token 就有 n×n 組；輸入長度加倍，注意力的運算量約變成 4 倍。</td></tr><tr class="no"><td class="k">✗ C</td><td>推論時模型不會回頭搜尋訓練資料，知識已經存在參數中。</td></tr><tr class="no"><td class="k">✗ D</td><td>摘要長度不一定隨輸入增加，而且即使輸出一樣長，處理長輸入本身就需要更多運算。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>自注意力的運算與記憶體需求約為 O(n²)，這是 Transformer 難以處理超長文本的主因。</li><li>改善方式：稀疏注意力、FlashAttention（減少記憶體存取）、滑動視窗注意力、先切分再處理。</li><li>API 計費通常依輸入與輸出 Token 數計算，長文件的成本也比較高。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>Token 兩兩配對：長度加倍，運算約四倍。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q35">115-4 第 35 題</a><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q39">115-4 第 39 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q44">115-4 第 44 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q44" data-sec="sec4-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 44 題</span><a class="sec" href="#sec-sec4-3">生成式 AI 的原理與常見模型</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q44">原題卡 ↗</a></span></div>
+<p class="stem">某製造工廠規劃生成式 AI 維修助理。現場設備算力有限、網路偶有中斷，且一般操作查詢須快速回應；少數複雜故障則需綜合跨系統、跨時期的大量維修紀錄與工程知識進行分析，其所需知識範圍超出現場設備可承載之容量。下列何種模型配置最符合大型與小型語言模型的特性？</p>
+<ul class="opts"><li><span class="k">(A)</span> 所有任務皆交由雲端大型語言模型處理，統一由較大型模型產生回應</li><li class="ok"><span class="k">(B)</span> 一般查詢由本地小型語言模型處理，複雜故障再交由大型語言模型分析</li><li><span class="k">(C)</span> 所有任務皆由本地小型語言模型處理，並透過提示設計提升一般查詢的表現</li><li><span class="k">(D)</span> 將大型語言模型部署於現場設備，並透過縮短輸出降低生成運算需求</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 LLM 與 SLM 分工：一般查詢在本地用 SLM，複雜分析交給 LLM</span></div>
+<p class="quick"><span class="lab">速解</span>現場算力有限、網路不穩且常見查詢要快，適合本地 SLM；少數需大量知識整合的複雜故障交給 LLM，分層配置，(B) 正確。(A) 全走雲端受網路中斷影響且回應慢；(C) 超出現場容量的知識無法靠提示補足；(D) 邊緣設備承載不了大型模型，縮短輸出也解決不了記憶體限制。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>條件很多：現場算力有限、網路會中斷、一般查詢要快；少數複雜故障需要的知識超出現場設備容量。要找同時滿足兩種需求的配置。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>全部交給雲端，網路中斷時就無法使用，一般查詢也要等雲端回應，不夠快。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。小型語言模型能在本地設備執行，回應快、不受網路影響，處理一般查詢；少數需要大量知識整合的複雜故障，再交給能力較強的大型語言模型。</td></tr><tr class="no"><td class="k">✗ C</td><td>小型模型的知識與推理能力有限，超出容量的跨系統知識無法只靠提示設計補足。</td></tr><tr class="no"><td class="k">✗ D</td><td>現場設備算力有限，放不下大型模型；縮短輸出也無法解決模型本身的記憶體需求。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>SLM（小型語言模型）：參數較少（約數億到數十億），可在手機、筆電或邊緣設備執行，延遲低、成本低、資料不必外傳。</li><li>LLM（大型語言模型）：知識廣、推理能力強，但需要大量運算資源，多在雲端執行。</li><li>依任務難度分流到不同模型（路由）是常見的成本與效能最佳化做法。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>簡單的在本地快速處理，困難的送雲端大模型。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q34">115-4 第 34 題</a><a href="#e115d-q35">115-4 第 35 題</a><a href="#e115d-q36">115-4 第 36 題</a><a href="#e115d-q38">115-4 第 38 題</a><a href="#e115d-q39">115-4 第 39 題</a><a href="#e115d-q40">115-4 第 40 題</a><a href="#e115d-q43">115-4 第 43 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q45" data-sec="sec1-7" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 45 題</span><a class="sec" href="#sec-sec1-7">生成式 AI 的訓練流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-7">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-7">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q45">原題卡 ↗</a></span></div>
+<p class="stem">醫療機構希望讓同一個開源大型語言模型，分別依照放射科與藥劑部的要求產生不同格式的文件摘要。各部門已有少量審核完成的範例，但可用訓練資源有限，且希望共用同一套基礎模型，避免每次推理都需在提示詞中提供大量部門範例。下列哪一種作法最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 為放射科與藥劑部各建立一套完整模型，分別使用部門範例全面調整後再進行壓縮</li><li><span class="k">(B)</span> 兩部門共用基礎模型及同一組少量調整內容，將所有部門範例混合訓練且不區分來源部門</li><li><span class="k">(C)</span> 產生摘要時，將該部門所有審核完成的範例放入提示詞，並維持基礎模型不變</li><li class="ok"><span class="k">(D)</span> 兩個部門共用原有基礎模型，僅利用各自範例訓練並保存少量部門專屬調整內容</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 共用基礎模型＋各部門少量專屬參數：參數高效微調（如 LoRA）</span></div>
+<p class="quick"><span class="lab">速解</span>共用一套基礎模型、各部門僅訓練並保存少量專屬參數（如 LoRA 等參數高效微調），資源需求低、推理時不需附大量範例，也能區分部門格式，(D) 正確。(A) 兩套完整模型成本高；(B) 混合訓練又不區分部門，格式容易混淆；(C) 每次放入全部範例正是要避免的作法。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>條件：同一個開源模型、兩個部門要不同格式、只有少量範例、訓練資源有限、要共用基礎模型，而且不想每次在提示中附大量範例。要找能同時滿足這些條件的方式。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>為每個部門各建一套完整模型並全面調整，訓練與儲存成本都高，也沒有共用基礎模型。</td></tr><tr class="no"><td class="k">✗ B</td><td>兩部門混在一起訓練又不區分來源，模型分不清該用哪個部門的格式，輸出容易混淆。</td></tr><tr class="no"><td class="k">✗ C</td><td>每次把全部範例放進提示，正是題目想避免的做法，也會增加每次推論的成本。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。基礎模型不動，各部門只用自己的範例訓練一小組額外參數（例如 LoRA 適配器）；使用時依部門載入對應的適配器，訓練資源少，也不必每次附範例。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>LoRA（低秩適應）：凍結原始權重，只訓練插入的少量低秩矩陣，可訓練參數常不到原本的 1%。</li><li>一套基礎模型可搭配多個 LoRA 適配器，依任務或部門切換，節省儲存與部署成本。</li><li>比較：提示工程（不改參數、最快）→ 參數高效微調（改少量參數）→ 全參數微調（改全部參數、成本最高）。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>共用大腦，各部門只帶一張小抄（適配器）。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q37">115-4 第 37 題</a><a href="#e115d-q46">115-4 第 46 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q46" data-sec="sec1-7" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 46 題</span><a class="sec" href="#sec-sec1-7">生成式 AI 的訓練流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-7">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-7">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q46">原題卡 ↗</a></span></div>
+<p class="stem">某電商使用大型語言模型將顧客留言分為退貨、物流及付款問題。團隊未另外建立分類模型，而是在每次輸入新留言時，同時提供數個已標示類別的留言範例；更換提示中的範例後，模型的分類結果也可能隨之改變。上述作法最符合下列何種概念？</p>
+<ul class="opts"><li><span class="k">(A)</span> 全參數微調（Full-Parameter Fine-Tuning），使用標示資料更新模型原有的全部參數</li><li class="ok"><span class="k">(B)</span> 上下文學習（In-Context Learning），模型依當次輸入的範例完成任務而不更新參數</li><li><span class="k">(C)</span> 持續預訓練（Continued Pre-training），使用領域資料延續模型原有的預訓練程序</li><li><span class="k">(D)</span> 低秩適應（Low-Rank Adaptation, LoRA），凍結原始權重並訓練少量新增的低秩參數</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 B</span><span class="key">🎯 提示中附範例、不更新參數：上下文學習（In-Context Learning）</span></div>
+<p class="quick"><span class="lab">速解</span>不更新模型參數，僅靠提示中的少量標示範例讓模型完成分類，即上下文學習（In-Context Learning／Few-shot），更換範例會影響結果，(B) 正確。(A)、(C)、(D) 都會訓練並更新參數。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>線索：沒有另外建立或訓練模型，而是每次在輸入中附上幾個已標示類別的範例；換範例結果就可能改變。關鍵是「模型參數沒有更新」。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>全參數微調要用標示資料重新訓練並更新所有參數，本題沒有訓練。</td></tr><tr class="ok"><td class="k">✓ B</td><td>正確。模型在當次輸入中看到範例，就能依範例完成分類，參數完全沒有改變，稱為上下文學習；附少量範例的做法也稱為少樣本提示（Few-shot Prompting）。結果會受範例的選擇與順序影響。</td></tr><tr class="no"><td class="k">✗ C</td><td>持續預訓練是用大量領域資料繼續訓練模型，會更新參數。</td></tr><tr class="no"><td class="k">✗ D</td><td>LoRA 凍結原始權重，但仍要訓練新增的低秩參數。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>零樣本（Zero-shot）：只給指示不給範例；少樣本（Few-shot）：附幾個範例；兩者都屬於上下文學習。</li><li>範例的挑選很重要：要涵蓋各類別、格式一致，並包含容易混淆的情況。</li><li>上下文學習不需要訓練、調整快，但每次都要附範例，成本隨範例增加；任務固定且量大時可考慮微調。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>範例放在提示裡、模型沒被訓練：上下文學習。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q37">115-4 第 37 題</a><a href="#e115d-q45">115-4 第 45 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q47" data-sec="sec4-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 47 題</span><a class="sec" href="#sec-sec4-5">鑑別式 AI 與生成式 AI 的整合應用</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-5">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q47">原題卡 ↗</a></span></div>
+<p class="stem">某企業建置社群內容發布系統，由生成式 AI（Generative AI）產生貼文草稿，再由鑑別式 AI（Discriminative AI）於發布前進行內容審核。在此協作流程中，鑑別式 AI 主要負責下列何項工作？</p>
+<ul class="opts"><li><span class="k">(A)</span> 根據貼文內容，從資料庫中檢索可供審核參考的歷史案例</li><li><span class="k">(B)</span> 將貼文中可能違規的語句自動改寫，產出符合發布規範的替代內容</li><li><span class="k">(C)</span> 依據違規判定結果，透過自然語言自動生成詳細的違規原因說明</li><li class="ok"><span class="k">(D)</span> 判斷貼文是否違反審核規範，並標示其所屬的風險類別</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 生成式負責產生內容，鑑別式負責判斷與分類</span></div>
+<p class="quick"><span class="lab">速解</span>鑑別式 AI 的工作是分類與判斷：判定貼文是否違規並標示風險類別，(D) 正確。(A) 是檢索任務；(B) 改寫語句、(C) 自動生成說明文字都屬生成式 AI 的工作。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>流程是生成式 AI 產生貼文草稿，鑑別式 AI 在發布前審核。題目問鑑別式 AI 的工作，要依兩類 AI 的本質分工判斷。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>從資料庫檢索歷史案例是檢索任務，不是本流程中鑑別式 AI 的審核工作。</td></tr><tr class="no"><td class="k">✗ B</td><td>改寫語句、產出替代內容是生成內容，屬於生成式 AI。</td></tr><tr class="no"><td class="k">✗ C</td><td>用自然語言產生詳細說明，也是生成內容，屬於生成式 AI。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。鑑別式 AI 學習的是「輸入屬於哪一類」，判斷貼文是否違規並標示風險類別，正是分類工作。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>鑑別式模型學習 P(y|x)：給定輸入，判斷類別；生成式模型學習資料的分布，能產生新的內容。</li><li>「生成＋審核」是常見的整合方式，例如生成式 AI 撰寫內容、分類模型偵測有害內容或個資後再發布。</li><li>整合應用也可反過來：用生成式 AI 產生合成資料，協助訓練鑑別式模型。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>生成負責寫，鑑別負責判。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q41">115-4 第 41 題</a><a href="#e115d-q48">115-4 第 48 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q48" data-sec="sec4-5" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 48 題</span><a class="sec" href="#sec-sec4-5">鑑別式 AI 與生成式 AI 的整合應用</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-5">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q48">原題卡 ↗</a></span></div>
+<p class="stem">某物流公司導入 AI 代理（AI Agent）處理配送異常。系統接獲「處理延遲訂單」的目標後，可存取訂單、物流及通知等企業系統，並完成異常訂單的後續處理。下列何項最能呈現 AI 代理的主要特性？</p>
+<ul class="opts"><li><span class="k">(A)</span> 從知識庫檢索配送規範，再依相關內容產生文字回答</li><li><span class="k">(B)</span> 依預先設定的固定順序執行流程，不因執行結果改變步驟</li><li class="ok"><span class="k">(C)</span> 分解處理目標、呼叫所需工具，並依執行結果調整後續行動</li><li><span class="k">(D)</span> 將訂單分成不同異常類別，再交由服務人員決定處理方式</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 AI 代理：分解目標、呼叫工具、依結果調整下一步</span></div>
+<p class="quick"><span class="lab">速解</span>AI 代理的特徵是依目標自行分解任務、呼叫工具、觀察結果並調整下一步，(C) 正確。(A) 是 RAG 問答；(B) 固定順序不隨結果改變，是傳統自動化流程；(D) 只做分類、處置仍交人，沒有自主行動。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>AI 代理接到「處理延遲訂單」的目標，可存取多個企業系統並完成後續處理。題目問最能呈現 AI 代理特性的描述。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>從知識庫檢索再產生文字回答是 RAG 問答，只回答問題，不會採取行動。</td></tr><tr class="no"><td class="k">✗ B</td><td>依固定順序執行、不因結果改變步驟，是傳統的流程自動化（如 RPA）。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。AI 代理會把目標拆成步驟（查訂單、查物流、通知客戶），呼叫需要的工具，觀察每步的結果並決定下一步，具有自主規劃與調整的能力。</td></tr><tr class="no"><td class="k">✗ D</td><td>只分類、處理方式仍交給人決定，沒有自主採取行動。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>AI 代理的組成：大型語言模型（推理與規劃）、工具（API、資料庫、系統操作）、記憶（保存任務狀態）、規劃與反思機制。</li><li>常見運作方式 ReAct：思考（Reason）→ 行動（Act）→ 觀察結果 → 再思考，循環直到完成目標。</li><li>代理能直接操作系統，風險也較高，需要權限控管、操作紀錄與高風險動作的人工確認。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>代理＝會自己拆任務、用工具、看結果再調整。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q41">115-4 第 41 題</a><a href="#e115d-q47">115-4 第 47 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q49" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 49 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q49">原題卡 ↗</a></span></div>
+<p class="stem">某客服模型更新後，整體回答正確率由 86%提升至 90%。但企業發現，退款、帳務及一般商品詢問的使用頻率與錯誤風險差異很大。若要判斷新版模型是否適合正式上線，下列作法何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 以整體正確率已提高作為主要依據，確認新版模型達到原定門檻即可上線</li><li><span class="k">(B)</span> 增加一般商品詢問的測試數量，以提高整體評估結果的統計穩定程度</li><li class="ok"><span class="k">(C)</span> 分別檢查不同任務的表現與重要錯誤，再依實際使用情形評估整體結果</li><li><span class="k">(D)</span> 將所有任務的測試資料調整為相同數量，再以平均正確率決定是否上線</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 C</span><span class="key">🎯 整體正確率上升可能掩蓋高風險任務退步：分任務檢查，再依實際使用情形評估</span></div>
+<p class="quick"><span class="lab">速解</span>整體正確率上升可能掩蓋高風險任務（退款、帳務）的退步。應分任務檢視表現與重要錯誤，再依實際使用比例整體評估，(C) 正確。(A) 只看總平均；(B) 擴增低風險任務樣本反而稀釋重點；(D) 平均分配忽略實際頻率與錯誤代價。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>整體正確率由 86% 升到 90%，但三類任務的使用頻率與錯誤風險差很多。題目問怎麼判斷新版適不適合上線，重點是不能只看整體數字。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>整體正確率是各任務的混合結果，一般詢問量大，可能掩蓋退款、帳務這類高風險任務的退步。</td></tr><tr class="no"><td class="k">✗ B</td><td>增加一般商品詢問的測試數量，只會讓整體分數更受低風險任務主導，反而稀釋重點。</td></tr><tr class="ok"><td class="k">✓ C</td><td>正確。先分別檢查各任務的表現與重要錯誤（例如退款金額說錯），確認高風險任務沒有變差，再依實際使用比例評估整體效益。</td></tr><tr class="no"><td class="k">✗ D</td><td>把各任務測試量調成一樣再平均，忽略了實際的使用頻率，也沒有考慮各類錯誤的代價不同。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>分群評估（切片分析）：依任務、客群、語言等子群分別看指標，是上線前評估的基本做法。</li><li>高風險任務可設定獨立的最低門檻，任何一項未達標就不上線，不能用其他任務的高分抵銷。</li><li>本梯次科目 2 第 39 題同一觀念：先確認各任務達標，再依實際比例估算效能與成本。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>平均變好不代表每項都變好，高風險的要單獨看。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q50">115-4 第 50 題</a></p>
+</div>
+</article>
+<article class="q" id="e115d-q50" data-sec="sec3-3" data-sess="e115d">
+<div class="qhead"><span class="num">115 年第四次 · 第 50 題</span><a class="sec" href="#sec-sec3-3">機器學習的實現流程</a><span class="links"><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a><a class="back" href="初級_科目1_考前重點與試題解析.html#e115d-q50">原題卡 ↗</a></span></div>
+<p class="stem">某食品工廠使用影像分類模型檢查產品封口，而封口異常誤判為正常的後果，遠比將正常品誤判為異常嚴重。模型測試發現對多數產品判斷穩定，但少數邊界案例較難區分。而工廠每日人力僅能複核部分產品，安排人工複核案件時，下列作法何者最適當？</p>
+<ul class="opts"><li><span class="k">(A)</span> 優先複核模型判定最明確的異常案例，以確認模型在典型案例上的判斷能力</li><li><span class="k">(B)</span> 從正常與異常判定結果中各抽取相同數量，使兩類案件獲得相同比例的人工檢查</li><li><span class="k">(C)</span> 依每日產品進入產線的時間順序選取案件，使人工複核不受模型判斷結果影響</li><li class="ok"><span class="k">(D)</span> 優先複核模型較不確定且可能漏掉封口異常的案例，再依可用人力安排其他案件</li></ul>
+<button class="reveal" type="button">顯示答案與詳解</button>
+<div class="sol">
+<div class="ansline"><span class="ans">答案 D</span><span class="key">🎯 人力有限、漏判代價高：優先複核模型最不確定、可能漏掉異常的案件</span></div>
+<p class="quick"><span class="lab">速解</span>漏判封口異常代價最高，有限的人工複核應優先放在模型不確定且可能漏檢的邊界案例，(D) 正確。(A) 最明確的案例複核效益最低；(B) 各抽相同數量與風險無關；(C) 依時間順序抽樣未利用模型不確定性。</p>
+<div class="ask"><span class="tag">🧭 題目在問什麼</span><p>三個條件：把異常誤判為正常（漏判）的後果遠比誤報嚴重、少數邊界案例難以區分、人力只能複核一部分。要把有限的人力放在最可能出錯、出錯代價最高的地方。</p></div>
+<div class="oa"><span class="tag">🔍 逐選項分析</span><table><tr class="no"><td class="k">✗ A</td><td>模型判定最明確的異常案例通常已經判對，再複核的效益最低。</td></tr><tr class="no"><td class="k">✗ B</td><td>正常與異常各抽相同數量，沒有考慮哪些案件最可能出錯、出錯的代價多大。</td></tr><tr class="no"><td class="k">✗ C</td><td>依時間順序選取，等於隨機抽查，沒有利用模型提供的不確定性資訊。</td></tr><tr class="ok"><td class="k">✓ D</td><td>正確。模型不確定的邊界案例最可能判錯；其中被判為正常、但其實可能異常的案件，一旦漏掉代價最高，應優先複核，其餘再依人力安排。</td></tr></table></div>
+<div class="more"><span class="tag">📚 觀念延伸</span><ul><li>以模型信心分數分流：信心高的自動處理，接近決策門檻的送人工複核，這是常見的人機協作設計。</li><li>漏判代價高時，也可以調低判定為異常的門檻，提高召回率，讓更多可疑品進入複核。</li><li>人工複核的結果可回饋為新的標註資料，持續改善模型在邊界案例上的表現（主動學習）。</li></ul></div>
+<div class="memo"><span class="tag">💡 解題技巧</span><p>人力有限，就花在模型最沒把握、錯了最痛的地方。</p></div>
+<p class="rel"><span class="lab">同考點題目</span><a href="#e115d-q12">115-4 第 12 題</a><a href="#e115d-q19">115-4 第 19 題</a><a href="#e115d-q21">115-4 第 21 題</a><a href="#e115d-q23">115-4 第 23 題</a><a href="#e115d-q24">115-4 第 24 題</a><a href="#e115d-q28">115-4 第 28 題</a><a href="#e115d-q42">115-4 第 42 題</a><a href="#e115d-q49">115-4 第 49 題</a></p>
+</div>
+</article>
+</section>
+
+    <section class="secgrp" id="sec-sec1-1"><h2 class="chap">AI 的定義與分類 <small>1 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-2"><h2 class="chap">AI 應用領域 <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-3"><h2 class="chap">AI 技術架構 <small>1 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-4"><h2 class="chap">資料處理與分析（技術底層） <small>7 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-4">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-5"><h2 class="chap">演算法：搜尋、排序與常見演算法 <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-5">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-6"><h2 class="chap">機器學習與深度學習概觀 <small>1 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-6">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-6">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-7"><h2 class="chap">生成式 AI 的訓練流程 <small>3 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-7">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-7">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec1-8"><h2 class="chap">AI 治理概念 <small>6 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec1-8">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec1-8">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-1"><h2 class="chap">統計測量數 <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-2"><h2 class="chap">機率模型與統計方法分類 <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-3"><h2 class="chap">假設檢定（Hypothesis Testing） <small>1 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-4"><h2 class="chap">探索性資料分析（EDA）與驗證性資料分析（CDA） <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-4">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec2-5"><h2 class="chap">資料隱私與安全 <small>3 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec2-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec2-5">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-1"><h2 class="chap">機器學習基本原理 <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-2"><h2 class="chap">三大學習類型（常見機器學習模型） <small>5 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec3-3"><h2 class="chap">機器學習的實現流程 <small>9 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec3-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec3-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-1"><h2 class="chap">基本原理與關鍵差異 <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-1">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-1">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-2"><h2 class="chap">鑑別式 AI 的原理與常見模型 <small>2 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-2">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-2">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-3"><h2 class="chap">生成式 AI 的原理與常見模型 <small>8 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-3">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-3">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-4"><h2 class="chap">鑑別式 AI 與生成式 AI 的技術差異 <small>0 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-4">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-4">白話版 ↗</a></h2></section>
+<section class="secgrp" id="sec-sec4-5"><h2 class="chap">鑑別式 AI 與生成式 AI 的整合應用 <small>3 題</small><a class="back" href="初級_科目1_人工智慧基礎概論.html#sec4-5">完整教材 ↗</a><a class="back" href="非官方補充教材_白話加強版_初級_科目1_人工智慧基礎概論.html#sec4-5">白話版 ↗</a></h2></section>
+
+
+    <footer>
+      本頁為 <b>非官方補充教材</b>：題目與官方答案取自經濟部產業人才能力鑑定 iPAS 公告試題（115 年第四次），詳解為依 初級學習指引《人工智慧基礎概論》自行整理，並非官方解析；若與官方學習指引、勘誤表或公告不符，以官方為準。
+    </footer>
+  </main>
+</div>
+<script>
+(function(){
+  var root = document.documentElement, KEY_V = 'ipas-qx-view', KEY_H = 'ipas-qx-hide';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.q'));
+  cards.forEach(function(c, i){ c.dataset.idx = i; });
+  function setView(v){
+    root.setAttribute('data-qxview', v);
+    try{ localStorage.setItem(KEY_V, v); }catch(e){}
+    document.querySelectorAll('.view button').forEach(function(b){ b.classList.toggle('on', b.dataset.view === v); });
+    cards.forEach(function(c){
+      var host = v === 'sec' ? document.getElementById('sec-' + c.dataset.sec) : document.getElementById(c.dataset.sess);
+      if(host && c.parentNode !== host) host.appendChild(c);
+    });
+    onScroll();
+  }
+  document.querySelectorAll('.view button').forEach(function(b){ b.addEventListener('click', function(){ setView(b.dataset.view); }); });
+  // 點章節連結時切到依考點；點梯次標題時切到依梯次
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest('a[href^="#"]'); if(!a) return;
+    var h = a.getAttribute('href');
+    if(h.indexOf('#sec-') === 0) setView('sec');
+    else if(document.querySelector('section.sess' + h)) setView('sess');
+  });
+  // 練習模式
+  var cb = document.getElementById('hide-ans');
+  cb.checked = root.hasAttribute('data-qxhide');
+  cb.addEventListener('change', function(){
+    if(cb.checked){ root.setAttribute('data-qxhide', ''); } else { root.removeAttribute('data-qxhide'); }
+    cards.forEach(function(c){ c.classList.remove('open'); });
+    try{ localStorage.setItem(KEY_H, cb.checked ? '1' : '0'); }catch(e){}
+  });
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('button.reveal'); if(!b) return;
+    b.closest('article.q').classList.add('open');
+  });
+  // 捲動時高亮側欄
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  function onScroll(){
+    var v = root.getAttribute('data-qxview'), pos = window.scrollY + 120, cur = null, best = -1;
+    links.forEach(function(a){
+      var id = a.getAttribute('href').slice(1), t = document.getElementById(id);
+      a.classList.remove('active');
+      if(!t || t.offsetParent === null) return;
+      if(t.offsetTop <= pos && t.offsetTop > best){ best = t.offsetTop; cur = a; }
+    });
+    if(cur) cur.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  setView(root.getAttribute('data-qxview') === 'sec' ? 'sec' : 'sess');
+  if(location.hash){ var t = document.getElementById(location.hash.slice(1)); if(t) setTimeout(function(){ t.scrollIntoView(); }, 0); }
+})();
+</script>
+<script src="glossary.js" defer></script>
+</body>
+</html>
